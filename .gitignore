@@ -56,3 +56,7 @@ example
 # generated native folders
 /ios
 /android
+
+# design references (local only)
+/docs
+/design
