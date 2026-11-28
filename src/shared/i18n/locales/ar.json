@@ -1,0 +1,50 @@
+{
+  "common": {
+    "appName": "وزنة",
+    "tagline": "وازن أكلك… بسهولة",
+    "cancel": "إلغاء",
+    "confirm": "تأكيد",
+    "apply": "تطبيق",
+    "save": "احفظ",
+    "retry": "جرب تاني"
+  },
+  "units": {
+    "kcal": "سعر",
+    "g": "جم",
+    "ml": "مل",
+    "kg": "كجم",
+    "cm": "سم"
+  },
+  "onboarding": {},
+  "today": {},
+  "foods": {},
+  "food": {},
+  "search": {},
+  "progress": {},
+  "reports": {},
+  "profile": {},
+  "settings": {
+    "language": {
+      "title": "اللغة",
+      "ar": "العربية",
+      "en": "English",
+      "restartNote": "التطبيق هيعيد التشغيل عشان يطبّق اللغة",
+      "confirmTitle": "تغيير اللغة",
+      "confirmMessage": "التطبيق هيعيد التشغيل عشان يطبّق اللغة. نكمل؟"
+    },
+    "theme": {
+      "title": "المظهر",
+      "system": "زي الموبايل",
+      "light": "فاتح",
+      "dark": "غامق"
+    }
+  },
+  "errors": {
+    "generic": "حصلت مشكلة"
+  },
+  "categories": {},
+  "mealTimes": {},
+  "activity": {},
+  "goals": {},
+  "bmi": {}
+}

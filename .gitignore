@@ -30,8 +30,23 @@ yarn-error.*
 .DS_Store
 *.pem
 
-# local env files
-.env*.local
+# env files (secrets never go in the repo, §9.5). Only the example file is committed.
+.env
+.env.*
+!.env.example
+
+# signing / credentials
+*.keystore
+credentials.json
+google-services.json
+GoogleService-Info.plist
+.sentryclirc
+
+# tests
+coverage/
+
+# local Claude Code settings
+.claude/settings.local.json
 
 # typescript
 *.tsbuildinfo

@@ -1,0 +1,50 @@
+{
+  "common": {
+    "appName": "Wazna",
+    "tagline": "Balance your food… easily",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "apply": "Apply",
+    "save": "Save",
+    "retry": "Try again"
+  },
+  "units": {
+    "kcal": "kcal",
+    "g": "g",
+    "ml": "ml",
+    "kg": "kg",
+    "cm": "cm"
+  },
+  "onboarding": {},
+  "today": {},
+  "foods": {},
+  "food": {},
+  "search": {},
+  "progress": {},
+  "reports": {},
+  "profile": {},
+  "settings": {
+    "language": {
+      "title": "Language",
+      "ar": "العربية",
+      "en": "English",
+      "restartNote": "The app will restart to apply the language",
+      "confirmTitle": "Change language",
+      "confirmMessage": "The app will restart to apply the language. Continue?"
+    },
+    "theme": {
+      "title": "Appearance",
+      "system": "Same as phone",
+      "light": "Light",
+      "dark": "Dark"
+    }
+  },
+  "errors": {
+    "generic": "Something went wrong"
+  },
+  "categories": {},
+  "mealTimes": {},
+  "activity": {},
+  "goals": {},
+  "bmi": {}
+}

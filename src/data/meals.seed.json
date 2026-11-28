@@ -1,0 +1,3101 @@
+{
+  "seedVersion": 1,
+  "unit": "Nutrition values are per 100 g. Serving values = per100g * serving.grams / 100.",
+  "categories": [
+    "proteins",
+    "breakfast",
+    "egyptian_dishes",
+    "carbs",
+    "dairy",
+    "fast_food",
+    "vegetables",
+    "fruits",
+    "nuts_snacks",
+    "sweets",
+    "drinks",
+    "extras"
+  ],
+  "items": [
+    {
+      "id": "egg-boiled",
+      "nameAr": "بيض مسلوق",
+      "nameEn": "Boiled egg",
+      "category": "proteins",
+      "mealTimes": [
+        "breakfast",
+        "dinner",
+        "snack"
+      ],
+      "per100g": {
+        "kcal": 155,
+        "protein": 12.6,
+        "carbs": 1.1,
+        "fat": 10.6
+      },
+      "serving": {
+        "grams": 50,
+        "labelAr": "بيضة واحدة",
+        "labelEn": "1 egg"
+      },
+      "keywords": [
+        "بيض",
+        "بيضه",
+        "egg"
+      ],
+      "isEstimate": false,
+      "source": "usda-fdc-reference"
+    },
+    {
+      "id": "egg-fried",
+      "nameAr": "بيض مقلي",
+      "nameEn": "Fried egg",
+      "category": "proteins",
+      "mealTimes": [
+        "breakfast",
+        "dinner"
+      ],
+      "per100g": {
+        "kcal": 196,
+        "protein": 13.6,
+        "carbs": 0.8,
+        "fat": 14.8
+      },
+      "serving": {
+        "grams": 46,
+        "labelAr": "بيضة واحدة",
+        "labelEn": "1 egg"
+      },
+      "keywords": [
+        "بيض",
+        "egg"
+      ],
+      "isEstimate": false,
+      "source": "usda-fdc-reference"
+    },
+    {
+      "id": "chicken-breast-grilled",
+      "nameAr": "صدر فراخ مشوي",
+      "nameEn": "Grilled chicken breast",
+      "category": "proteins",
+      "mealTimes": [
+        "lunch",
+        "dinner"
+      ],
+      "per100g": {
+        "kcal": 165,
+        "protein": 31,
+        "carbs": 0,
+        "fat": 3.6
+      },
+      "serving": {
+        "grams": 150,
+        "labelAr": "قطعة متوسطة",
+        "labelEn": "1 medium piece"
+      },
+      "keywords": [
+        "فراخ",
+        "دجاج",
+        "صدور",
+        "chicken"
+      ],
+      "isEstimate": false,
+      "source": "usda-fdc-reference"
+    },
+    {
+      "id": "chicken-thigh-grilled",
+      "nameAr": "ورك فراخ مشوي (من غير جلد)",
+      "nameEn": "Grilled chicken thigh (skinless)",
+      "category": "proteins",
+      "mealTimes": [
+        "lunch",
+        "dinner"
+      ],
+      "per100g": {
+        "kcal": 209,
+        "protein": 26,
+        "carbs": 0,
+        "fat": 10.9
+      },
+      "serving": {
+        "grams": 120,
+        "labelAr": "ورك واحد",
+        "labelEn": "1 thigh"
+      },
+      "keywords": [
+        "فراخ",
+        "دجاج",
+        "ورك",
+        "chicken"
+      ],
+      "isEstimate": false,
+      "source": "usda-fdc-reference"
+    },
+    {
+      "id": "beef-lean-cooked",
+      "nameAr": "لحمة بقري مطبوخة (قليلة الدهن)",
+      "nameEn": "Lean beef, cooked",
+      "category": "proteins",
+      "mealTimes": [
+        "lunch",
+        "dinner"
+      ],
+      "per100g": {
+        "kcal": 217,
+        "protein": 26.1,
+        "carbs": 0,
+        "fat": 11.8
+      },
+      "serving": {
+        "grams": 150,
+        "labelAr": "حصة",
+        "labelEn": "1 portion"
+      },
+      "keywords": [
+        "لحمه",
+        "لحم",
+        "بقري",
+        "beef"
+      ],
+      "isEstimate": false,
+      "source": "usda-fdc-reference"
+    },
+    {
+      "id": "tuna-water",
+      "nameAr": "تونة في مية (مصفاة)",
+      "nameEn": "Tuna in water, drained",
+      "category": "proteins",
+      "mealTimes": [
+        "breakfast",
+        "lunch",
+        "dinner",
+        "snack"
+      ],
+      "per100g": {
+        "kcal": 116,
+        "protein": 25.5,
+        "carbs": 0,
+        "fat": 0.8
+      },
+      "serving": {
+        "grams": 120,
+        "labelAr": "علبة",
+        "labelEn": "1 can"
+      },
+      "keywords": [
+        "تونه",
+        "tuna"
+      ],
+      "isEstimate": false,
+      "source": "usda-fdc-reference"
+    },
+    {
+      "id": "tuna-oil",
+      "nameAr": "تونة بالزيت (مصفاة)",
+      "nameEn": "Tuna in oil, drained",
+      "category": "proteins",
+      "mealTimes": [
+        "breakfast",
+        "lunch",
+        "dinner"
+      ],
+      "per100g": {
+        "kcal": 198,
+        "protein": 29.1,
+        "carbs": 0,
+        "fat": 8.2
+      },
+      "serving": {
+        "grams": 120,
+        "labelAr": "علبة",
+        "labelEn": "1 can"
+      },
+      "keywords": [
+        "تونه",
+        "tuna"
+      ],
+      "isEstimate": false,
+      "source": "usda-fdc-reference"
+    },
+    {
+      "id": "salmon-cooked",
+      "nameAr": "سلمون مطبوخ",
+      "nameEn": "Salmon, cooked",
+      "category": "proteins",
+      "mealTimes": [
+        "lunch",
+        "dinner"
+      ],
+      "per100g": {
+        "kcal": 206,
+        "protein": 22.1,
+        "carbs": 0,
+        "fat": 12.4
+      },
+      "serving": {
+        "grams": 150,
+        "labelAr": "قطعة فيليه",
+        "labelEn": "1 fillet"
+      },
+      "keywords": [
+        "سالمون",
+        "سمك",
+        "salmon",
+        "fish"
+      ],
+      "isEstimate": false,
+      "source": "usda-fdc-reference"
+    },
+    {
+      "id": "tilapia-grilled",
+      "nameAr": "سمك بلطي مشوي",
+      "nameEn": "Grilled tilapia",
+      "category": "proteins",
+      "mealTimes": [
+        "lunch",
+        "dinner"
+      ],
+      "per100g": {
+        "kcal": 128,
+        "protein": 26.2,
+        "carbs": 0,
+        "fat": 2.7
+      },
+      "serving": {
+        "grams": 150,
+        "labelAr": "سمكة متوسطة (لحم صافي)",
+        "labelEn": "1 medium fish (flesh)"
+      },
+      "keywords": [
+        "بلطى",
+        "سمك",
+        "tilapia",
+        "fish"
+      ],
+      "isEstimate": false,
+      "source": "usda-fdc-reference"
+    },
+    {
+      "id": "shrimp-cooked",
+      "nameAr": "جمبري مسلوق أو مشوي",
+      "nameEn": "Shrimp, cooked",
+      "category": "proteins",
+      "mealTimes": [
+        "lunch",
+        "dinner"
+      ],
+      "per100g": {
+        "kcal": 99,
+        "protein": 24,
+        "carbs": 0.2,
+        "fat": 0.3
+      },
+      "serving": {
+        "grams": 100,
+        "labelAr": "حصة",
+        "labelEn": "1 portion"
+      },
+      "keywords": [
+        "جمبرى",
+        "shrimp"
+      ],
+      "isEstimate": false,
+      "source": "usda-fdc-reference"
+    },
+    {
+      "id": "turkey-deli",
+      "nameAr": "لانشون صدور رومي",
+      "nameEn": "Turkey breast deli slices",
+      "category": "proteins",
+      "mealTimes": [
+        "breakfast",
+        "snack"
+      ],
+      "per100g": {
+        "kcal": 104,
+        "protein": 17,
+        "carbs": 4,
+        "fat": 1.7
+      },
+      "serving": {
+        "grams": 40,
+        "labelAr": "٣ شرائح",
+        "labelEn": "3 slices"
+      },
+      "keywords": [
+        "لانشون",
+        "رومي",
+        "turkey"
+      ],
+      "isEstimate": true,
+      "source": "estimate:egyptian-recipe"
+    },
+    {
+      "id": "basterma",
+      "nameAr": "بسطرمة",
+      "nameEn": "Basterma (cured beef)",
+      "category": "proteins",
+      "mealTimes": [
+        "breakfast"
+      ],
+      "per100g": {
+        "kcal": 250,
+        "protein": 28,
+        "carbs": 2,
+        "fat": 15
+      },
+      "serving": {
+        "grams": 30,
+        "labelAr": "٣ شرائح",
+        "labelEn": "3 slices"
+      },
+      "keywords": [
+        "بسطرمه",
+        "basterma",
+        "pastirma"
+      ],
+      "isEstimate": true,
+      "source": "estimate:egyptian-recipe"
+    },
+    {
+      "id": "foul-oil",
+      "nameAr": "فول مدمس بالزيت",
+      "nameEn": "Ful medames with oil",
+      "category": "breakfast",
+      "mealTimes": [
+        "breakfast",
+        "dinner"
+      ],
+      "per100g": {
+        "kcal": 140,
+        "protein": 7,
+        "carbs": 17,
+        "fat": 5
+      },
+      "serving": {
+        "grams": 200,
+        "labelAr": "طبق متوسط",
+        "labelEn": "1 medium plate"
+      },
+      "keywords": [
+        "فول",
+        "foul",
+        "ful",
+        "fava"
+      ],
+      "isEstimate": true,
+      "source": "estimate:egyptian-recipe"
+    },
+    {
+      "id": "foul-plain",
+      "nameAr": "فول مدمس سادة",
+      "nameEn": "Ful medames, plain",
+      "category": "breakfast",
+      "mealTimes": [
+        "breakfast",
+        "dinner"
+      ],
+      "per100g": {
+        "kcal": 110,
+        "protein": 7.6,
+        "carbs": 19.7,
+        "fat": 0.4
+      },
+      "serving": {
+        "grams": 200,
+        "labelAr": "طبق متوسط",
+        "labelEn": "1 medium plate"
+      },
+      "keywords": [
+        "فول",
+        "foul",
+        "ful",
+        "fava"
+      ],
+      "isEstimate": false,
+      "source": "usda-fdc-reference"
+    },
+    {
+      "id": "taameya",
+      "nameAr": "طعمية",
+      "nameEn": "Ta'ameya (Egyptian falafel)",
+      "category": "breakfast",
+      "mealTimes": [
+        "breakfast",
+        "dinner",
+        "snack"
+      ],
+      "per100g": {
+        "kcal": 333,
+        "protein": 13.3,
+        "carbs": 31.8,
+        "fat": 17.8
+      },
+      "serving": {
+        "grams": 25,
+        "labelAr": "قرص واحد",
+        "labelEn": "1 piece"
+      },
+      "keywords": [
+        "طعميه",
+        "فلافل",
+        "falafel"
+      ],
+      "isEstimate": true,
+      "source": "estimate:egyptian-recipe"
+    },
+    {
+      "id": "foul-sandwich",
+      "nameAr": "ساندوتش فول",
+      "nameEn": "Ful sandwich",
+      "category": "breakfast",
+      "mealTimes": [
+        "breakfast",
+        "dinner"
+      ],
+      "per100g": {
+        "kcal": 200,
+        "protein": 8,
+        "carbs": 32,
+        "fat": 4.5
+      },
+      "serving": {
+        "grams": 180,
+        "labelAr": "ساندوتش عيش بلدي",
+        "labelEn": "1 baladi sandwich"
+      },
+      "keywords": [
+        "فول",
+        "ساندوتش",
+        "sandwich"
+      ],
+      "isEstimate": true,
+      "source": "estimate:egyptian-recipe"
+    },
+    {
+      "id": "taameya-sandwich",
+      "nameAr": "ساندوتش طعمية",
+      "nameEn": "Ta'ameya sandwich",
+      "category": "breakfast",
+      "mealTimes": [
+        "breakfast",
+        "dinner"
+      ],
+      "per100g": {
+        "kcal": 250,
+        "protein": 8,
+        "carbs": 33,
+        "fat": 10
+      },
+      "serving": {
+        "grams": 180,
+        "labelAr": "ساندوتش عيش بلدي",
+        "labelEn": "1 baladi sandwich"
+      },
+      "keywords": [
+        "طعميه",
+        "فلافل",
+        "ساندوتش",
+        "falafel"
+      ],
+      "isEstimate": true,
+      "source": "estimate:egyptian-recipe"
+    },
+    {
+      "id": "omelette",
+      "nameAr": "أومليت",
+      "nameEn": "Omelette",
+      "category": "breakfast",
+      "mealTimes": [
+        "breakfast",
+        "dinner"
+      ],
+      "per100g": {
+        "kcal": 154,
+        "protein": 10.6,
+        "carbs": 0.6,
+        "fat": 11.7
+      },
+      "serving": {
+        "grams": 120,
+        "labelAr": "بيضتين",
+        "labelEn": "2 eggs"
+      },
+      "keywords": [
+        "اومليت",
+        "عجه",
+        "عجة",
+        "omelet"
+      ],
+      "isEstimate": false,
+      "source": "usda-fdc-reference"
+    },
+    {
+      "id": "eggs-basterma",
+      "nameAr": "بيض بالبسطرمة",
+      "nameEn": "Eggs with basterma",
+      "category": "breakfast",
+      "mealTimes": [
+        "breakfast",
+        "dinner"
+      ],
+      "per100g": {
+        "kcal": 250,
+        "protein": 17,
+        "carbs": 1,
+        "fat": 20
+      },
+      "serving": {
+        "grams": 120,
+        "labelAr": "طبق صغير",
+        "labelEn": "1 small plate"
+      },
+      "keywords": [
+        "بيض",
+        "بسطرمه",
+        "eggs"
+      ],
+      "isEstimate": true,
+      "source": "estimate:egyptian-recipe"
+    },
+    {
+      "id": "hummus",
+      "nameAr": "حمص بالطحينة",
+      "nameEn": "Hummus",
+      "category": "breakfast",
+      "mealTimes": [
+        "breakfast",
+        "dinner",
+        "snack"
+      ],
+      "per100g": {
+        "kcal": 166,
+        "protein": 7.9,
+        "carbs": 14.3,
+        "fat": 9.6
+      },
+      "serving": {
+        "grams": 60,
+        "labelAr": "٤ معالق كبيرة",
+        "labelEn": "4 tbsp"
+      },
+      "keywords": [
+        "حمص",
+        "hummus"
+      ],
+      "isEstimate": false,
+      "source": "usda-fdc-reference"
+    },
+    {
+      "id": "baba-ghanoush",
+      "nameAr": "بابا غنوج",
+      "nameEn": "Baba ghanoush",
+      "category": "breakfast",
+      "mealTimes": [
+        "lunch",
+        "dinner",
+        "snack"
+      ],
+      "per100g": {
+        "kcal": 120,
+        "protein": 2.5,
+        "carbs": 8,
+        "fat": 9
+      },
+      "serving": {
+        "grams": 60,
+        "labelAr": "٤ معالق كبيرة",
+        "labelEn": "4 tbsp"
+      },
+      "keywords": [
+        "بابا غنوج",
+        "باذنجان",
+        "baba ghanoush"
+      ],
+      "isEstimate": true,
+      "source": "estimate:egyptian-recipe"
+    },
+    {
+      "id": "feteer",
+      "nameAr": "فطير مشلتت",
+      "nameEn": "Feteer meshaltet",
+      "category": "breakfast",
+      "mealTimes": [
+        "breakfast",
+        "snack"
+      ],
+      "per100g": {
+        "kcal": 380,
+        "protein": 7,
+        "carbs": 40,
+        "fat": 21
+      },
+      "serving": {
+        "grams": 100,
+        "labelAr": "ربع فطيرة صغيرة",
+        "labelEn": "¼ small feteer"
+      },
+      "keywords": [
+        "فطير",
+        "feteer"
+      ],
+      "isEstimate": true,
+      "source": "estimate:egyptian-recipe"
+    },
+    {
+      "id": "koshary",
+      "nameAr": "كشري",
+      "nameEn": "Koshary",
+      "category": "egyptian_dishes",
+      "mealTimes": [
+        "lunch",
+        "dinner"
+      ],
+      "per100g": {
+        "kcal": 160,
+        "protein": 5,
+        "carbs": 28,
+        "fat": 3.5
+      },
+      "serving": {
+        "grams": 350,
+        "labelAr": "طبق متوسط",
+        "labelEn": "1 medium plate"
+      },
+      "keywords": [
+        "كشرى",
+        "koshari",
+        "koshary"
+      ],
+      "isEstimate": true,
+      "source": "estimate:egyptian-recipe"
+    },
+    {
+      "id": "mahshi-veg",
+      "nameAr": "محشي (كوسة / فلفل / باذنجان)",
+      "nameEn": "Mahshi (stuffed vegetables)",
+      "category": "egyptian_dishes",
+      "mealTimes": [
+        "lunch",
+        "dinner"
+      ],
+      "per100g": {
+        "kcal": 110,
+        "protein": 2.5,
+        "carbs": 15,
+        "fat": 4.5
+      },
+      "serving": {
+        "grams": 250,
+        "labelAr": "طبق",
+        "labelEn": "1 plate"
+      },
+      "keywords": [
+        "محشى",
+        "كوسه",
+        "mahshi"
+      ],
+      "isEstimate": true,
+      "source": "estimate:egyptian-recipe"
+    },
+    {
+      "id": "warak-enab",
+      "nameAr": "محشي ورق عنب",
+      "nameEn": "Stuffed grape leaves",
+      "category": "egyptian_dishes",
+      "mealTimes": [
+        "lunch",
+        "dinner"
+      ],
+      "per100g": {
+        "kcal": 150,
+        "protein": 2.5,
+        "carbs": 20,
+        "fat": 7
+      },
+      "serving": {
+        "grams": 150,
+        "labelAr": "١٠ صوابع تقريبًا",
+        "labelEn": "~10 pieces"
+      },
+      "keywords": [
+        "ورق عنب",
+        "محشى",
+        "dolma"
+      ],
+      "isEstimate": true,
+      "source": "estimate:egyptian-recipe"
+    },
+    {
+      "id": "molokhia",
+      "nameAr": "ملوخية",
+      "nameEn": "Molokhia",
+      "category": "egyptian_dishes",
+      "mealTimes": [
+        "lunch",
+        "dinner"
+      ],
+      "per100g": {
+        "kcal": 55,
+        "protein": 3,
+        "carbs": 4,
+        "fat": 3
+      },
+      "serving": {
+        "grams": 250,
+        "labelAr": "طبق شوربة",
+        "labelEn": "1 bowl"
+      },
+      "keywords": [
+        "ملوخيه",
+        "molokhia",
+        "mulukhiyah"
+      ],
+      "isEstimate": true,
+      "source": "estimate:egyptian-recipe"
+    },
+    {
+      "id": "bamia-meat",
+      "nameAr": "بامية باللحمة",
+      "nameEn": "Okra stew with meat",
+      "category": "egyptian_dishes",
+      "mealTimes": [
+        "lunch",
+        "dinner"
+      ],
+      "per100g": {
+        "kcal": 110,
+        "protein": 7,
+        "carbs": 7,
+        "fat": 6
+      },
+      "serving": {
+        "grams": 250,
+        "labelAr": "طبق",
+        "labelEn": "1 plate"
+      },
+      "keywords": [
+        "باميه",
+        "okra"
+      ],
+      "isEstimate": true,
+      "source": "estimate:egyptian-recipe"
+    },
+    {
+      "id": "fatta",
+      "nameAr": "فتة",
+      "nameEn": "Fatta",
+      "category": "egyptian_dishes",
+      "mealTimes": [
+        "lunch",
+        "dinner"
+      ],
+      "per100g": {
+        "kcal": 200,
+        "protein": 8,
+        "carbs": 22,
+        "fat": 9
+      },
+      "serving": {
+        "grams": 300,
+        "labelAr": "طبق",
+        "labelEn": "1 plate"
+      },
+      "keywords": [
+        "فته",
+        "fatta",
+        "fattah"
+      ],
+      "isEstimate": true,
+      "source": "estimate:egyptian-recipe"
+    },
+    {
+      "id": "hawawshi",
+      "nameAr": "حواوشي",
+      "nameEn": "Hawawshi",
+      "category": "egyptian_dishes",
+      "mealTimes": [
+        "lunch",
+        "dinner"
+      ],
+      "per100g": {
+        "kcal": 280,
+        "protein": 12,
+        "carbs": 25,
+        "fat": 15
+      },
+      "serving": {
+        "grams": 200,
+        "labelAr": "رغيف",
+        "labelEn": "1 loaf"
+      },
+      "keywords": [
+        "حواوشى",
+        "hawawshi"
+      ],
+      "isEstimate": true,
+      "source": "estimate:egyptian-recipe"
+    },
+    {
+      "id": "macarona-bechamel",
+      "nameAr": "مكرونة بشاميل",
+      "nameEn": "Macaroni béchamel",
+      "category": "egyptian_dishes",
+      "mealTimes": [
+        "lunch",
+        "dinner"
+      ],
+      "per100g": {
+        "kcal": 190,
+        "protein": 8,
+        "carbs": 18,
+        "fat": 9.5
+      },
+      "serving": {
+        "grams": 250,
+        "labelAr": "قطعة",
+        "labelEn": "1 piece"
+      },
+      "keywords": [
+        "مكرونه",
+        "بشاميل",
+        "bechamel"
+      ],
+      "isEstimate": true,
+      "source": "estimate:egyptian-recipe"
+    },
+    {
+      "id": "potato-tray-meat",
+      "nameAr": "صينية بطاطس باللحمة",
+      "nameEn": "Potato tray with meat",
+      "category": "egyptian_dishes",
+      "mealTimes": [
+        "lunch",
+        "dinner"
+      ],
+      "per100g": {
+        "kcal": 130,
+        "protein": 7,
+        "carbs": 11,
+        "fat": 6.5
+      },
+      "serving": {
+        "grams": 300,
+        "labelAr": "طبق",
+        "labelEn": "1 plate"
+      },
+      "keywords": [
+        "بطاطس",
+        "صينيه",
+        "potato"
+      ],
+      "isEstimate": true,
+      "source": "estimate:egyptian-recipe"
+    },
+    {
+      "id": "moussaka",
+      "nameAr": "مسقعة",
+      "nameEn": "Egyptian moussaka",
+      "category": "egyptian_dishes",
+      "mealTimes": [
+        "lunch",
+        "dinner"
+      ],
+      "per100g": {
+        "kcal": 120,
+        "protein": 2,
+        "carbs": 9,
+        "fat": 9
+      },
+      "serving": {
+        "grams": 200,
+        "labelAr": "طبق",
+        "labelEn": "1 plate"
+      },
+      "keywords": [
+        "مسقعه",
+        "moussaka"
+      ],
+      "isEstimate": true,
+      "source": "estimate:egyptian-recipe"
+    },
+    {
+      "id": "lentil-soup",
+      "nameAr": "شوربة عدس",
+      "nameEn": "Lentil soup",
+      "category": "egyptian_dishes",
+      "mealTimes": [
+        "lunch",
+        "dinner",
+        "snack"
+      ],
+      "per100g": {
+        "kcal": 90,
+        "protein": 5,
+        "carbs": 13,
+        "fat": 2
+      },
+      "serving": {
+        "grams": 250,
+        "labelAr": "طبق شوربة",
+        "labelEn": "1 bowl"
+      },
+      "keywords": [
+        "عدس",
+        "شوربه",
+        "lentil soup"
+      ],
+      "isEstimate": true,
+      "source": "estimate:egyptian-recipe"
+    },
+    {
+      "id": "bessara",
+      "nameAr": "بصارة",
+      "nameEn": "Bessara",
+      "category": "egyptian_dishes",
+      "mealTimes": [
+        "lunch",
+        "dinner"
+      ],
+      "per100g": {
+        "kcal": 100,
+        "protein": 6,
+        "carbs": 14,
+        "fat": 2.5
+      },
+      "serving": {
+        "grams": 200,
+        "labelAr": "طبق",
+        "labelEn": "1 plate"
+      },
+      "keywords": [
+        "بصاره",
+        "bessara"
+      ],
+      "isEstimate": true,
+      "source": "estimate:egyptian-recipe"
+    },
+    {
+      "id": "kofta-grilled",
+      "nameAr": "كفتة مشوية",
+      "nameEn": "Grilled kofta",
+      "category": "egyptian_dishes",
+      "mealTimes": [
+        "lunch",
+        "dinner"
+      ],
+      "per100g": {
+        "kcal": 250,
+        "protein": 18,
+        "carbs": 4,
+        "fat": 18
+      },
+      "serving": {
+        "grams": 150,
+        "labelAr": "٤ أصابع",
+        "labelEn": "4 pieces"
+      },
+      "keywords": [
+        "كفته",
+        "kofta"
+      ],
+      "isEstimate": true,
+      "source": "estimate:egyptian-recipe"
+    },
+    {
+      "id": "liver-alexandrian",
+      "nameAr": "كبدة إسكندراني",
+      "nameEn": "Alexandrian liver",
+      "category": "egyptian_dishes",
+      "mealTimes": [
+        "breakfast",
+        "lunch",
+        "dinner"
+      ],
+      "per100g": {
+        "kcal": 200,
+        "protein": 24,
+        "carbs": 5,
+        "fat": 9
+      },
+      "serving": {
+        "grams": 150,
+        "labelAr": "طبق صغير",
+        "labelEn": "1 small plate"
+      },
+      "keywords": [
+        "كبده",
+        "liver"
+      ],
+      "isEstimate": true,
+      "source": "estimate:egyptian-recipe"
+    },
+    {
+      "id": "sausage-sogo",
+      "nameAr": "سجق",
+      "nameEn": "Egyptian sausage (sogo')",
+      "category": "egyptian_dishes",
+      "mealTimes": [
+        "lunch",
+        "dinner"
+      ],
+      "per100g": {
+        "kcal": 300,
+        "protein": 13,
+        "carbs": 3,
+        "fat": 26
+      },
+      "serving": {
+        "grams": 100,
+        "labelAr": "حصة",
+        "labelEn": "1 portion"
+      },
+      "keywords": [
+        "سجق",
+        "sausage"
+      ],
+      "isEstimate": true,
+      "source": "estimate:egyptian-recipe"
+    },
+    {
+      "id": "chicken-panee",
+      "nameAr": "فراخ بانيه",
+      "nameEn": "Breaded chicken (panee)",
+      "category": "egyptian_dishes",
+      "mealTimes": [
+        "lunch",
+        "dinner"
+      ],
+      "per100g": {
+        "kcal": 260,
+        "protein": 23,
+        "carbs": 12,
+        "fat": 13
+      },
+      "serving": {
+        "grams": 150,
+        "labelAr": "قطعتين متوسطتين",
+        "labelEn": "2 medium pieces"
+      },
+      "keywords": [
+        "بانيه",
+        "بانية",
+        "فراخ",
+        "schnitzel"
+      ],
+      "isEstimate": true,
+      "source": "estimate:egyptian-recipe"
+    },
+    {
+      "id": "fish-fried",
+      "nameAr": "سمك مقلي",
+      "nameEn": "Fried fish",
+      "category": "egyptian_dishes",
+      "mealTimes": [
+        "lunch",
+        "dinner"
+      ],
+      "per100g": {
+        "kcal": 230,
+        "protein": 20,
+        "carbs": 8,
+        "fat": 13
+      },
+      "serving": {
+        "grams": 150,
+        "labelAr": "حصة",
+        "labelEn": "1 portion"
+      },
+      "keywords": [
+        "سمك",
+        "fish"
+      ],
+      "isEstimate": true,
+      "source": "estimate:egyptian-recipe"
+    },
+    {
+      "id": "rice-white",
+      "nameAr": "رز أبيض مسلوق",
+      "nameEn": "White rice, cooked",
+      "category": "carbs",
+      "mealTimes": [
+        "lunch",
+        "dinner"
+      ],
+      "per100g": {
+        "kcal": 130,
+        "protein": 2.7,
+        "carbs": 28.2,
+        "fat": 0.3
+      },
+      "serving": {
+        "grams": 150,
+        "labelAr": "كوباية",
+        "labelEn": "1 cup"
+      },
+      "keywords": [
+        "رز",
+        "ارز",
+        "أرز",
+        "rice"
+      ],
+      "isEstimate": false,
+      "source": "usda-fdc-reference"
+    },
+    {
+      "id": "rice-vermicelli",
+      "nameAr": "رز بالشعرية",
+      "nameEn": "Rice with vermicelli",
+      "category": "carbs",
+      "mealTimes": [
+        "lunch",
+        "dinner"
+      ],
+      "per100g": {
+        "kcal": 165,
+        "protein": 3,
+        "carbs": 30,
+        "fat": 3.5
+      },
+      "serving": {
+        "grams": 200,
+        "labelAr": "طبق صغير",
+        "labelEn": "1 small plate"
+      },
+      "keywords": [
+        "رز",
+        "شعريه",
+        "rice"
+      ],
+      "isEstimate": true,
+      "source": "estimate:egyptian-recipe"
+    },
+    {
+      "id": "pasta-cooked",
+      "nameAr": "مكرونة مسلوقة",
+      "nameEn": "Pasta, cooked",
+      "category": "carbs",
+      "mealTimes": [
+        "lunch",
+        "dinner"
+      ],
+      "per100g": {
+        "kcal": 158,
+        "protein": 5.8,
+        "carbs": 30.9,
+        "fat": 0.9
+      },
+      "serving": {
+        "grams": 200,
+        "labelAr": "طبق",
+        "labelEn": "1 plate"
+      },
+      "keywords": [
+        "مكرونه",
+        "pasta"
+      ],
+      "isEstimate": false,
+      "source": "usda-fdc-reference"
+    },
+    {
+      "id": "bread-baladi",
+      "nameAr": "عيش بلدي",
+      "nameEn": "Baladi bread",
+      "category": "carbs",
+      "mealTimes": [
+        "breakfast",
+        "lunch",
+        "dinner"
+      ],
+      "per100g": {
+        "kcal": 262,
+        "protein": 9.8,
+        "carbs": 55,
+        "fat": 2.6
+      },
+      "serving": {
+        "grams": 90,
+        "labelAr": "رغيف",
+        "labelEn": "1 loaf"
+      },
+      "keywords": [
+        "عيش",
+        "خبز",
+        "bread"
+      ],
+      "isEstimate": true,
+      "source": "estimate:egyptian-recipe"
+    },
+    {
+      "id": "bread-fino",
+      "nameAr": "عيش فينو",
+      "nameEn": "Fino bread",
+      "category": "carbs",
+      "mealTimes": [
+        "breakfast",
+        "dinner"
+      ],
+      "per100g": {
+        "kcal": 270,
+        "protein": 9,
+        "carbs": 50,
+        "fat": 3.5
+      },
+      "serving": {
+        "grams": 60,
+        "labelAr": "رغيف",
+        "labelEn": "1 roll"
+      },
+      "keywords": [
+        "فينو",
+        "عيش",
+        "bread"
+      ],
+      "isEstimate": true,
+      "source": "estimate:egyptian-recipe"
+    },
+    {
+      "id": "toast-white",
+      "nameAr": "توست أبيض",
+      "nameEn": "White toast",
+      "category": "carbs",
+      "mealTimes": [
+        "breakfast"
+      ],
+      "per100g": {
+        "kcal": 266,
+        "protein": 7.6,
+        "carbs": 50.6,
+        "fat": 3.3
+      },
+      "serving": {
+        "grams": 25,
+        "labelAr": "شريحة",
+        "labelEn": "1 slice"
+      },
+      "keywords": [
+        "توست",
+        "عيش",
+        "toast"
+      ],
+      "isEstimate": false,
+      "source": "usda-fdc-reference"
+    },
+    {
+      "id": "toast-brown",
+      "nameAr": "توست أسمر",
+      "nameEn": "Whole-wheat toast",
+      "category": "carbs",
+      "mealTimes": [
+        "breakfast"
+      ],
+      "per100g": {
+        "kcal": 252,
+        "protein": 12.4,
+        "carbs": 42.7,
+        "fat": 3.5
+      },
+      "serving": {
+        "grams": 28,
+        "labelAr": "شريحة",
+        "labelEn": "1 slice"
+      },
+      "keywords": [
+        "توست",
+        "بني",
+        "toast"
+      ],
+      "isEstimate": false,
+      "source": "usda-fdc-reference"
+    },
+    {
+      "id": "oats",
+      "nameAr": "شوفان (ناشف)",
+      "nameEn": "Oats, dry",
+      "category": "carbs",
+      "mealTimes": [
+        "breakfast",
+        "snack"
+      ],
+      "per100g": {
+        "kcal": 389,
+        "protein": 16.9,
+        "carbs": 66.3,
+        "fat": 6.9
+      },
+      "serving": {
+        "grams": 40,
+        "labelAr": "نص كوباية",
+        "labelEn": "½ cup"
+      },
+      "keywords": [
+        "شوفان",
+        "oats",
+        "oatmeal"
+      ],
+      "isEstimate": false,
+      "source": "usda-fdc-reference"
+    },
+    {
+      "id": "cornflakes",
+      "nameAr": "كورن فليكس",
+      "nameEn": "Corn flakes",
+      "category": "carbs",
+      "mealTimes": [
+        "breakfast"
+      ],
+      "per100g": {
+        "kcal": 357,
+        "protein": 7.5,
+        "carbs": 84,
+        "fat": 0.4
+      },
+      "serving": {
+        "grams": 30,
+        "labelAr": "كوباية",
+        "labelEn": "1 cup"
+      },
+      "keywords": [
+        "كورن فليكس",
+        "cereal"
+      ],
+      "isEstimate": false,
+      "source": "usda-fdc-reference"
+    },
+    {
+      "id": "potato-boiled",
+      "nameAr": "بطاطس مسلوقة",
+      "nameEn": "Boiled potato",
+      "category": "carbs",
+      "mealTimes": [
+        "lunch",
+        "dinner"
+      ],
+      "per100g": {
+        "kcal": 87,
+        "protein": 1.9,
+        "carbs": 20.1,
+        "fat": 0.1
+      },
+      "serving": {
+        "grams": 150,
+        "labelAr": "حبة متوسطة",
+        "labelEn": "1 medium"
+      },
+      "keywords": [
+        "بطاطس",
+        "potato"
+      ],
+      "isEstimate": false,
+      "source": "usda-fdc-reference"
+    },
+    {
+      "id": "sweet-potato",
+      "nameAr": "بطاطا مشوية",
+      "nameEn": "Baked sweet potato",
+      "category": "carbs",
+      "mealTimes": [
+        "lunch",
+        "dinner",
+        "snack"
+      ],
+      "per100g": {
+        "kcal": 90,
+        "protein": 2,
+        "carbs": 20.7,
+        "fat": 0.2
+      },
+      "serving": {
+        "grams": 150,
+        "labelAr": "حبة متوسطة",
+        "labelEn": "1 medium"
+      },
+      "keywords": [
+        "بطاطا",
+        "sweet potato"
+      ],
+      "isEstimate": false,
+      "source": "usda-fdc-reference"
+    },
+    {
+      "id": "chickpeas",
+      "nameAr": "حمص الشام (مسلوق)",
+      "nameEn": "Chickpeas, boiled",
+      "category": "carbs",
+      "mealTimes": [
+        "snack"
+      ],
+      "per100g": {
+        "kcal": 164,
+        "protein": 8.9,
+        "carbs": 27.4,
+        "fat": 2.6
+      },
+      "serving": {
+        "grams": 150,
+        "labelAr": "كوباية",
+        "labelEn": "1 cup"
+      },
+      "keywords": [
+        "حمص",
+        "حمص الشام",
+        "chickpeas"
+      ],
+      "isEstimate": false,
+      "source": "usda-fdc-reference"
+    },
+    {
+      "id": "lentils",
+      "nameAr": "عدس مسلوق",
+      "nameEn": "Lentils, boiled",
+      "category": "carbs",
+      "mealTimes": [
+        "lunch",
+        "dinner"
+      ],
+      "per100g": {
+        "kcal": 116,
+        "protein": 9,
+        "carbs": 20.1,
+        "fat": 0.4
+      },
+      "serving": {
+        "grams": 150,
+        "labelAr": "كوباية",
+        "labelEn": "1 cup"
+      },
+      "keywords": [
+        "عدس",
+        "lentils"
+      ],
+      "isEstimate": false,
+      "source": "usda-fdc-reference"
+    },
+    {
+      "id": "milk-full",
+      "nameAr": "لبن كامل الدسم",
+      "nameEn": "Whole milk",
+      "category": "dairy",
+      "mealTimes": [
+        "breakfast",
+        "snack"
+      ],
+      "per100g": {
+        "kcal": 61,
+        "protein": 3.2,
+        "carbs": 4.8,
+        "fat": 3.3
+      },
+      "serving": {
+        "grams": 240,
+        "labelAr": "كوباية",
+        "labelEn": "1 cup"
+      },
+      "keywords": [
+        "لبن",
+        "حليب",
+        "milk"
+      ],
+      "isEstimate": false,
+      "source": "usda-fdc-reference"
+    },
+    {
+      "id": "milk-skim",
+      "nameAr": "لبن خالي الدسم",
+      "nameEn": "Skim milk",
+      "category": "dairy",
+      "mealTimes": [
+        "breakfast",
+        "snack"
+      ],
+      "per100g": {
+        "kcal": 34,
+        "protein": 3.4,
+        "carbs": 5,
+        "fat": 0.1
+      },
+      "serving": {
+        "grams": 240,
+        "labelAr": "كوباية",
+        "labelEn": "1 cup"
+      },
+      "keywords": [
+        "لبن",
+        "حليب",
+        "milk"
+      ],
+      "isEstimate": false,
+      "source": "usda-fdc-reference"
+    },
+    {
+      "id": "yogurt-plain",
+      "nameAr": "زبادي",
+      "nameEn": "Plain yogurt (whole)",
+      "category": "dairy",
+      "mealTimes": [
+        "breakfast",
+        "snack"
+      ],
+      "per100g": {
+        "kcal": 61,
+        "protein": 3.5,
+        "carbs": 4.7,
+        "fat": 3.3
+      },
+      "serving": {
+        "grams": 105,
+        "labelAr": "علبة",
+        "labelEn": "1 cup"
+      },
+      "keywords": [
+        "زبادى",
+        "yogurt"
+      ],
+      "isEstimate": false,
+      "source": "usda-fdc-reference"
+    },
+    {
+      "id": "greek-yogurt",
+      "nameAr": "زبادي يوناني لايت",
+      "nameEn": "Greek yogurt, non-fat",
+      "category": "dairy",
+      "mealTimes": [
+        "breakfast",
+        "snack"
+      ],
+      "per100g": {
+        "kcal": 59,
+        "protein": 10.2,
+        "carbs": 3.6,
+        "fat": 0.4
+      },
+      "serving": {
+        "grams": 170,
+        "labelAr": "علبة",
+        "labelEn": "1 container"
+      },
+      "keywords": [
+        "زبادى",
+        "يونانى",
+        "greek yogurt"
+      ],
+      "isEstimate": false,
+      "source": "usda-fdc-reference"
+    },
+    {
+      "id": "cheese-qareesh",
+      "nameAr": "جبنة قريش",
+      "nameEn": "Qareesh cheese",
+      "category": "dairy",
+      "mealTimes": [
+        "breakfast",
+        "dinner",
+        "snack"
+      ],
+      "per100g": {
+        "kcal": 90,
+        "protein": 14,
+        "carbs": 3,
+        "fat": 2.5
+      },
+      "serving": {
+        "grams": 100,
+        "labelAr": "حصة (١٠٠ جم)",
+        "labelEn": "1 portion (100 g)"
+      },
+      "keywords": [
+        "جبنه",
+        "قريش",
+        "cheese"
+      ],
+      "isEstimate": true,
+      "source": "estimate:egyptian-recipe"
+    },
+    {
+      "id": "cheese-white",
+      "nameAr": "جبنة بيضاء (دمياطي / فيتا)",
+      "nameEn": "White cheese (Domiati / feta)",
+      "category": "dairy",
+      "mealTimes": [
+        "breakfast",
+        "dinner"
+      ],
+      "per100g": {
+        "kcal": 260,
+        "protein": 14,
+        "carbs": 3,
+        "fat": 21
+      },
+      "serving": {
+        "grams": 30,
+        "labelAr": "حتة صغيرة",
+        "labelEn": "1 small piece"
+      },
+      "keywords": [
+        "جبنه",
+        "دمياطى",
+        "فيتا",
+        "feta",
+        "cheese"
+      ],
+      "isEstimate": true,
+      "source": "estimate:egyptian-recipe"
+    },
+    {
+      "id": "cheese-roumy",
+      "nameAr": "جبنة رومي",
+      "nameEn": "Roumy cheese",
+      "category": "dairy",
+      "mealTimes": [
+        "breakfast",
+        "dinner"
+      ],
+      "per100g": {
+        "kcal": 380,
+        "protein": 25,
+        "carbs": 2,
+        "fat": 30
+      },
+      "serving": {
+        "grams": 30,
+        "labelAr": "شريحتين",
+        "labelEn": "2 slices"
+      },
+      "keywords": [
+        "جبنه",
+        "رومى",
+        "cheese"
+      ],
+      "isEstimate": true,
+      "source": "estimate:egyptian-recipe"
+    },
+    {
+      "id": "cheese-triangle",
+      "nameAr": "جبنة مثلثات",
+      "nameEn": "Processed cheese triangle",
+      "category": "dairy",
+      "mealTimes": [
+        "breakfast",
+        "snack"
+      ],
+      "per100g": {
+        "kcal": 240,
+        "protein": 10,
+        "carbs": 6,
+        "fat": 19
+      },
+      "serving": {
+        "grams": 17,
+        "labelAr": "مثلث واحد",
+        "labelEn": "1 triangle"
+      },
+      "keywords": [
+        "جبنه",
+        "مثلثات",
+        "cheese"
+      ],
+      "isEstimate": true,
+      "source": "estimate:egyptian-recipe"
+    },
+    {
+      "id": "mozzarella",
+      "nameAr": "جبنة موتزاريلا",
+      "nameEn": "Mozzarella",
+      "category": "dairy",
+      "mealTimes": [
+        "breakfast",
+        "lunch",
+        "dinner"
+      ],
+      "per100g": {
+        "kcal": 300,
+        "protein": 22.2,
+        "carbs": 2.2,
+        "fat": 22.4
+      },
+      "serving": {
+        "grams": 30,
+        "labelAr": "حصة",
+        "labelEn": "1 portion"
+      },
+      "keywords": [
+        "جبنه",
+        "موتزاريلا",
+        "mozzarella"
+      ],
+      "isEstimate": false,
+      "source": "usda-fdc-reference"
+    },
+    {
+      "id": "labneh",
+      "nameAr": "لبنة",
+      "nameEn": "Labneh",
+      "category": "dairy",
+      "mealTimes": [
+        "breakfast",
+        "dinner"
+      ],
+      "per100g": {
+        "kcal": 160,
+        "protein": 6,
+        "carbs": 4,
+        "fat": 13.5
+      },
+      "serving": {
+        "grams": 30,
+        "labelAr": "معلقتين كبار",
+        "labelEn": "2 tbsp"
+      },
+      "keywords": [
+        "لبنه",
+        "labneh"
+      ],
+      "isEstimate": true,
+      "source": "estimate:egyptian-recipe"
+    },
+    {
+      "id": "shawarma-chicken",
+      "nameAr": "ساندوتش شاورما فراخ",
+      "nameEn": "Chicken shawarma sandwich",
+      "category": "fast_food",
+      "mealTimes": [
+        "lunch",
+        "dinner"
+      ],
+      "per100g": {
+        "kcal": 220,
+        "protein": 13,
+        "carbs": 20,
+        "fat": 10
+      },
+      "serving": {
+        "grams": 250,
+        "labelAr": "ساندوتش",
+        "labelEn": "1 sandwich"
+      },
+      "keywords": [
+        "شاورما",
+        "فراخ",
+        "shawarma"
+      ],
+      "isEstimate": true,
+      "source": "estimate:egyptian-recipe"
+    },
+    {
+      "id": "shawarma-beef",
+      "nameAr": "ساندوتش شاورما لحمة",
+      "nameEn": "Beef shawarma sandwich",
+      "category": "fast_food",
+      "mealTimes": [
+        "lunch",
+        "dinner"
+      ],
+      "per100g": {
+        "kcal": 240,
+        "protein": 13,
+        "carbs": 20,
+        "fat": 12
+      },
+      "serving": {
+        "grams": 250,
+        "labelAr": "ساندوتش",
+        "labelEn": "1 sandwich"
+      },
+      "keywords": [
+        "شاورما",
+        "لحمه",
+        "shawarma"
+      ],
+      "isEstimate": true,
+      "source": "estimate:egyptian-recipe"
+    },
+    {
+      "id": "pizza-margherita",
+      "nameAr": "بيتزا مارجريتا",
+      "nameEn": "Margherita pizza",
+      "category": "fast_food",
+      "mealTimes": [
+        "lunch",
+        "dinner"
+      ],
+      "per100g": {
+        "kcal": 266,
+        "protein": 11,
+        "carbs": 33,
+        "fat": 10
+      },
+      "serving": {
+        "grams": 107,
+        "labelAr": "شريحة",
+        "labelEn": "1 slice"
+      },
+      "keywords": [
+        "بيتزا",
+        "pizza"
+      ],
+      "isEstimate": true,
+      "source": "estimate:egyptian-recipe"
+    },
+    {
+      "id": "burger-beef",
+      "nameAr": "ساندوتش برجر لحمة",
+      "nameEn": "Beef burger sandwich",
+      "category": "fast_food",
+      "mealTimes": [
+        "lunch",
+        "dinner"
+      ],
+      "per100g": {
+        "kcal": 250,
+        "protein": 13.5,
+        "carbs": 24,
+        "fat": 11.5
+      },
+      "serving": {
+        "grams": 220,
+        "labelAr": "ساندوتش",
+        "labelEn": "1 sandwich"
+      },
+      "keywords": [
+        "برجر",
+        "burger"
+      ],
+      "isEstimate": true,
+      "source": "estimate:egyptian-recipe"
+    },
+    {
+      "id": "chicken-crispy-sandwich",
+      "nameAr": "ساندوتش فراخ كرسبي",
+      "nameEn": "Crispy chicken sandwich",
+      "category": "fast_food",
+      "mealTimes": [
+        "lunch",
+        "dinner"
+      ],
+      "per100g": {
+        "kcal": 260,
+        "protein": 12,
+        "carbs": 25,
+        "fat": 12
+      },
+      "serving": {
+        "grams": 200,
+        "labelAr": "ساندوتش",
+        "labelEn": "1 sandwich"
+      },
+      "keywords": [
+        "كرسبى",
+        "فراخ",
+        "crispy"
+      ],
+      "isEstimate": true,
+      "source": "estimate:egyptian-recipe"
+    },
+    {
+      "id": "nuggets",
+      "nameAr": "ناجتس فراخ",
+      "nameEn": "Chicken nuggets",
+      "category": "fast_food",
+      "mealTimes": [
+        "lunch",
+        "dinner",
+        "snack"
+      ],
+      "per100g": {
+        "kcal": 296,
+        "protein": 15,
+        "carbs": 16,
+        "fat": 19
+      },
+      "serving": {
+        "grams": 100,
+        "labelAr": "٦ قطع",
+        "labelEn": "6 pieces"
+      },
+      "keywords": [
+        "ناجتس",
+        "nuggets"
+      ],
+      "isEstimate": true,
+      "source": "estimate:egyptian-recipe"
+    },
+    {
+      "id": "fries",
+      "nameAr": "بطاطس محمرة",
+      "nameEn": "French fries",
+      "category": "fast_food",
+      "mealTimes": [
+        "lunch",
+        "dinner",
+        "snack"
+      ],
+      "per100g": {
+        "kcal": 312,
+        "protein": 3.4,
+        "carbs": 41,
+        "fat": 15
+      },
+      "serving": {
+        "grams": 117,
+        "labelAr": "علبة وسط",
+        "labelEn": "1 medium serving"
+      },
+      "keywords": [
+        "بطاطس",
+        "شيبسى",
+        "fries"
+      ],
+      "isEstimate": false,
+      "source": "usda-fdc-reference"
+    },
+    {
+      "id": "salad-green",
+      "nameAr": "سلطة خضرا (من غير زيت)",
+      "nameEn": "Green salad (no dressing)",
+      "category": "vegetables",
+      "mealTimes": [
+        "lunch",
+        "dinner"
+      ],
+      "per100g": {
+        "kcal": 20,
+        "protein": 1,
+        "carbs": 4,
+        "fat": 0.2
+      },
+      "serving": {
+        "grams": 150,
+        "labelAr": "طبق صغير",
+        "labelEn": "1 small bowl"
+      },
+      "keywords": [
+        "سلطه",
+        "salad"
+      ],
+      "isEstimate": true,
+      "source": "estimate:egyptian-recipe"
+    },
+    {
+      "id": "cucumber",
+      "nameAr": "خيار",
+      "nameEn": "Cucumber",
+      "category": "vegetables",
+      "mealTimes": [
+        "snack"
+      ],
+      "per100g": {
+        "kcal": 15,
+        "protein": 0.7,
+        "carbs": 3.6,
+        "fat": 0.1
+      },
+      "serving": {
+        "grams": 100,
+        "labelAr": "خيارة متوسطة",
+        "labelEn": "1 medium"
+      },
+      "keywords": [
+        "خيار",
+        "cucumber"
+      ],
+      "isEstimate": false,
+      "source": "usda-fdc-reference"
+    },
+    {
+      "id": "tomato",
+      "nameAr": "طماطم",
+      "nameEn": "Tomato",
+      "category": "vegetables",
+      "mealTimes": [
+        "snack"
+      ],
+      "per100g": {
+        "kcal": 18,
+        "protein": 0.9,
+        "carbs": 3.9,
+        "fat": 0.2
+      },
+      "serving": {
+        "grams": 120,
+        "labelAr": "حبة متوسطة",
+        "labelEn": "1 medium"
+      },
+      "keywords": [
+        "طماطم",
+        "قوطه",
+        "tomato"
+      ],
+      "isEstimate": false,
+      "source": "usda-fdc-reference"
+    },
+    {
+      "id": "carrot",
+      "nameAr": "جزر",
+      "nameEn": "Carrot",
+      "category": "vegetables",
+      "mealTimes": [
+        "snack"
+      ],
+      "per100g": {
+        "kcal": 41,
+        "protein": 0.9,
+        "carbs": 9.6,
+        "fat": 0.2
+      },
+      "serving": {
+        "grams": 60,
+        "labelAr": "جزرة متوسطة",
+        "labelEn": "1 medium"
+      },
+      "keywords": [
+        "جزر",
+        "carrot"
+      ],
+      "isEstimate": false,
+      "source": "usda-fdc-reference"
+    },
+    {
+      "id": "broccoli",
+      "nameAr": "بروكلي مسلوق",
+      "nameEn": "Broccoli, steamed",
+      "category": "vegetables",
+      "mealTimes": [
+        "lunch",
+        "dinner"
+      ],
+      "per100g": {
+        "kcal": 35,
+        "protein": 2.4,
+        "carbs": 7.2,
+        "fat": 0.4
+      },
+      "serving": {
+        "grams": 100,
+        "labelAr": "كوباية",
+        "labelEn": "1 cup"
+      },
+      "keywords": [
+        "بروكلى",
+        "broccoli"
+      ],
+      "isEstimate": false,
+      "source": "usda-fdc-reference"
+    },
+    {
+      "id": "banana",
+      "nameAr": "موز",
+      "nameEn": "Banana",
+      "category": "fruits",
+      "mealTimes": [
+        "breakfast",
+        "snack"
+      ],
+      "per100g": {
+        "kcal": 89,
+        "protein": 1.1,
+        "carbs": 22.8,
+        "fat": 0.3
+      },
+      "serving": {
+        "grams": 118,
+        "labelAr": "موزة متوسطة",
+        "labelEn": "1 medium"
+      },
+      "keywords": [
+        "موز",
+        "banana"
+      ],
+      "isEstimate": false,
+      "source": "usda-fdc-reference"
+    },
+    {
+      "id": "apple",
+      "nameAr": "تفاح",
+      "nameEn": "Apple",
+      "category": "fruits",
+      "mealTimes": [
+        "snack"
+      ],
+      "per100g": {
+        "kcal": 52,
+        "protein": 0.3,
+        "carbs": 13.8,
+        "fat": 0.2
+      },
+      "serving": {
+        "grams": 180,
+        "labelAr": "تفاحة متوسطة",
+        "labelEn": "1 medium"
+      },
+      "keywords": [
+        "تفاح",
+        "apple"
+      ],
+      "isEstimate": false,
+      "source": "usda-fdc-reference"
+    },
+    {
+      "id": "orange",
+      "nameAr": "برتقال",
+      "nameEn": "Orange",
+      "category": "fruits",
+      "mealTimes": [
+        "snack"
+      ],
+      "per100g": {
+        "kcal": 47,
+        "protein": 0.9,
+        "carbs": 11.8,
+        "fat": 0.1
+      },
+      "serving": {
+        "grams": 130,
+        "labelAr": "برتقالة متوسطة",
+        "labelEn": "1 medium"
+      },
+      "keywords": [
+        "برتقان",
+        "برتقال",
+        "orange"
+      ],
+      "isEstimate": false,
+      "source": "usda-fdc-reference"
+    },
+    {
+      "id": "dates",
+      "nameAr": "بلح",
+      "nameEn": "Dates",
+      "category": "fruits",
+      "mealTimes": [
+        "snack"
+      ],
+      "per100g": {
+        "kcal": 282,
+        "protein": 2.5,
+        "carbs": 75,
+        "fat": 0.4
+      },
+      "serving": {
+        "grams": 24,
+        "labelAr": "٣ بلحات",
+        "labelEn": "3 dates"
+      },
+      "keywords": [
+        "بلح",
+        "تمر",
+        "dates"
+      ],
+      "isEstimate": false,
+      "source": "usda-fdc-reference"
+    },
+    {
+      "id": "watermelon",
+      "nameAr": "بطيخ",
+      "nameEn": "Watermelon",
+      "category": "fruits",
+      "mealTimes": [
+        "snack"
+      ],
+      "per100g": {
+        "kcal": 30,
+        "protein": 0.6,
+        "carbs": 7.6,
+        "fat": 0.2
+      },
+      "serving": {
+        "grams": 300,
+        "labelAr": "شريحة كبيرة",
+        "labelEn": "1 large slice"
+      },
+      "keywords": [
+        "بطيخ",
+        "watermelon"
+      ],
+      "isEstimate": false,
+      "source": "usda-fdc-reference"
+    },
+    {
+      "id": "mango",
+      "nameAr": "مانجا",
+      "nameEn": "Mango",
+      "category": "fruits",
+      "mealTimes": [
+        "snack"
+      ],
+      "per100g": {
+        "kcal": 60,
+        "protein": 0.8,
+        "carbs": 15,
+        "fat": 0.4
+      },
+      "serving": {
+        "grams": 200,
+        "labelAr": "مانجاية متوسطة",
+        "labelEn": "1 medium"
+      },
+      "keywords": [
+        "مانجو",
+        "مانجا",
+        "mango"
+      ],
+      "isEstimate": false,
+      "source": "usda-fdc-reference"
+    },
+    {
+      "id": "guava",
+      "nameAr": "جوافة",
+      "nameEn": "Guava",
+      "category": "fruits",
+      "mealTimes": [
+        "snack"
+      ],
+      "per100g": {
+        "kcal": 68,
+        "protein": 2.6,
+        "carbs": 14.3,
+        "fat": 1
+      },
+      "serving": {
+        "grams": 100,
+        "labelAr": "جوافاية",
+        "labelEn": "1 guava"
+      },
+      "keywords": [
+        "جوافه",
+        "guava"
+      ],
+      "isEstimate": false,
+      "source": "usda-fdc-reference"
+    },
+    {
+      "id": "grapes",
+      "nameAr": "عنب",
+      "nameEn": "Grapes",
+      "category": "fruits",
+      "mealTimes": [
+        "snack"
+      ],
+      "per100g": {
+        "kcal": 69,
+        "protein": 0.7,
+        "carbs": 18.1,
+        "fat": 0.2
+      },
+      "serving": {
+        "grams": 150,
+        "labelAr": "عنقود صغير",
+        "labelEn": "1 small bunch"
+      },
+      "keywords": [
+        "عنب",
+        "grapes"
+      ],
+      "isEstimate": false,
+      "source": "usda-fdc-reference"
+    },
+    {
+      "id": "strawberry",
+      "nameAr": "فراولة",
+      "nameEn": "Strawberries",
+      "category": "fruits",
+      "mealTimes": [
+        "snack"
+      ],
+      "per100g": {
+        "kcal": 32,
+        "protein": 0.7,
+        "carbs": 7.7,
+        "fat": 0.3
+      },
+      "serving": {
+        "grams": 150,
+        "labelAr": "كوباية",
+        "labelEn": "1 cup"
+      },
+      "keywords": [
+        "فراوله",
+        "strawberry"
+      ],
+      "isEstimate": false,
+      "source": "usda-fdc-reference"
+    },
+    {
+      "id": "almonds",
+      "nameAr": "لوز",
+      "nameEn": "Almonds",
+      "category": "nuts_snacks",
+      "mealTimes": [
+        "snack"
+      ],
+      "per100g": {
+        "kcal": 579,
+        "protein": 21.2,
+        "carbs": 21.6,
+        "fat": 49.9
+      },
+      "serving": {
+        "grams": 30,
+        "labelAr": "حفنة (٢٣ حباية تقريبًا)",
+        "labelEn": "1 handful (~23)"
+      },
+      "keywords": [
+        "لوز",
+        "almonds"
+      ],
+      "isEstimate": false,
+      "source": "usda-fdc-reference"
+    },
+    {
+      "id": "peanuts",
+      "nameAr": "فول سوداني محمص",
+      "nameEn": "Roasted peanuts",
+      "category": "nuts_snacks",
+      "mealTimes": [
+        "snack"
+      ],
+      "per100g": {
+        "kcal": 585,
+        "protein": 23.7,
+        "carbs": 21.5,
+        "fat": 49.7
+      },
+      "serving": {
+        "grams": 30,
+        "labelAr": "حفنة",
+        "labelEn": "1 handful"
+      },
+      "keywords": [
+        "سودانى",
+        "peanuts"
+      ],
+      "isEstimate": false,
+      "source": "usda-fdc-reference"
+    },
+    {
+      "id": "peanut-butter",
+      "nameAr": "زبدة فول سوداني",
+      "nameEn": "Peanut butter",
+      "category": "nuts_snacks",
+      "mealTimes": [
+        "breakfast",
+        "snack"
+      ],
+      "per100g": {
+        "kcal": 588,
+        "protein": 25,
+        "carbs": 20,
+        "fat": 50
+      },
+      "serving": {
+        "grams": 32,
+        "labelAr": "معلقتين كبار",
+        "labelEn": "2 tbsp"
+      },
+      "keywords": [
+        "زبده فول سودانى",
+        "peanut butter"
+      ],
+      "isEstimate": false,
+      "source": "usda-fdc-reference"
+    },
+    {
+      "id": "walnuts",
+      "nameAr": "عين جمل",
+      "nameEn": "Walnuts",
+      "category": "nuts_snacks",
+      "mealTimes": [
+        "snack"
+      ],
+      "per100g": {
+        "kcal": 654,
+        "protein": 15.2,
+        "carbs": 13.7,
+        "fat": 65.2
+      },
+      "serving": {
+        "grams": 30,
+        "labelAr": "حفنة",
+        "labelEn": "1 handful"
+      },
+      "keywords": [
+        "عين جمل",
+        "walnuts"
+      ],
+      "isEstimate": false,
+      "source": "usda-fdc-reference"
+    },
+    {
+      "id": "sunflower-seeds",
+      "nameAr": "لب سوري",
+      "nameEn": "Sunflower seeds, roasted",
+      "category": "nuts_snacks",
+      "mealTimes": [
+        "snack"
+      ],
+      "per100g": {
+        "kcal": 582,
+        "protein": 19.3,
+        "carbs": 24,
+        "fat": 49.8
+      },
+      "serving": {
+        "grams": 30,
+        "labelAr": "حفنة",
+        "labelEn": "1 handful"
+      },
+      "keywords": [
+        "لب",
+        "sunflower seeds"
+      ],
+      "isEstimate": false,
+      "source": "usda-fdc-reference"
+    },
+    {
+      "id": "chips",
+      "nameAr": "شيبسي",
+      "nameEn": "Potato chips",
+      "category": "nuts_snacks",
+      "mealTimes": [
+        "snack"
+      ],
+      "per100g": {
+        "kcal": 536,
+        "protein": 7,
+        "carbs": 53,
+        "fat": 35
+      },
+      "serving": {
+        "grams": 40,
+        "labelAr": "كيس صغير",
+        "labelEn": "1 small bag"
+      },
+      "keywords": [
+        "شيبسى",
+        "chips",
+        "crisps"
+      ],
+      "isEstimate": false,
+      "source": "usda-fdc-reference"
+    },
+    {
+      "id": "popcorn",
+      "nameAr": "فشار (من غير زبدة)",
+      "nameEn": "Popcorn, air-popped",
+      "category": "nuts_snacks",
+      "mealTimes": [
+        "snack"
+      ],
+      "per100g": {
+        "kcal": 387,
+        "protein": 13,
+        "carbs": 78,
+        "fat": 4.5
+      },
+      "serving": {
+        "grams": 25,
+        "labelAr": "طبق",
+        "labelEn": "1 bowl"
+      },
+      "keywords": [
+        "فشار",
+        "popcorn"
+      ],
+      "isEstimate": false,
+      "source": "usda-fdc-reference"
+    },
+    {
+      "id": "protein-bar",
+      "nameAr": "بروتين بار",
+      "nameEn": "Protein bar",
+      "category": "nuts_snacks",
+      "mealTimes": [
+        "snack"
+      ],
+      "per100g": {
+        "kcal": 350,
+        "protein": 30,
+        "carbs": 35,
+        "fat": 10
+      },
+      "serving": {
+        "grams": 60,
+        "labelAr": "بار واحد",
+        "labelEn": "1 bar"
+      },
+      "keywords": [
+        "بروتين",
+        "bar"
+      ],
+      "isEstimate": true,
+      "source": "estimate:egyptian-recipe"
+    },
+    {
+      "id": "whey-protein",
+      "nameAr": "واي بروتين",
+      "nameEn": "Whey protein powder",
+      "category": "nuts_snacks",
+      "mealTimes": [
+        "breakfast",
+        "snack"
+      ],
+      "per100g": {
+        "kcal": 400,
+        "protein": 80,
+        "carbs": 8,
+        "fat": 6
+      },
+      "serving": {
+        "grams": 30,
+        "labelAr": "سكوب",
+        "labelEn": "1 scoop"
+      },
+      "keywords": [
+        "واى",
+        "بروتين",
+        "whey"
+      ],
+      "isEstimate": true,
+      "source": "estimate:egyptian-recipe"
+    },
+    {
+      "id": "dark-chocolate",
+      "nameAr": "شوكولاتة داكنة ٧٠٪+",
+      "nameEn": "Dark chocolate 70%+",
+      "category": "nuts_snacks",
+      "mealTimes": [
+        "snack"
+      ],
+      "per100g": {
+        "kcal": 598,
+        "protein": 7.8,
+        "carbs": 45.9,
+        "fat": 42.6
+      },
+      "serving": {
+        "grams": 25,
+        "labelAr": "٤ مربعات",
+        "labelEn": "4 squares"
+      },
+      "keywords": [
+        "شوكولاته",
+        "chocolate"
+      ],
+      "isEstimate": false,
+      "source": "usda-fdc-reference"
+    },
+    {
+      "id": "milk-chocolate",
+      "nameAr": "شوكولاتة بالحليب",
+      "nameEn": "Milk chocolate",
+      "category": "nuts_snacks",
+      "mealTimes": [
+        "snack"
+      ],
+      "per100g": {
+        "kcal": 535,
+        "protein": 7.7,
+        "carbs": 59.4,
+        "fat": 29.7
+      },
+      "serving": {
+        "grams": 40,
+        "labelAr": "لوح صغير",
+        "labelEn": "1 small bar"
+      },
+      "keywords": [
+        "شوكولاته",
+        "chocolate"
+      ],
+      "isEstimate": false,
+      "source": "usda-fdc-reference"
+    },
+    {
+      "id": "basbousa",
+      "nameAr": "بسبوسة",
+      "nameEn": "Basbousa",
+      "category": "sweets",
+      "mealTimes": [
+        "snack"
+      ],
+      "per100g": {
+        "kcal": 380,
+        "protein": 5,
+        "carbs": 55,
+        "fat": 16
+      },
+      "serving": {
+        "grams": 80,
+        "labelAr": "قطعة",
+        "labelEn": "1 piece"
+      },
+      "keywords": [
+        "بسبوسه",
+        "basbousa"
+      ],
+      "isEstimate": true,
+      "source": "estimate:egyptian-recipe"
+    },
+    {
+      "id": "konafa",
+      "nameAr": "كنافة",
+      "nameEn": "Konafa",
+      "category": "sweets",
+      "mealTimes": [
+        "snack"
+      ],
+      "per100g": {
+        "kcal": 400,
+        "protein": 6,
+        "carbs": 50,
+        "fat": 20
+      },
+      "serving": {
+        "grams": 100,
+        "labelAr": "قطعة",
+        "labelEn": "1 piece"
+      },
+      "keywords": [
+        "كنافه",
+        "kunafa"
+      ],
+      "isEstimate": true,
+      "source": "estimate:egyptian-recipe"
+    },
+    {
+      "id": "om-ali",
+      "nameAr": "أم علي",
+      "nameEn": "Om Ali",
+      "category": "sweets",
+      "mealTimes": [
+        "snack"
+      ],
+      "per100g": {
+        "kcal": 230,
+        "protein": 6,
+        "carbs": 25,
+        "fat": 12
+      },
+      "serving": {
+        "grams": 200,
+        "labelAr": "طبق",
+        "labelEn": "1 bowl"
+      },
+      "keywords": [
+        "ام على",
+        "om ali"
+      ],
+      "isEstimate": true,
+      "source": "estimate:egyptian-recipe"
+    },
+    {
+      "id": "rice-pudding",
+      "nameAr": "رز بلبن",
+      "nameEn": "Rice pudding",
+      "category": "sweets",
+      "mealTimes": [
+        "snack"
+      ],
+      "per100g": {
+        "kcal": 130,
+        "protein": 3.6,
+        "carbs": 22,
+        "fat": 3
+      },
+      "serving": {
+        "grams": 150,
+        "labelAr": "كوباية",
+        "labelEn": "1 cup"
+      },
+      "keywords": [
+        "رز بلبن",
+        "rice pudding"
+      ],
+      "isEstimate": true,
+      "source": "estimate:egyptian-recipe"
+    },
+    {
+      "id": "halawa",
+      "nameAr": "حلاوة طحينية",
+      "nameEn": "Halawa (tahini halva)",
+      "category": "sweets",
+      "mealTimes": [
+        "breakfast",
+        "snack"
+      ],
+      "per100g": {
+        "kcal": 520,
+        "protein": 12,
+        "carbs": 50,
+        "fat": 30
+      },
+      "serving": {
+        "grams": 50,
+        "labelAr": "معلقتين كبار",
+        "labelEn": "2 tbsp"
+      },
+      "keywords": [
+        "حلاوه",
+        "halva"
+      ],
+      "isEstimate": true,
+      "source": "estimate:egyptian-recipe"
+    },
+    {
+      "id": "honey",
+      "nameAr": "عسل نحل",
+      "nameEn": "Honey",
+      "category": "sweets",
+      "mealTimes": [
+        "breakfast"
+      ],
+      "per100g": {
+        "kcal": 304,
+        "protein": 0.3,
+        "carbs": 82.4,
+        "fat": 0
+      },
+      "serving": {
+        "grams": 21,
+        "labelAr": "معلقة كبيرة",
+        "labelEn": "1 tbsp"
+      },
+      "keywords": [
+        "عسل",
+        "honey"
+      ],
+      "isEstimate": false,
+      "source": "usda-fdc-reference"
+    },
+    {
+      "id": "jam",
+      "nameAr": "مربى",
+      "nameEn": "Jam",
+      "category": "sweets",
+      "mealTimes": [
+        "breakfast"
+      ],
+      "per100g": {
+        "kcal": 278,
+        "protein": 0.4,
+        "carbs": 69,
+        "fat": 0.1
+      },
+      "serving": {
+        "grams": 20,
+        "labelAr": "معلقة كبيرة",
+        "labelEn": "1 tbsp"
+      },
+      "keywords": [
+        "مربى",
+        "jam"
+      ],
+      "isEstimate": false,
+      "source": "usda-fdc-reference"
+    },
+    {
+      "id": "tea-sugar",
+      "nameAr": "شاي بسكر",
+      "nameEn": "Tea with sugar",
+      "category": "drinks",
+      "mealTimes": [
+        "breakfast",
+        "snack"
+      ],
+      "per100g": {
+        "kcal": 13,
+        "protein": 0,
+        "carbs": 3.3,
+        "fat": 0
+      },
+      "serving": {
+        "grams": 250,
+        "labelAr": "كوباية بمعلقتين سكر",
+        "labelEn": "1 cup, 2 tsp sugar"
+      },
+      "keywords": [
+        "شاى",
+        "tea"
+      ],
+      "isEstimate": true,
+      "source": "estimate:egyptian-recipe"
+    },
+    {
+      "id": "coffee-milk",
+      "nameAr": "نسكافيه باللبن",
+      "nameEn": "Instant coffee with milk",
+      "category": "drinks",
+      "mealTimes": [
+        "breakfast",
+        "snack"
+      ],
+      "per100g": {
+        "kcal": 45,
+        "protein": 2.2,
+        "carbs": 5,
+        "fat": 1.8
+      },
+      "serving": {
+        "grams": 240,
+        "labelAr": "مج",
+        "labelEn": "1 mug"
+      },
+      "keywords": [
+        "نسكافيه",
+        "قهوه",
+        "coffee"
+      ],
+      "isEstimate": true,
+      "source": "estimate:egyptian-recipe"
+    },
+    {
+      "id": "orange-juice",
+      "nameAr": "عصير برتقان فريش",
+      "nameEn": "Fresh orange juice",
+      "category": "drinks",
+      "mealTimes": [
+        "breakfast",
+        "snack"
+      ],
+      "per100g": {
+        "kcal": 45,
+        "protein": 0.7,
+        "carbs": 10.4,
+        "fat": 0.2
+      },
+      "serving": {
+        "grams": 240,
+        "labelAr": "كوباية",
+        "labelEn": "1 cup"
+      },
+      "keywords": [
+        "عصير",
+        "برتقان",
+        "juice"
+      ],
+      "isEstimate": false,
+      "source": "usda-fdc-reference"
+    },
+    {
+      "id": "sugarcane-juice",
+      "nameAr": "عصير قصب",
+      "nameEn": "Sugarcane juice",
+      "category": "drinks",
+      "mealTimes": [
+        "snack"
+      ],
+      "per100g": {
+        "kcal": 72,
+        "protein": 0.2,
+        "carbs": 18,
+        "fat": 0
+      },
+      "serving": {
+        "grams": 300,
+        "labelAr": "كوباية كبيرة",
+        "labelEn": "1 large cup"
+      },
+      "keywords": [
+        "قصب",
+        "sugarcane"
+      ],
+      "isEstimate": true,
+      "source": "estimate:egyptian-recipe"
+    },
+    {
+      "id": "cola",
+      "nameAr": "مياه غازية (كولا)",
+      "nameEn": "Cola",
+      "category": "drinks",
+      "mealTimes": [
+        "lunch",
+        "dinner",
+        "snack"
+      ],
+      "per100g": {
+        "kcal": 42,
+        "protein": 0,
+        "carbs": 10.6,
+        "fat": 0
+      },
+      "serving": {
+        "grams": 330,
+        "labelAr": "كانز",
+        "labelEn": "1 can"
+      },
+      "keywords": [
+        "بيبسى",
+        "كوكاكولا",
+        "كولا",
+        "soda"
+      ],
+      "isEstimate": false,
+      "source": "usda-fdc-reference"
+    },
+    {
+      "id": "olive-oil",
+      "nameAr": "زيت زيتون",
+      "nameEn": "Olive oil",
+      "category": "extras",
+      "mealTimes": [
+        "breakfast",
+        "lunch",
+        "dinner"
+      ],
+      "per100g": {
+        "kcal": 884,
+        "protein": 0,
+        "carbs": 0,
+        "fat": 100
+      },
+      "serving": {
+        "grams": 14,
+        "labelAr": "معلقة كبيرة",
+        "labelEn": "1 tbsp"
+      },
+      "keywords": [
+        "زيت",
+        "olive oil"
+      ],
+      "isEstimate": false,
+      "source": "usda-fdc-reference"
+    },
+    {
+      "id": "butter",
+      "nameAr": "زبدة",
+      "nameEn": "Butter",
+      "category": "extras",
+      "mealTimes": [
+        "breakfast",
+        "lunch",
+        "dinner"
+      ],
+      "per100g": {
+        "kcal": 717,
+        "protein": 0.9,
+        "carbs": 0.1,
+        "fat": 81.1
+      },
+      "serving": {
+        "grams": 10,
+        "labelAr": "معلقة صغيرة",
+        "labelEn": "1 tsp"
+      },
+      "keywords": [
+        "زبده",
+        "butter"
+      ],
+      "isEstimate": false,
+      "source": "usda-fdc-reference"
+    },
+    {
+      "id": "ghee",
+      "nameAr": "سمنة بلدي",
+      "nameEn": "Ghee",
+      "category": "extras",
+      "mealTimes": [
+        "breakfast",
+        "lunch",
+        "dinner"
+      ],
+      "per100g": {
+        "kcal": 876,
+        "protein": 0.3,
+        "carbs": 0,
+        "fat": 99.5
+      },
+      "serving": {
+        "grams": 10,
+        "labelAr": "معلقة صغيرة",
+        "labelEn": "1 tsp"
+      },
+      "keywords": [
+        "سمنه",
+        "ghee"
+      ],
+      "isEstimate": false,
+      "source": "usda-fdc-reference"
+    },
+    {
+      "id": "tahini",
+      "nameAr": "طحينة سادة",
+      "nameEn": "Tahini paste",
+      "category": "extras",
+      "mealTimes": [
+        "breakfast",
+        "lunch",
+        "dinner"
+      ],
+      "per100g": {
+        "kcal": 595,
+        "protein": 17,
+        "carbs": 21.2,
+        "fat": 53.8
+      },
+      "serving": {
+        "grams": 15,
+        "labelAr": "معلقة كبيرة",
+        "labelEn": "1 tbsp"
+      },
+      "keywords": [
+        "طحينه",
+        "tahini"
+      ],
+      "isEstimate": false,
+      "source": "usda-fdc-reference"
+    },
+    {
+      "id": "tahini-salad",
+      "nameAr": "سلطة طحينة",
+      "nameEn": "Tahini salad (sauce)",
+      "category": "extras",
+      "mealTimes": [
+        "lunch",
+        "dinner"
+      ],
+      "per100g": {
+        "kcal": 205,
+        "protein": 6,
+        "carbs": 8,
+        "fat": 17
+      },
+      "serving": {
+        "grams": 30,
+        "labelAr": "معلقتين كبار",
+        "labelEn": "2 tbsp"
+      },
+      "keywords": [
+        "طحينه",
+        "سلطه",
+        "tahini"
+      ],
+      "isEstimate": true,
+      "source": "estimate:egyptian-recipe"
+    },
+    {
+      "id": "sugar",
+      "nameAr": "سكر",
+      "nameEn": "Sugar",
+      "category": "extras",
+      "mealTimes": [
+        "breakfast",
+        "snack"
+      ],
+      "per100g": {
+        "kcal": 387,
+        "protein": 0,
+        "carbs": 100,
+        "fat": 0
+      },
+      "serving": {
+        "grams": 4,
+        "labelAr": "معلقة صغيرة",
+        "labelEn": "1 tsp"
+      },
+      "keywords": [
+        "سكر",
+        "sugar"
+      ],
+      "isEstimate": false,
+      "source": "usda-fdc-reference"
+    }
+  ]
+}
