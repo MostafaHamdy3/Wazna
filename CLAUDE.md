@@ -484,7 +484,7 @@ Every change must keep the app easy to grow (more features, more data, more peop
   | Name    | Size / line height | Weight   |
   | ------- | ------------------ | -------- |
   | display | 40/52              | bold     |
-  | h1      | 28/38              | bold     |
+  | h1      | 28/42              | bold     |
   | h2      | 22/32              | semibold |
   | h3      | 18/28              | semibold |
   | body    | 16/26              | regular  |

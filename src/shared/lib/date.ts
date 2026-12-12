@@ -42,3 +42,9 @@ export const formatLongDate = (key: DateKey, language: string): string =>
   language === 'ar'
     ? format(fromDateKey(key), 'EEEE، d MMMM yyyy', { locale: ar })
     : format(fromDateKey(key), 'EEEE, MMMM d, yyyy', { locale: enUS });
+
+/** «27 نوفمبر» / "Nov 27". Western digits in both. */
+export const formatShortDate = (key: DateKey, language: string): string =>
+  language === 'ar'
+    ? format(fromDateKey(key), 'd MMMM', { locale: ar })
+    : format(fromDateKey(key), 'MMM d', { locale: enUS });

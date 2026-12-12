@@ -23,7 +23,14 @@ export const AddToMealButton = ({ mealTime, onPress }: AddToMealButtonProps) => 
       testID={`meal-add-${mealTime}`}
       className="min-h-11 flex-row items-center justify-center gap-2 rounded-control bg-primary-soft px-4 py-2.5 active:opacity-70">
       <Icon name="plus" size={18} color="primary" />
-      <Text variant="body-sm" weight="semibold" className="text-primary">
+      {/* Android under-measures this label with the custom font and drops the last word.
+          `simple` break strategy + one line makes it measure the full width. */}
+      <Text
+        variant="body-sm"
+        weight="semibold"
+        numberOfLines={1}
+        textBreakStrategy="simple"
+        className="shrink-0 text-primary">
         {label}
       </Text>
     </Pressable>

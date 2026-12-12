@@ -1,4 +1,4 @@
-import { View } from 'react-native';
+import { Pressable } from 'react-native';
 
 import { Text } from '@/shared/ui';
 
@@ -9,15 +9,17 @@ interface LogEntryRowProps {
   entry: LogEntry;
 }
 
-/** One logged food inside a meal card. Tap → S4 arrives with the edit-entry phase. */
+/** One logged food inside a meal card. Tap → S4 (edit / delete). */
 export const LogEntryRow = ({ entry }: LogEntryRowProps) => {
   const row = useEntryRow(entry);
   return (
-    <View
-      accessible
+    <Pressable
+      accessibilityRole="button"
       accessibilityLabel={`${row.name}, ${row.amount}, ${row.kcal}`}
+      accessibilityHint={row.editHint}
+      onPress={row.open}
       testID={`entry-${entry.id}`}
-      className="flex-row items-center gap-3 border-t border-border py-3">
+      className="min-h-11 flex-row items-center gap-3 border-t border-border py-3 active:opacity-70">
       <Text variant="body-sm" className="flex-1">
         {row.name}{' '}
         <Text variant="body-sm" className="text-muted">
@@ -27,6 +29,6 @@ export const LogEntryRow = ({ entry }: LogEntryRowProps) => {
       <Text variant="body-sm" weight="semibold">
         {row.kcal}
       </Text>
-    </View>
+    </Pressable>
   );
 };

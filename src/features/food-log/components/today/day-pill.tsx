@@ -30,7 +30,12 @@ export const DayPill = ({ day, onPress }: DayPillProps) => {
             ? 'border-primary bg-surface'
             : 'border-border bg-surface-2'
       } ${day.isFuture ? 'opacity-40' : ''}`}>
-      <Text variant="caption" numberOfLines={1} className={day.isSelected ? tone : 'text-muted'}>
+      <Text
+        variant="caption"
+        numberOfLines={1}
+        adjustsFontSizeToFit
+        minimumFontScale={0.8}
+        className={day.isSelected ? tone : 'text-muted'}>
         {day.label}
       </Text>
       <Text variant="h3" className={tone}>

@@ -3,6 +3,7 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 import { DatabaseProvider } from '@/shared/db';
 import { QueryProvider } from '@/shared/query';
+import { ToastHost } from '@/shared/toast';
 import { ErrorBoundary } from '@/shared/ui';
 
 import { StartupErrorScreen } from '../screens/startup-error-screen';
@@ -16,7 +17,10 @@ interface AppShellProps {
   children: ReactNode;
 }
 
-/** Root providers: gestures → React Query → error boundary (E1) → encrypted DB → repositories. */
+/**
+ * Root providers: gestures → React Query → error boundary (E1) → encrypted DB → repositories.
+ * The toast host sits above every screen.
+ */
 export const AppShell = ({ keyHex, children }: AppShellProps) => {
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
@@ -29,6 +33,7 @@ export const AppShell = ({ keyHex, children }: AppShellProps) => {
               <RepositoriesProvider>
                 <HideSplash />
                 {children}
+                <ToastHost />
               </RepositoriesProvider>
             </DatabaseProvider>
           </ErrorBoundary>

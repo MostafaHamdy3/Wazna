@@ -31,3 +31,9 @@ export const skeletonPulse = { duration: 800, minOpacity: 0.45 } as const;
 
 /** Ruler snap to the nearest integer after a drag ends. */
 export const rulerSettle = { duration: 120 } as const;
+
+/** Snappy spring with no visible overshoot on layout (press scale, heart pop, §8.1). */
+export const spring = { damping: 18, stiffness: 320, reduceMotion } as const;
+
+/** Favorite heart pop: 1 → 1.2 → 1 when it turns on (§8.1). */
+export const heartPop = { peakScale: 1.2 } as const;
