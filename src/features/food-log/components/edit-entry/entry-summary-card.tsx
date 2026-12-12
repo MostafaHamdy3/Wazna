@@ -8,7 +8,7 @@ import type { LogEntry } from '../../model/log-entry';
 
 interface EntrySummaryCardProps {
   name: string;
-  /** «متسجّل في الغدا · النهاردة». */
+  /** «متسجّل في الغداء · النهاردة». */
   subtitle: string;
   /** What is logged now (before this edit). */
   macros: Pick<LogEntry, 'kcal' | 'protein' | 'carbs' | 'fat'>;

@@ -32,7 +32,7 @@ export const useAddToLog = () => {
         void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
         router.dismissTo('/');
         showToast({
-          message: t('food.details.added', { meal: t(`mealTimes.${entry.mealTime}`) }),
+          message: t(`food.details.added.${entry.mealTime}`),
           action: { label: t('common.undo'), onPress: () => removeEntry.mutate(id) },
         });
       },

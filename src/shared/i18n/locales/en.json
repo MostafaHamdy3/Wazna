@@ -318,7 +318,12 @@
       "mealTitle": "Which meal?",
       "addToday": "Add to today's log — {{kcal}} kcal",
       "addDay": "Add to {{date}} — {{kcal}} kcal",
-      "added": "Added to {{meal}}",
+      "added": {
+        "breakfast": "Added to Breakfast",
+        "lunch": "Added to Lunch",
+        "dinner": "Added to Dinner",
+        "snack": "Added to Snacks"
+      },
       "addError": "We couldn't add this food. Try again.",
       "notFoundTitle": "This food doesn't exist",
       "notFoundMessage": "It may have been deleted. Go back and search again.",
