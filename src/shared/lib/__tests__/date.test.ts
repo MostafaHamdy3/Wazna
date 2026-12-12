@@ -1,8 +1,10 @@
 import {
   dayOfMonth,
   formatLongDate,
+  formatMediumDate,
   fromDateKey,
   isDateKey,
+  shiftDays,
   shiftWeek,
   toDateKey,
   weekOf,
@@ -48,5 +50,19 @@ describe('formatLongDate', () => {
   it('uses Western digits in both languages', () => {
     expect(formatLongDate('2026-11-27', 'ar')).toBe('الجمعة، 27 نوفمبر 2026');
     expect(formatLongDate('2026-11-27', 'en')).toBe('Friday, November 27, 2026');
+  });
+});
+
+describe('shiftDays', () => {
+  it('crosses month and year boundaries', () => {
+    expect(shiftDays('2026-12-31', 1)).toBe('2027-01-01');
+    expect(shiftDays('2026-03-01', -1)).toBe('2026-02-28');
+  });
+});
+
+describe('formatMediumDate', () => {
+  it('shows day, month and year with Western digits', () => {
+    expect(formatMediumDate('2026-11-27', 'ar')).toBe('27 نوفمبر 2026');
+    expect(formatMediumDate('2026-11-27', 'en')).toBe('Nov 27, 2026');
   });
 });

@@ -1,8 +1,8 @@
 export { Banner, type BannerProps } from './banner';
 export { Button, type ButtonProps, type ButtonSize, type ButtonVariant } from './button';
 export { Card, type CardProps } from './card';
+export { ChartBox, type ChartBoxProps } from './chart-box';
 export { Chip, type ChipProps } from './chip';
-export { ComingSoon, type ComingSoonProps } from './coming-soon';
 export { ConfirmDialog, type ConfirmDialogProps } from './confirm-dialog';
 export { EmptyState, type EmptyStateProps } from './empty-state';
 export { ErrorBoundary } from './error-boundary';

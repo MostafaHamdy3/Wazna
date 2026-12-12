@@ -1,0 +1,39 @@
+# Onboarding → T3-A shows the start weight → S6 logs a new one → history + summary update.
+# testIDs only (text changes between languages).
+appId: com.mostafa7amdy.wazna
+---
+- runFlow: onboarding.yaml
+- tapOn:
+    id: tab-progress
+# The onboarding weight is the first weigh-in.
+- assertVisible:
+    id: weight-summary
+# S6: −0.5 kg for today, save (replaces today's onboarding entry: one entry per day).
+- tapOn:
+    id: weight-log-button
+- waitForAnimationToEnd
+- tapOn:
+    id: weight-quick--0.5
+- assertVisible:
+    id: weight-from-start
+- tapOn:
+    id: weight-save
+- waitForAnimationToEnd
+# The chart needs two days, so log yesterday too (older than today: targets stay).
+- tapOn:
+    id: weight-log-button
+- waitForAnimationToEnd
+- tapOn:
+    id: weight-date-prev
+- assertVisible:
+    id: weight-past-note
+- tapOn:
+    id: weight-save
+- waitForAnimationToEnd
+- assertVisible:
+    id: weight-chart
+# Reports tab switches and shows its period controls.
+- tapOn:
+    id: progress-reports
+- assertVisible:
+    id: reports-range

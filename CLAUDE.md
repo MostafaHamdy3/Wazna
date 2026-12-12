@@ -93,7 +93,7 @@ A bilingual (Arabic RTL + English) nutrition app. The user enters body data and 
 | Crash reporting    | **@sentry/react-native** (Expo config plugin)                                  | No PII, user can opt out (§9.11)                                                    |
 | E2E tests          | **Maestro** (CLI, not an npm dependency)                                       | Flows in `.maestro/` (§20.3)                                                        |
 | CI                 | GitHub Actions                                                                 | §20.2                                                                               |
-| Charts             | react-native-gifted-charts (+ expo-linear-gradient)                            |                                                                                     |
+| Charts             | react-native-gifted-charts (+ expo-linear-gradient, tslib)                     | tslib: undeclared runtime dependency of gifted-charts (owner decision 2026-12-12)   |
 | Fonts              | @expo-google-fonts/ibm-plex-sans-arabic + expo-font                            |                                                                                     |
 | IDs                | expo-crypto (`randomUUID`)                                                     |                                                                                     |
 | Dates              | date-fns (+ `ar` locale)                                                       |                                                                                     |
@@ -1007,6 +1007,10 @@ The orchestrator runs all supporting providers, merges results, and uses the cac
 - **T3:** segmented control switching between **T3-A Weight** and **T3-B Reports**, inside one tab route.
   - T3-A: summary, chart (30/90/all), paginated history, «سجّل وزنك» → S6.
   - T3-B: §16.
+  - Owner decisions 2026-12-12:
+    - The profile weight is the first weight entry: whenever a profile exists and `weight_logs` is empty (right after O7, or an install from before weight logging), it is logged for today. «من البداية» = first entry → latest entry.
+    - The summary's goal chip shows the goal type only (lose / maintain / gain). There is no target weight, so S6 has no «المتبقي للهدف» row.
+    - S6 date: ‹ › day arrows (no date-picker dependency), never in the future. Saving a past date updates `profile.weightKg` only when it is the latest entry.
 - **T4:**
   - Profile card → S8. Targets card.
   - Settings rows → S5-A / S5-B / S5-C. No crash-report switch (owner decision 2026-12-12).

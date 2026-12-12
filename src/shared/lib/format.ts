@@ -15,3 +15,9 @@ export const formatOneDecimal = (n: number) => oneDecimal.format(n);
 
 /** 1748.75 → "1,748.75", 80 → "80", 1.375 → "1.375" */
 export const formatNumber = (n: number) => upToThreeDecimals.format(n);
+
+/** −2.5 → "−2.5", 0.4 → "+0.4", 0 → "0.0". The true minus sign reads better next to Arabic text. */
+export const formatSignedOneDecimal = (n: number) => {
+  const sign = n > 0 ? '+' : n < 0 ? '−' : '';
+  return `${sign}${oneDecimal.format(Math.abs(n))}`;
+};

@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
+import { StartWeightBackfill } from '@/features/weight';
 import { DatabaseProvider } from '@/shared/db';
 import { QueryProvider } from '@/shared/query';
 import { ToastHost } from '@/shared/toast';
@@ -32,6 +33,7 @@ export const AppShell = ({ keyHex, children }: AppShellProps) => {
             <DatabaseProvider keyHex={keyHex}>
               <RepositoriesProvider>
                 <HideSplash />
+                <StartWeightBackfill />
                 {children}
                 <ToastHost />
               </RepositoriesProvider>
