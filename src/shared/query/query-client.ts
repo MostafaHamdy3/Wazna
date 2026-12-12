@@ -5,7 +5,7 @@ import { QueryClient } from '@tanstack/react-query';
  * Local SQLite queries set `staleTime: Infinity` + explicit invalidation per query;
  * network queries (online search) set their own staleTime / placeholderData.
  */
-export function createQueryClient(): QueryClient {
+export const createQueryClient = (): QueryClient => {
   return new QueryClient({
     defaultOptions: {
       queries: {
@@ -18,4 +18,4 @@ export function createQueryClient(): QueryClient {
       },
     },
   });
-}
+};

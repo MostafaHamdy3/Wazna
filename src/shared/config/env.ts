@@ -31,7 +31,10 @@ const readRaw = () => ({
   privacyPolicyUrl: process.env.EXPO_PUBLIC_PRIVACY_POLICY_URL,
 });
 
-export function parseEnv(raw: Record<keyof Env, string | undefined>, isDev: boolean): RuntimeEnv {
+export const parseEnv = (
+  raw: Record<keyof Env, string | undefined>,
+  isDev: boolean,
+): RuntimeEnv => {
   const result = envSchema.safeParse(raw);
   if (result.success) return result.data;
 
@@ -51,12 +54,12 @@ export function parseEnv(raw: Record<keyof Env, string | undefined>, isDev: bool
     offUserAgent: fieldOk('offUserAgent'),
     privacyPolicyUrl: fieldOk('privacyPolicyUrl'),
   };
-}
+};
 
 let cached: RuntimeEnv | null = null;
 
 /** Parsed once, on first use (nothing reads env during startup). */
-export function getEnv(): RuntimeEnv {
+export const getEnv = (): RuntimeEnv => {
   cached ??= parseEnv(readRaw(), __DEV__);
   return cached;
-}
+};

@@ -1,6 +1,7 @@
 import { createMMKV, type MMKV } from 'react-native-mmkv';
 
-import { deriveMmkvKey, type EncryptionSecret } from './encryption-key';
+import { deriveMmkvKey } from './derive-mmkv-key';
+import type { EncryptionSecret } from './encryption-key';
 
 /**
  * Single encrypted MMKV instance (§9.1, §10.3).
@@ -11,7 +12,7 @@ const MMKV_ID = 'wazna';
 
 let instance: MMKV | null = null;
 
-export async function initStorage(secret: EncryptionSecret): Promise<MMKV> {
+export const initStorage = async (secret: EncryptionSecret): Promise<MMKV> => {
   if (instance) return instance;
   instance = createMMKV({
     id: MMKV_ID,
@@ -19,18 +20,14 @@ export async function initStorage(secret: EncryptionSecret): Promise<MMKV> {
     encryptionType: 'AES-256',
   });
   return instance;
-}
+};
 
-export function getStorage(): MMKV {
+export const getStorage = (): MMKV => {
   if (!instance) throw new Error('Storage used before initStorage()');
   return instance;
-}
+};
 
-/** All MMKV keys share this prefix (§10.3). */
-export const storageKeys = {
-  profile: 'wazna.profile',
-  settings: 'wazna.settings',
-  seedVersion: 'wazna.seedVersion',
-  usdaRate: 'wazna.usda.rate',
-  offRate: 'wazna.off.rate',
-} as const;
+/** Removes every key (delete-all / E1). No-op if storage was never initialized. */
+export const clearStorage = (): void => {
+  instance?.clearAll();
+};

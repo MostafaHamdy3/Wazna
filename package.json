@@ -32,6 +32,7 @@
     "expo-updates": "~58.0.23",
     "expo-web-browser": "~58.1.0",
     "i18next": "^27.2.10",
+    "lucide-react-native": "^1.87.0",
     "react": "19.3.0",
     "react-hook-form": "^7.92.0",
     "react-i18next": "^18.0.3",
@@ -60,7 +61,6 @@
     "jest": "^30.5.2",
     "jest-expo": "^58.0.16",
     "prettier": "^3.10.1",
-    "react-native-svg-transformer": "^1.5.3",
     "typescript": "~6.0.3"
   },
   "scripts": {
@@ -82,6 +82,12 @@
       "/node_modules/",
       "/android/",
       "/ios/"
+    ],
+    "moduleNameMapper": {
+      "^lucide-react-native/icons/(.*)$": "<rootDir>/node_modules/lucide-react-native/dist/cjs/icons/$1.js"
+    },
+    "setupFiles": [
+      "<rootDir>/jest/setup.js"
     ]
   }
 }

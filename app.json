@@ -14,7 +14,8 @@
         "tinted": "./assets/images/ios-tinted.png"
       },
       "infoPlist": {
-        "CFBundleLocalizations": ["ar", "en"]
+        "CFBundleLocalizations": ["ar", "en"],
+        "CFBundleAllowMixedLocalizations": true
       }
     },
     "android": {
@@ -27,6 +28,10 @@
       "predictiveBackGestureEnabled": false,
       "allowBackup": false,
       "package": "com.mostafa7amdy.wazna"
+    },
+    "locales": {
+      "ar": "./languages/ar.json",
+      "en": "./languages/en.json"
     },
     "plugins": [
       "expo-router",

@@ -47,6 +47,7 @@ coverage/
 
 # local Claude Code settings
 .claude/settings.local.json
+CLAUDE.md
 
 # typescript
 *.tsbuildinfo
