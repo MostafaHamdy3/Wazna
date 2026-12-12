@@ -8,6 +8,7 @@ import { Text } from '@/shared/ui';
 import { ButtonsSection } from '../components/buttons-section';
 import { ChipsSection } from '../components/chips-section';
 import { DbStatus } from '../components/db-status';
+import { FiltersSection } from '../components/filters-section';
 import { IconsSection } from '../components/icons-section';
 import { InputsSection } from '../components/inputs-section';
 import { OptionCardsSection } from '../components/option-cards-section';
@@ -31,6 +32,7 @@ export const KitScreen = () => {
       <ChipsSection />
       <OptionCardsSection />
       <InputsSection />
+      <FiltersSection />
       <RingSection />
       <StatesSection />
       <IconsSection />

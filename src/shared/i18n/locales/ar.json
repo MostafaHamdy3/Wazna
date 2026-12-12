@@ -20,7 +20,12 @@
     "comingSoon": {
       "title": "قريب جدًا",
       "message": "الصفحة دي لسه بنجهزها."
-    }
+    },
+    "undo": "تراجع",
+    "today": "النهاردة",
+    "favoriteOn": "ضيف للمفضلة",
+    "favoriteOff": "شيل من المفضلة",
+    "close": "اقفل"
   },
   "units": {
     "kcal": "سعر",
@@ -163,34 +168,32 @@
   },
   "today": {
     "greeting": {
-      "morning": "صباح الخير يا {{name}}",
-      "evening": "مساء الخير يا {{name}}",
-      "morningNoName": "صباح الخير",
-      "eveningNoName": "مساء الخير"
+      "withName": "مرحبا يا {{name}}",
+      "noName": "مرحبا"
     },
     "profileLabel": "افتح حسابي",
     "week": {
       "title": "أيام الأسبوع",
-      "todayLabel": "النهارده ({{day}})",
+      "todayLabel": "النهاردة ({{day}})",
       "previous": "الأسبوع اللي فات",
       "next": "الأسبوع الجاي",
-      "backToToday": "رجوع للنهارده",
+      "backToToday": "رجوع للنهاردة",
       "hasLogs": "فيه تسجيل",
       "days": {
-        "sun": "أحد",
-        "mon": "اتنين",
-        "tue": "تلات",
-        "wed": "أربع",
-        "thu": "خميس",
-        "fri": "جمعة",
-        "sat": "سبت"
+        "sun": "الأحد",
+        "mon": "الاتنين",
+        "tue": "التلات",
+        "wed": "الأربع",
+        "thu": "الخميس",
+        "fri": "الجمعة",
+        "sat": "السبت"
       }
     },
     "calories": {
       "remaining": "سعر فاضلك",
       "over": "سعر زيادة",
       "of": "من {{target}}",
-      "eatenToday": "أكلت النهارده",
+      "eatenToday": "أكلت النهاردة",
       "eaten": "أكلت",
       "goal": "الهدف الكلي",
       "completion": "نسبة الإنجاز اليومي",
@@ -230,12 +233,134 @@
         "snack": "لسه مسجلتش سناكس"
       }
     },
+    "entry": {
+      "title": "تعديل الصنف في السجل",
+      "loggedIn": "متسجّل في {{meal}} · {{date}}",
+      "todayDate": "النهاردة",
+      "currentMacros": "الماكروز الحالية:",
+      "macro": "{{label}}: {{value}} جم",
+      "mealTitle": "غيّر الوجبة",
+      "save": "احفظ التعديل — {{kcal}} سعر",
+      "saved": "اتحفظ التعديل",
+      "saveError": "مقدرناش نحفظ التعديل. جرب تاني.",
+      "deletePrompt": "مش محتاج الصنف ده في السجل؟",
+      "delete": "امسح من السجل",
+      "deleteTitle": "تمسح الصنف ده؟",
+      "deleteMessage": "هيتشال من سجل {{date}}، وهتتحدث السعرات على طول.",
+      "deleteConfirm": "امسح",
+      "deleted": "اتمسح من السجل",
+      "notFoundTitle": "الصنف ده مش موجود",
+      "notFoundMessage": "يمكن اتمسح من السجل.",
+      "loadError": "مقدرناش نحمّل الصنف.",
+      "editHint": "دوس عشان تعدّل الكمية أو الوجبة"
+    },
     "addFood": "أضف أكلة",
     "loadError": "مقدرناش نجيب سجل اليوم."
   },
-  "foods": {},
-  "food": {},
-  "search": {},
+  "foods": {
+    "title": "الأكلات",
+    "searchLabel": "دوّر على أكلة",
+    "searchPlaceholder": "دوّر على أكلة… (مثلًا: كشري)",
+    "clearSearch": "امسح البحث",
+    "tabsLabel": "نوع الأكلات",
+    "tabs": {
+      "all": "الكل ({{count}})",
+      "favorites": "المفضلة ({{count}})",
+      "mine": "أكلاتي ({{count}})"
+    },
+    "categoriesLabel": "الفئات",
+    "addingTo": "هتضيف لـ:",
+    "addingToMeal": "{{meal}} ({{day}})",
+    "changeMeal": "تغيير الوجبة",
+    "mealPickerLabel": "اختار الوجبة",
+    "row": {
+      "serving": "{{label}} ({{grams}} جم)",
+      "protein": "{{value}} جم بروتين",
+      "estimate": "تقريبي"
+    },
+    "searchOnline": "مش لاقي اللي بتدور عليه؟ ابحث أونلاين",
+    "addFood": "أضف أكلة",
+    "loadError": "مقدرناش نحمّل الأكلات.",
+    "empty": {
+      "searchTitle": "مش موجودة في القائمة",
+      "searchMessage": "جرب اسم تاني، أو دوّر عليها أونلاين.",
+      "searchAction": "ابحث أونلاين",
+      "favoritesTitle": "لسه مضفتش أكلات للمفضلة",
+      "favoritesMessage": "دوس على القلب جنب أي أكلة عشان تلاقيها هنا بسرعة.",
+      "mineTitle": "ضيف أكلة بتعملها في البيت",
+      "mineMessage": "هنحسبلك سعراتها كل مرة تسجلها.",
+      "categoryTitle": "مفيش أكلات هنا",
+      "categoryMessage": "جرب فئة تانية."
+    }
+  },
+  "food": {
+    "details": {
+      "edit": "عدّل الأكلة",
+      "delete": "امسح الأكلة",
+      "estimate": "قيمة تقريبية",
+      "estimateNote": "القيمة بتختلف حسب طريقة التحضير.",
+      "amountTitle": "تحديد الكمية",
+      "amountModeLabel": "طريقة الكمية",
+      "servings": "حصص",
+      "grams": "جرامات",
+      "servingsLabel": "عدد الحصص",
+      "servingsValue": "{{count}} {{label}}",
+      "servingEquals": "يعادل حوالي {{grams}} جم",
+      "gramsLabel": "الكمية بالجرام",
+      "gramsError": "اكتب رقم من 1 لـ 5000",
+      "nutritionTitle": "القيمة الغذائية",
+      "kcalUnit": "سعر حراري",
+      "protein": "بروتين",
+      "carbs": "كارب",
+      "fat": "دهون",
+      "splitLabel": "تقسيمة السعرات:",
+      "split": "بروتين {{protein}}% · كارب {{carbs}}% · دهون {{fat}}%",
+      "mealTitle": "هيتسجل في أنهي وجبة؟",
+      "addToday": "أضف لسجل النهاردة — {{kcal}} سعر",
+      "addDay": "أضف لسجل {{date}} — {{kcal}} سعر",
+      "added": "اتضافت لـ{{meal}}",
+      "addError": "مقدرناش نضيف الأكلة. جرب تاني.",
+      "notFoundTitle": "الأكلة دي مش موجودة",
+      "notFoundMessage": "يمكن اتمسحت. ارجع للقائمة ودوّر تاني.",
+      "loadError": "مقدرناش نحمّل الأكلة.",
+      "deleteTitle": "تمسح الأكلة؟",
+      "deleteMessage": "هتتشال من أكلاتي، واللي سجلته منها قبل كده هيفضل في السجل.",
+      "deleteConfirm": "امسح",
+      "deleted": "اتمسحت الأكلة"
+    },
+    "form": {
+      "createTitle": "أضف أكلة جديدة",
+      "editTitle": "عدّل أكلتك",
+      "subtitle": "لو بتعمل وصفة في البيت أو أكل خاص بيك، اكتب بياناته هنا وهنحسبلك سعراته كل مرة تسجله.",
+      "name": "الاسم بالعربي",
+      "otherName": "الاسم بالإنجليزي (اختياري)",
+      "servingLabel": "وصف الحصة",
+      "servingLabelPlaceholder": "مثلًا: طبق",
+      "servingG": "وزن الحصة",
+      "perServingTitle": "القيم الغذائية لكل حصة",
+      "kcal": "السعرات",
+      "protein": "البروتين",
+      "carbs": "الكارب",
+      "fat": "الدهون",
+      "category": "تصنيف الأكلة",
+      "mismatch": "السعرات مش متوافقة مع البروتين والكارب والدهون، راجعها. (المحسوب منهم: {{kcal}} سعر)",
+      "save": "احفظ",
+      "saveError": "مقدرناش نحفظ الأكلة. جرب تاني.",
+      "saved": "اتحفظت الأكلة",
+      "errors": {
+        "required": "الخانة دي مطلوبة",
+        "tooLong": "الكلام طويل أوي",
+        "number": "اكتب رقم صحيح",
+        "servingRange": "الوزن لازم يكون من 1 لـ 2000 جم",
+        "kcalRange": "السعرات لازم تكون من 0 لـ 5000",
+        "macroRange": "القيمة لازم تكون من 0 لـ 1000 جم",
+        "category": "اختار تصنيف"
+      }
+    }
+  },
+  "search": {
+    "title": "بحث أونلاين"
+  },
   "progress": {},
   "reports": {},
   "profile": {},
@@ -273,7 +398,22 @@
     "offlineTitle": "مفيش نت دلوقتي",
     "offlineMessage": "بس تقدر تدور في القائمة اللي على الجهاز عادي."
   },
-  "categories": {},
+  "categories": {
+    "all": "الكل",
+    "proteins": "بروتين",
+    "breakfast": "فطار",
+    "egyptian_dishes": "أكلات مصري",
+    "carbs": "نشويات",
+    "dairy": "ألبان",
+    "fast_food": "فاست فود",
+    "vegetables": "خضار",
+    "fruits": "فاكهة",
+    "nuts_snacks": "مكسرات وسناكس",
+    "sweets": "حلويات",
+    "drinks": "مشروبات",
+    "extras": "إضافات",
+    "online": "من النت"
+  },
   "mealTimes": {
     "breakfast": "الفطار",
     "lunch": "الغدا",

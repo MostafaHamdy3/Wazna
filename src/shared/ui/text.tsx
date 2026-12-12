@@ -35,6 +35,13 @@ const weightClass: Record<TextWeight, string> = {
   bold: 'font-bold ltr:font-en-bold',
 };
 
+/**
+ * A `text-<color token>` class in `className`. Uniwind doesn't merge conflicting classes:
+ * with two text colors the CSS order wins, not the class order, so the default is dropped instead.
+ */
+const TEXT_COLOR_CLASS =
+  /(^|\s)text-(background|foreground|surface(-2)?|muted|border|primary(-foreground|-soft)?|success|warning|danger|kcal|protein|carbs|fat|water)(\s|$)/;
+
 export interface TextProps extends RNTextProps {
   variant?: TextVariant;
   /** Overrides the variant's default weight. */
@@ -43,9 +50,10 @@ export interface TextProps extends RNTextProps {
 }
 
 export const Text = ({ variant = 'body', weight, className, ...rest }: TextProps) => {
+  const colorClass = className && TEXT_COLOR_CLASS.test(className) ? '' : 'text-foreground';
   return (
     <RNText
-      className={`text-start text-foreground ${sizeClass[variant]} ${
+      className={`text-start ${colorClass} ${sizeClass[variant]} ${
         weightClass[weight ?? defaultWeight[variant]]
       } ${className ?? ''}`}
       {...rest}

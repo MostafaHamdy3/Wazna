@@ -2,9 +2,12 @@ import type { SQLiteDatabase } from 'expo-sqlite';
 
 import { createSqliteLogsRepository } from '../data/sqlite-logs.repository';
 
+jest.mock('expo-crypto', () => ({ randomUUID: () => 'uuid-1' }));
+
 const row = {
   id: 'log-1',
   food_id: 'seed:foul',
+  date: '2026-11-27',
   food_name_ar: 'فول مدمس',
   food_name_en: 'Foul',
   meal_time: 'breakfast',
@@ -62,6 +65,78 @@ describe('SQLite logs repository', () => {
       carbs: 0,
       fat: 0,
     });
+  });
+
+  it('adds an entry by copying a scaled snapshot from the food', async () => {
+    const runAsync = jest.fn(async () => ({ changes: 1, lastInsertRowId: 1 }));
+    const db = { runAsync } as unknown as SQLiteDatabase;
+    const id = await createSqliteLogsRepository(db).add({
+      foodId: 'seed:koshary',
+      date: '2026-12-12',
+      mealTime: 'lunch',
+      grams: 350,
+    });
+
+    expect(id).toBe('uuid-1');
+    const [sql, params] = runAsync.mock.calls[0] as unknown as [string, unknown[]];
+    expect(sql).toContain('INSERT INTO food_logs');
+    expect(sql).toContain('FROM foods WHERE id = ?');
+    expect(sql).toContain('ROUND(kcal_100g * ? / 100, 1)');
+    expect(sql).not.toContain('koshary');
+    expect(params[0]).toBe('uuid-1');
+    expect(params.at(-1)).toBe('seed:koshary');
+  });
+
+  it('returns null when the food does not exist', async () => {
+    const db = {
+      runAsync: jest.fn(async () => ({ changes: 0, lastInsertRowId: 0 })),
+    } as unknown as SQLiteDatabase;
+    await expect(
+      createSqliteLogsRepository(db).add({
+        foodId: 'seed:missing',
+        date: '2026-12-12',
+        mealTime: 'lunch',
+        grams: 100,
+      }),
+    ).resolves.toBeNull();
+  });
+
+  it('removes an entry by id', async () => {
+    const runAsync = jest.fn(async () => ({ changes: 1, lastInsertRowId: 0 }));
+    await createSqliteLogsRepository({ runAsync } as unknown as SQLiteDatabase).remove('log-1');
+    expect(runAsync.mock.calls[0]).toEqual(['DELETE FROM food_logs WHERE id = ?', ['log-1']]);
+  });
+
+  it('gets one entry by id with its food serving, or null', async () => {
+    const db = fakeDb([], row);
+    const entry = await createSqliteLogsRepository(db).getById('log-1');
+    const [sql, params] = db.getFirstAsync.mock.calls[0] as unknown as [string, unknown[]];
+    expect(sql).toContain('LEFT JOIN foods f');
+    expect(sql).toContain('WHERE l.id = ?');
+    expect(params).toEqual(['log-1']);
+    expect(entry).toMatchObject({ id: 'log-1', date: '2026-11-27', grams: 250, servingG: 250 });
+
+    await expect(createSqliteLogsRepository(fakeDb()).getById('nope')).resolves.toBeNull();
+  });
+
+  it('updates amount and meal, rescaling macros from the food or the snapshot', async () => {
+    const runAsync = jest.fn(async () => ({ changes: 1, lastInsertRowId: 0 }));
+    const repo = createSqliteLogsRepository({ runAsync } as unknown as SQLiteDatabase);
+    await expect(repo.update('log-1', { grams: 150, mealTime: 'lunch' })).resolves.toBe(true);
+
+    const [sql, params] = runAsync.mock.calls[0] as unknown as [string, unknown[]];
+    expect(sql).toContain('UPDATE food_logs');
+    expect(sql).toContain('ROUND(f.kcal_100g * ? / 100, 1)');
+    expect(sql).toContain('ROUND(kcal * ? / grams, 1)'); // food deleted → own snapshot
+    expect(sql).not.toContain('150');
+    expect(params).toEqual(['lunch', ...Array<number>(9).fill(150), 'log-1']);
+    expect(sql.split('?').length - 1).toBe(params.length);
+  });
+
+  it('reports a missing entry on update', async () => {
+    const runAsync = jest.fn(async () => ({ changes: 0, lastInsertRowId: 0 }));
+    const repo = createSqliteLogsRepository({ runAsync } as unknown as SQLiteDatabase);
+    await expect(repo.update('gone', { grams: 100, mealTime: 'snack' })).resolves.toBe(false);
   });
 
   it('returns logged dates in range', async () => {

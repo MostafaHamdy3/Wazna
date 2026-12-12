@@ -11,7 +11,7 @@ interface GreetingProps {
   onOpenProfile: () => void;
 }
 
-/** «صباح الخير يا أحمد» + the selected day's date + avatar (→ T4). */
+/** Avatar (→ T4) beside «مرحبا يا أحمد» + the selected day's date. */
 export const Greeting = ({ date, onOpenProfile }: GreetingProps) => {
   const { t, i18n } = useTranslation();
   const greeting = useGreeting();
@@ -19,14 +19,6 @@ export const Greeting = ({ date, onOpenProfile }: GreetingProps) => {
 
   return (
     <View className="flex-row items-center gap-3">
-      <View className="flex-1 gap-0.5">
-        <Text variant="h2" accessibilityRole="header">
-          {greeting.text}
-        </Text>
-        <Text variant="body-sm" className="text-muted" testID="today-date">
-          {formatLongDate(date, i18n.language)}
-        </Text>
-      </View>
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={t('today.profileLabel')}
@@ -39,6 +31,14 @@ export const Greeting = ({ date, onOpenProfile }: GreetingProps) => {
           </Text>
         ) : null}
       </Pressable>
+      <View className="flex-1 gap-0.5">
+        <Text variant="h2" accessibilityRole="header">
+          {greeting.text}
+        </Text>
+        <Text variant="body-sm" className="text-muted" testID="today-date">
+          {formatLongDate(date, i18n.language)}
+        </Text>
+      </View>
     </View>
   );
 };

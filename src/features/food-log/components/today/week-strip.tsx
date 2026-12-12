@@ -14,7 +14,7 @@ interface WeekStripProps {
   onSelect: (date: DateKey) => void;
 }
 
-/** 7 day pills (Sat → Fri), week paging, and «رجوع للنهارده» on past days. */
+/** 7 day pills (Sat → Fri), week paging, and «رجوع للنهاردة» on past days. */
 export const WeekStrip = ({ date, today, onSelect }: WeekStripProps) => {
   const { t } = useTranslation();
   const week = useWeekStrip(date, today, onSelect);

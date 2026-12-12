@@ -24,3 +24,9 @@ export const entryAmount = (entry: LogEntry, language: string): EntryAmount => {
   const rounded = Math.round(count * 2) / 2;
   return rounded === 1 ? { kind: 'serving', label } : { kind: 'servings', count: rounded, label };
 };
+
+/** The entry's serving label in the UI language, falling back to the other one. */
+export const entryServingLabel = (entry: LogEntry, language: string): string | null =>
+  (language === 'ar'
+    ? (entry.servingLabelAr ?? entry.servingLabelEn)
+    : (entry.servingLabelEn ?? entry.servingLabelAr)) ?? null;

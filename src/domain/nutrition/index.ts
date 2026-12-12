@@ -30,4 +30,20 @@ export {
   type MacroTotals,
   type WaterGlasses,
 } from './daily-progress';
-export { MEAL_TIMES, isMealTime, type MealTime } from './meal-time';
+export {
+  FOOD_CATEGORIES,
+  isFoodCategory,
+  type FoodCategory,
+  type StoredFoodCategory,
+} from './food-category';
+export { MEAL_TIMES, isMealTime, mealTimeAt, type MealTime } from './meal-time';
+export {
+  KCAL_MISMATCH_TOLERANCE,
+  hasKcalMismatch,
+  kcalFromMacros,
+  macroSplit,
+  per100g,
+  scale,
+  type MacroSplit,
+  type Macros,
+} from './scaling';

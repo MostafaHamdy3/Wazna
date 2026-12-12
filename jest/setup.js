@@ -50,6 +50,11 @@ jest.mock('react-native-reanimated', () => {
     return ref.current;
   };
   const passthrough = (target) => target;
+  // Layout animations (FadeInDown.duration(…).reduceMotion(…)) chain and do nothing here.
+  const layoutAnimation = () => {
+    const builder = { duration: () => builder, reduceMotion: () => builder, delay: () => builder };
+    return builder;
+  };
   return {
     __esModule: true,
     default: { View, createAnimatedComponent: (c) => c },
@@ -58,7 +63,11 @@ jest.mock('react-native-reanimated', () => {
     useAnimatedStyle: (fn) => fn(),
     useAnimatedReaction: () => {},
     withTiming: passthrough,
+    withSpring: passthrough,
+    withSequence: (...steps) => steps[steps.length - 1],
     withRepeat: passthrough,
+    FadeInDown: layoutAnimation(),
+    FadeOutDown: layoutAnimation(),
     withDecay: passthrough,
     cancelAnimation: () => {},
     // Motion tokens (src/shared/ui/motion.ts) are built from these at import time.
@@ -67,3 +76,6 @@ jest.mock('react-native-reanimated', () => {
   };
 });
 require('react-native-gesture-handler/jestSetup');
+
+// FlashList v2 measures native layout; its official helper returns fixed sizes under Jest.
+require('@shopify/flash-list/jestSetup');

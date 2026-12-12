@@ -1,0 +1,86 @@
+import { randomUUID } from 'expo-crypto';
+import type { SQLiteDatabase } from 'expo-sqlite';
+
+import { buildSearchText } from '@/shared/lib/arabic-normalize';
+
+import type { CustomFoodInput } from '../model/custom-food-mapping';
+import { buildFoodSearch, MY_FOODS_SQL } from './food-search-sql';
+import { FOOD_COLUMNS, toFood, type FoodRow } from './food-row';
+import type { FoodsRepository } from './foods.repository';
+
+/** Bound values shared by create and update, in this column order. */
+const customValues = (input: CustomFoodInput, now: number) => [
+  input.nameAr,
+  input.nameEn,
+  input.category,
+  input.per100g.kcal,
+  input.per100g.protein,
+  input.per100g.carbs,
+  input.per100g.fat,
+  input.servingG,
+  input.servingLabel,
+  input.servingLabel,
+  buildSearchText([input.nameAr, input.nameEn]),
+  now,
+];
+
+/** SQLite implementation. Parameterized statements only (§9.3). */
+export const createSqliteFoodsRepository = (db: SQLiteDatabase): FoodsRepository => ({
+  search: async (query) => {
+    const { sql, params } = buildFoodSearch(query);
+    const rows = await db.getAllAsync<FoodRow>(sql, params);
+    return rows.map(toFood);
+  },
+
+  counts: async () => {
+    const row = await db.getFirstAsync<{ all: number; favorites: number; mine: number }>(
+      `SELECT COUNT(*) AS "all", COALESCE(SUM(is_favorite), 0) AS favorites,
+              COALESCE(SUM(${MY_FOODS_SQL}), 0) AS mine
+         FROM foods`,
+    );
+    return row ?? { all: 0, favorites: 0, mine: 0 };
+  },
+
+  getById: async (id) => {
+    const row = await db.getFirstAsync<FoodRow>(
+      `SELECT ${FOOD_COLUMNS} FROM foods WHERE id = ?`,
+      [id],
+    );
+    return row ? toFood(row) : null;
+  },
+
+  setFavorite: async (id, favorite) => {
+    await db.runAsync('UPDATE foods SET is_favorite = ?, updated_at = ? WHERE id = ?', [
+      favorite ? 1 : 0,
+      Date.now(),
+      id,
+    ]);
+  },
+
+  createCustom: async (input) => {
+    const id = `custom:${randomUUID()}`;
+    const now = Date.now();
+    await db.runAsync(
+      `INSERT INTO foods (name_ar, name_en, category, kcal_100g, protein_100g, carbs_100g,
+                          fat_100g, serving_g, serving_label_ar, serving_label_en, search_text,
+                          updated_at, id, source, created_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'custom', ?)`,
+      [...customValues(input, now), id, now],
+    );
+    return id;
+  },
+
+  updateCustom: async (id, input) => {
+    await db.runAsync(
+      `UPDATE foods SET name_ar = ?, name_en = ?, category = ?, kcal_100g = ?, protein_100g = ?,
+              carbs_100g = ?, fat_100g = ?, serving_g = ?, serving_label_ar = ?,
+              serving_label_en = ?, search_text = ?, updated_at = ?
+        WHERE id = ? AND source = 'custom'`,
+      [...customValues(input, Date.now()), id],
+    );
+  },
+
+  deleteCustom: async (id) => {
+    await db.runAsync("DELETE FROM foods WHERE id = ? AND source = 'custom'", [id]);
+  },
+});

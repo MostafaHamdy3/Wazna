@@ -7,6 +7,7 @@ export { ConfirmDialog, type ConfirmDialogProps } from './confirm-dialog';
 export { EmptyState, type EmptyStateProps } from './empty-state';
 export { ErrorBoundary } from './error-boundary';
 export { Fab, type FabProps } from './fab';
+export { FilterChip, type FilterChipProps } from './filter-chip';
 export { FieldLabel, type FieldLabelProps } from './field-label';
 export { GlassTabBar, useTabBarInset, type GlassTabBarProps } from './glass-tab-bar';
 export { IconBadge, type IconBadgeProps } from './icon-badge';
@@ -17,9 +18,19 @@ export { OptionCard, type OptionCardProps } from './option-card';
 export { OptionGroup, type OptionGroupProps, type OptionView } from './option-group';
 export { ProgressRing, type ProgressRingProps } from './progress-ring';
 export { RulerSlider, type RulerSliderProps } from './ruler-slider';
+export { SearchField, type SearchFieldProps } from './search-field';
+export { ScreenScaffold, type ScreenScaffoldProps } from './screen-scaffold';
+export { ScreenHeader, type ScreenHeaderProps } from './screen-header';
+export {
+  SegmentedControl,
+  type SegmentOption,
+  type SegmentedControlProps,
+} from './segmented-control';
 export { SelectionMark } from './selection-mark';
+export { SheetHeader, type SheetHeaderProps } from './sheet-header';
 export { Skeleton, type SkeletonProps } from './skeleton';
 export { SkeletonCard, type SkeletonCardProps } from './skeleton-card';
+export { StackedBar, type StackedBarProps, type StackedBarSegment } from './stacked-bar';
 export { StepProgress, type StepProgressProps } from './step-progress';
 export { TabBarItem, type TabBarItemProps } from './tab-bar-item';
 export { Text, type TextProps, type TextVariant, type TextWeight } from './text';

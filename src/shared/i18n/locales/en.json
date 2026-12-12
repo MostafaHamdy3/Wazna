@@ -20,7 +20,12 @@
     "comingSoon": {
       "title": "Coming soon",
       "message": "We're still building this page."
-    }
+    },
+    "undo": "Undo",
+    "today": "Today",
+    "favoriteOn": "Add to favorites",
+    "favoriteOff": "Remove from favorites",
+    "close": "Close"
   },
   "units": {
     "kcal": "kcal",
@@ -163,10 +168,8 @@
   },
   "today": {
     "greeting": {
-      "morning": "Good morning, {{name}}",
-      "evening": "Good evening, {{name}}",
-      "morningNoName": "Good morning",
-      "eveningNoName": "Good evening"
+      "withName": "Hello, {{name}}",
+      "noName": "Hello"
     },
     "profileLabel": "Open my account",
     "week": {
@@ -230,12 +233,134 @@
         "snack": "No snacks logged yet"
       }
     },
+    "entry": {
+      "title": "Edit logged item",
+      "loggedIn": "Logged in {{meal}} · {{date}}",
+      "todayDate": "today",
+      "currentMacros": "Current macros:",
+      "macro": "{{label}}: {{value}} g",
+      "mealTitle": "Change meal",
+      "save": "Save changes — {{kcal}} kcal",
+      "saved": "Changes saved",
+      "saveError": "Couldn't save your changes. Try again.",
+      "deletePrompt": "Don't need this item in your log?",
+      "delete": "Remove from log",
+      "deleteTitle": "Remove this item?",
+      "deleteMessage": "It will be removed from {{date}} and your calories will update right away.",
+      "deleteConfirm": "Remove",
+      "deleted": "Removed from log",
+      "notFoundTitle": "This item doesn't exist",
+      "notFoundMessage": "It may have been removed from your log.",
+      "loadError": "Couldn't load this item.",
+      "editHint": "Tap to change the amount or meal"
+    },
     "addFood": "Add food",
     "loadError": "We couldn't load today's log."
   },
-  "foods": {},
-  "food": {},
-  "search": {},
+  "foods": {
+    "title": "Foods",
+    "searchLabel": "Search foods",
+    "searchPlaceholder": "Search a food… (e.g. koshary)",
+    "clearSearch": "Clear search",
+    "tabsLabel": "Food lists",
+    "tabs": {
+      "all": "All ({{count}})",
+      "favorites": "Favorites ({{count}})",
+      "mine": "My foods ({{count}})"
+    },
+    "categoriesLabel": "Categories",
+    "addingTo": "Adding to:",
+    "addingToMeal": "{{meal}} ({{day}})",
+    "changeMeal": "Change meal",
+    "mealPickerLabel": "Choose a meal",
+    "row": {
+      "serving": "{{label}} ({{grams}} g)",
+      "protein": "{{value}} g protein",
+      "estimate": "Estimate"
+    },
+    "searchOnline": "Can't find it? Search online",
+    "addFood": "Add food",
+    "loadError": "We couldn't load the foods.",
+    "empty": {
+      "searchTitle": "Not in the list",
+      "searchMessage": "Try another name, or search for it online.",
+      "searchAction": "Search online",
+      "favoritesTitle": "No favorites yet",
+      "favoritesMessage": "Tap the heart next to any food to find it here quickly.",
+      "mineTitle": "Add a food you make at home",
+      "mineMessage": "We'll count its calories every time you log it.",
+      "categoryTitle": "No foods here",
+      "categoryMessage": "Try another category."
+    }
+  },
+  "food": {
+    "details": {
+      "edit": "Edit food",
+      "delete": "Delete food",
+      "estimate": "Estimated value",
+      "estimateNote": "Values vary with how it is prepared.",
+      "amountTitle": "Amount",
+      "amountModeLabel": "Amount type",
+      "servings": "Servings",
+      "grams": "Grams",
+      "servingsLabel": "Servings",
+      "servingsValue": "{{count}} × {{label}}",
+      "servingEquals": "About {{grams}} g",
+      "gramsLabel": "Amount in grams",
+      "gramsError": "Enter a number from 1 to 5000",
+      "nutritionTitle": "Nutrition",
+      "kcalUnit": "Calories",
+      "protein": "Protein",
+      "carbs": "Carbs",
+      "fat": "Fat",
+      "splitLabel": "Calorie split:",
+      "split": "Protein {{protein}}% · Carbs {{carbs}}% · Fat {{fat}}%",
+      "mealTitle": "Which meal?",
+      "addToday": "Add to today's log — {{kcal}} kcal",
+      "addDay": "Add to {{date}} — {{kcal}} kcal",
+      "added": "Added to {{meal}}",
+      "addError": "We couldn't add this food. Try again.",
+      "notFoundTitle": "This food doesn't exist",
+      "notFoundMessage": "It may have been deleted. Go back and search again.",
+      "loadError": "We couldn't load this food.",
+      "deleteTitle": "Delete this food?",
+      "deleteMessage": "It will be removed from My foods. Entries you already logged stay in your log.",
+      "deleteConfirm": "Delete",
+      "deleted": "Food deleted"
+    },
+    "form": {
+      "createTitle": "Add a new food",
+      "editTitle": "Edit your food",
+      "subtitle": "If you cook a recipe at home or have your own food, enter it here and we'll count its calories every time you log it.",
+      "name": "Name",
+      "otherName": "Arabic name (optional)",
+      "servingLabel": "Serving description",
+      "servingLabelPlaceholder": "e.g. 1 plate",
+      "servingG": "Serving weight",
+      "perServingTitle": "Nutrition per serving",
+      "kcal": "Calories",
+      "protein": "Protein",
+      "carbs": "Carbs",
+      "fat": "Fat",
+      "category": "Category",
+      "mismatch": "The calories don't match the protein, carbs and fat. Please check them. (From macros: {{kcal}} kcal)",
+      "save": "Save",
+      "saveError": "We couldn't save this food. Try again.",
+      "saved": "Food saved",
+      "errors": {
+        "required": "This field is required",
+        "tooLong": "This is too long",
+        "number": "Enter a valid number",
+        "servingRange": "Weight must be 1–2000 g",
+        "kcalRange": "Calories must be 0–5000",
+        "macroRange": "Value must be 0–1000 g",
+        "category": "Choose a category"
+      }
+    }
+  },
+  "search": {
+    "title": "Online search"
+  },
   "progress": {},
   "reports": {},
   "profile": {},
@@ -273,7 +398,22 @@
     "offlineTitle": "You're offline",
     "offlineMessage": "You can still search the list on your device."
   },
-  "categories": {},
+  "categories": {
+    "all": "All",
+    "proteins": "Proteins",
+    "breakfast": "Breakfast",
+    "egyptian_dishes": "Egyptian dishes",
+    "carbs": "Carbs",
+    "dairy": "Dairy",
+    "fast_food": "Fast food",
+    "vegetables": "Vegetables",
+    "fruits": "Fruits",
+    "nuts_snacks": "Nuts & snacks",
+    "sweets": "Sweets",
+    "drinks": "Drinks",
+    "extras": "Extras",
+    "online": "Online"
+  },
   "mealTimes": {
     "breakfast": "Breakfast",
     "lunch": "Lunch",

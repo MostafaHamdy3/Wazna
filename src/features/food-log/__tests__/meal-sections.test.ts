@@ -12,6 +12,7 @@ const entry = (
 ): LogEntry => ({
   id,
   foodId: null,
+  date: '2026-12-12',
   nameAr: 'أكلة',
   nameEn: 'Food',
   mealTime,

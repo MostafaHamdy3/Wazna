@@ -1,0 +1,22 @@
+import { createRepositoryContext } from '@/shared/lib/create-repository-context';
+
+import type { CustomFoodInput } from '../model/custom-food-mapping';
+import type { Food, FoodCounts, FoodQuery } from '../model/food';
+
+/** Foods (§12.4). Online saves (`upsertOnline`) arrive with online search. */
+export interface FoodsRepository {
+  search: (query: FoodQuery) => Promise<Food[]>;
+  /** Totals for the T2 tabs, independent of the current search. */
+  counts: () => Promise<FoodCounts>;
+  getById: (id: string) => Promise<Food | null>;
+  setFavorite: (id: string, favorite: boolean) => Promise<void>;
+  /** Returns the new food's id (`custom:<uuid>`). */
+  createCustom: (input: CustomFoodInput) => Promise<string>;
+  /** Only touches custom foods. */
+  updateCustom: (id: string, input: CustomFoodInput) => Promise<void>;
+  /** Only deletes custom foods; their log entries keep their snapshot (ON DELETE SET NULL). */
+  deleteCustom: (id: string) => Promise<void>;
+}
+
+export const [FoodsRepositoryProvider, useFoodsRepository] =
+  createRepositoryContext<FoodsRepository>('FoodsRepository');
