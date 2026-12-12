@@ -45,9 +45,10 @@ GoogleService-Info.plist
 # tests
 coverage/
 
-# local Claude Code settings
-.claude/settings.local.json
+# AI assistant files (local only)
+.claude/
 CLAUDE.md
+AGENTS.md
 
 # typescript
 *.tsbuildinfo
