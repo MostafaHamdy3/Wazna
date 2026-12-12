@@ -1,3 +1,4 @@
+import type { MealTime } from '@/domain/nutrition';
 import { createRepositoryContext } from '@/shared/lib/create-repository-context';
 
 import type { CustomFoodInput } from '../model/custom-food-mapping';
@@ -8,6 +9,8 @@ export interface FoodsRepository {
   search: (query: FoodQuery) => Promise<Food[]>;
   /** Totals for the T2 tabs, independent of the current search. */
   counts: () => Promise<FoodCounts>;
+  /** Foods that fit a meal time (their `meal_times` include it, or are NULL = any). */
+  listForMeal: (mealTime: MealTime) => Promise<Food[]>;
   getById: (id: string) => Promise<Food | null>;
   setFavorite: (id: string, favorite: boolean) => Promise<void>;
   /** Returns the new food's id (`custom:<uuid>`). */

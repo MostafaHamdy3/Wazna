@@ -13,3 +13,5 @@ export { useAddLogEntry, useRemoveLogEntry } from './hooks/use-log-mutations';
 export { mealVisuals } from './model/meal-visuals';
 export { EditEntryScreen } from './screens/edit-entry-screen';
 export { TodayScreen } from './screens/today-screen';
+export { useDailyTotals } from './hooks/use-daily-totals';
+export { useLoggedFoodIds } from './hooks/use-logged-food-ids';

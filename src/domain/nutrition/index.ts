@@ -47,3 +47,13 @@ export {
   type MacroSplit,
   type Macros,
 } from './scaling';
+export {
+  DONE_KCAL,
+  SUGGESTION_LIMITS,
+  remainingMacros,
+  suggestFoods,
+  type Suggestion,
+  type SuggestionCandidate,
+  type SuggestionReason,
+  type SuggestionsResult,
+} from './suggestions';

@@ -31,6 +31,7 @@ export const RootNavigator = () => {
         <Stack.Screen name="food/create" options={{ animation: pushAnimation }} />
         <Stack.Screen name="food/online-search" options={{ animation: pushAnimation }} />
         <Stack.Screen name="profile/edit" options={{ animation: pushAnimation }} />
+        <Stack.Screen name="suggestions" options={{ animation: pushAnimation }} />
         {/* Sheets: native form sheet with drag-to-dismiss (§8.1). */}
         <Stack.Screen name="log/[entryId]" options={SHEET_OPTIONS} />
         <Stack.Screen

@@ -1035,8 +1035,8 @@ The orchestrator runs all supporting providers, merges results, and uses the cac
 1. `remaining = target − consumed` (kcal, protein).
 2. `mealTime` by hour: 05–10:59 breakfast · 11–15:59 lunch · 16–17:59 snack · 18–22:59 dinner · else snack.
 3. Candidates: `meal_times` includes `mealTime` (or NULL). Evaluate at the default serving.
-4. If `remaining.kcal < 100`: up to 5 lowest-kcal items with reason `light`.
-5. Otherwise drop items with serving kcal > `remaining.kcal + 50`, then score:
+4. If `remaining.kcal < 100`: suggest **nothing**; show «تمام كده، انت خلّصت سعراتك» (owner decision 2026-12-12).
+5. Otherwise drop every item whose serving would pass **any** remaining value (kcal, protein, carbs or fat; owner decision 2026-12-12). If nothing is left, say no food fits. Then score:
    - `proteinFit = min(serving.protein / max(remaining.protein, 1), 1)`
    - `proteinDensity = (serving.protein × 4) / max(serving.kcal, 1)`
    - `kcalFit = clamp01(1 − |serving.kcal − mealBudget| / mealBudget)`
@@ -1046,6 +1046,7 @@ The orchestrator runs all supporting providers, merges results, and uses the cac
    - `score = proteinPriority ? 0.5·proteinFit + 0.3·proteinDensity + 0.2·kcalFit : 0.6·kcalFit + 0.4·proteinDensity`
    - Favorites +0.05; already logged today −0.1.
 6. Top N with a reason: `high_protein` | `fits_calories` | `light` | `favorite`. T1 shows 3; S7 shows up to 10. Deterministic fixture tests.
+7. The T1 card shows only on today, never on a past day (owner decision 2026-12-12).
 
 ---
 

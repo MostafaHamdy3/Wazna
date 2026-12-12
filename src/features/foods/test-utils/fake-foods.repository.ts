@@ -1,4 +1,5 @@
 /** In-memory FoodsRepository for component tests (not bundled: only tests import it). */
+import type { MealTime } from '@/domain/nutrition';
 import { buildSearchText, searchTokens } from '@/shared/lib/arabic-normalize';
 
 import type { FoodsRepository } from '../data/foods.repository';
@@ -57,6 +58,9 @@ export const createFakeFoods = (initial: Food[] = [koshary, chicken]) => {
       favorites: foods.filter((f) => f.isFavorite).length,
       mine: foods.filter((f) => f.source !== 'seed').length,
     })),
+    listForMeal: jest.fn(async (mealTime: MealTime) =>
+      foods.filter((f) => !f.mealTimes || f.mealTimes.includes(mealTime)),
+    ),
     getById: jest.fn(async (id: string) => foods.find((f) => f.id === id) ?? null),
     setFavorite: jest.fn(async (id: string, favorite: boolean) => {
       foods = foods.map((f) => (f.id === id ? { ...f, isFavorite: favorite } : f));

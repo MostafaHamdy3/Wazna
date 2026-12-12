@@ -1,4 +1,5 @@
 import { FlashList } from '@shopify/flash-list';
+import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -17,7 +18,12 @@ const FAB_CLEARANCE = 72;
  * T1 — Today. One FlashList (§7.3): the overview cards are its header, the 4 meal cards its
  * rows. Rows change size only through list data, which FlashList re-measures.
  */
-export const TodayScreen = () => {
+interface TodayScreenProps {
+  /** The suggestions card, composed by the route (§4.2). */
+  suggestions?: ReactNode;
+}
+
+export const TodayScreen = ({ suggestions }: TodayScreenProps) => {
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
   const screen = useTodayScreen();
@@ -36,6 +42,7 @@ export const TodayScreen = () => {
             today={screen.today}
             onSelectDate={screen.selectDate}
             onOpenProfile={screen.openProfile}
+            suggestions={suggestions}
           />
         }
         ListEmptyComponent={<MealsStatus status={screen.mealsStatus} onRetry={screen.retryMeals} />}
