@@ -214,7 +214,29 @@
     },
     "suggestions": {
       "title": "Suggestions for you",
-      "soon": "We'll suggest foods that fit your remaining calories once the food list is ready."
+      "screenTitle": "Suggestions",
+      "seeAll": "See all",
+      "caption": "Foods that fit what's left today ({{kcal}} kcal)",
+      "remaining": "{{kcal}} kcal and {{protein}} g protein left",
+      "details": "{{kcal}} kcal · {{protein}} g protein",
+      "proteinBadge": "{{value}}g",
+      "addHint": "Opens the food details so you can add it",
+      "mealPicker": "Meal",
+      "loadError": "We couldn't prepare your suggestions.",
+      "reasons": {
+        "high_protein": "High protein",
+        "fits_calories": "Fits your calories",
+        "light": "Light & quick",
+        "favorite": "Your favorite"
+      },
+      "done": {
+        "title": "All set, you've used up your calories 👏",
+        "message": "We won't suggest anything else today."
+      },
+      "empty": {
+        "title": "Nothing fits right now",
+        "message": "Every food would go over your remaining protein, carbs or fat."
+      }
     },
     "meals": {
       "title": "Today's meals",

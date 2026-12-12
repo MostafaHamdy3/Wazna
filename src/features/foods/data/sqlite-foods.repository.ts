@@ -4,7 +4,7 @@ import type { SQLiteDatabase } from 'expo-sqlite';
 import { buildSearchText } from '@/shared/lib/arabic-normalize';
 
 import type { CustomFoodInput } from '../model/custom-food-mapping';
-import { buildFoodSearch, MY_FOODS_SQL } from './food-search-sql';
+import { buildFoodSearch, FOOD_SEARCH_LIMIT, MY_FOODS_SQL } from './food-search-sql';
 import { FOOD_COLUMNS, toFood, type FoodRow } from './food-row';
 import type { FoodsRepository } from './foods.repository';
 
@@ -39,6 +39,17 @@ export const createSqliteFoodsRepository = (db: SQLiteDatabase): FoodsRepository
          FROM foods`,
     );
     return row ?? { all: 0, favorites: 0, mine: 0 };
+  },
+
+  listForMeal: async (mealTime) => {
+    // meal_times is a CSV ('breakfast,lunch'): wrap both sides in commas to match whole names.
+    const rows = await db.getAllAsync<FoodRow>(
+      `SELECT ${FOOD_COLUMNS} FROM foods
+        WHERE meal_times IS NULL OR (',' || meal_times || ',') LIKE ?
+        LIMIT ?`,
+      [`%,${mealTime},%`, FOOD_SEARCH_LIMIT],
+    );
+    return rows.map(toFood);
   },
 
   getById: async (id) => {

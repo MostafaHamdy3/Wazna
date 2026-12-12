@@ -1,5 +1,7 @@
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
 
+import type { MealTime } from '@/domain/nutrition';
+
 import type { FoodQuery } from '../model/food';
 import { foodKeys } from '../data/foods.keys';
 import { useFoodsRepository } from '../data/foods.repository';
@@ -32,6 +34,16 @@ export const useFood = (id: string | null) => {
     queryKey: foodKeys.detail(id ?? ''),
     queryFn: () => repository.getById(id ?? ''),
     enabled: id !== null,
+    staleTime: Infinity,
+  });
+};
+
+/** Foods that fit a meal time, for suggestions (§15). */
+export const useMealFoods = (mealTime: MealTime) => {
+  const repository = useFoodsRepository();
+  return useQuery({
+    queryKey: foodKeys.meal(mealTime),
+    queryFn: () => repository.listForMeal(mealTime),
     staleTime: Infinity,
   });
 };

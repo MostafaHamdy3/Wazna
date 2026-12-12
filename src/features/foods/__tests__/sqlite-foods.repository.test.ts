@@ -69,6 +69,15 @@ describe('SQLite foods repository', () => {
     });
   });
 
+  it('lists foods for a meal with a bound, whole-name meal match', async () => {
+    const db = fakeDb([row]);
+    const foods = await createSqliteFoodsRepository(db).listForMeal('lunch');
+    expect(foods.map((f) => f.id)).toEqual(['seed:koshary']);
+    const [sql, params] = db.getAllAsync.mock.calls[0] as unknown as [string, unknown[]];
+    expect(sql).toContain("meal_times IS NULL OR (',' || meal_times || ',') LIKE ?");
+    expect(params).toEqual(['%,lunch,%', 300]);
+  });
+
   it('returns null for a missing food', async () => {
     await expect(createSqliteFoodsRepository(fakeDb()).getById('seed:x')).resolves.toBeNull();
   });
