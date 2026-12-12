@@ -368,21 +368,53 @@
   },
   "progress": {},
   "reports": {},
-  "profile": {},
+  "profile": {
+    "card": {
+      "noName": "Your account",
+      "edit": "Edit details"
+    },
+    "targets": {
+      "title": "Your daily targets",
+      "calories": "Calories",
+      "protein": "Protein",
+      "carbs": "Carbs",
+      "fat": "Fat",
+      "water": "Water"
+    },
+    "edit": {
+      "title": "Edit details",
+      "subtitle": "Update your weight, activity or goal and we'll update your daily calorie and macro targets right away.",
+      "activity": "Daily activity level",
+      "goal": "Your nutrition goal",
+      "previewTitle": "Your expected new targets:",
+      "perDay": "kcal / day",
+      "protein": "{{value}} g protein",
+      "diff": "{{value}} kcal difference",
+      "noChange": "Same as your current targets",
+      "save": "Save and update targets",
+      "saved": "Your targets were updated"
+    }
+  },
   "settings": {
     "language": {
       "title": "Language",
       "ar": "العربية",
       "en": "English",
       "restartNote": "The app will restart to apply the language",
-      "confirmTitle": "Change language",
-      "confirmMessage": "The app will restart to apply the language. Continue?"
+      "description": "Pick the language you're comfortable with. Screens and lists will follow its direction.",
+      "arDirection": "الاتجاه من اليمين للشمال (RTL)",
+      "enDirection": "Left-to-Right layout (LTR)"
     },
     "theme": {
       "title": "Appearance",
       "system": "Same as phone",
       "light": "Light",
-      "dark": "Dark"
+      "dark": "Dark",
+      "description": "Pick the colors that are easiest on your eyes.",
+      "systemHint": "Automatic",
+      "lightHint": "Always light",
+      "darkHint": "Always dark",
+      "systemNote": "“Same as phone” follows your phone's color mode automatically."
     },
     "recovery": {
       "title": "We can't open your old data",
@@ -395,6 +427,43 @@
       "confirmDetails": "Then we'll set the app up again and you'll enter your details from scratch.",
       "confirm": "Yes, start fresh",
       "failed": "We couldn't delete the data. Please try again."
+    },
+    "title": "Settings",
+    "current": "Current",
+    "missingTitle": "This page doesn't exist",
+    "missingMessage": "Close it and go back to settings.",
+    "sections": {
+      "preferences": "Settings",
+      "data": "Your data",
+      "about": "About"
+    },
+    "glass": {
+      "title": "Glass size",
+      "description": "Set the size of the glass you usually drink from. One tap on a glass in the water card logs this amount.",
+      "pickLabel": "Pick a size:",
+      "tag": {
+        "common": "common"
+      },
+      "estimateTitle": "Estimate for your daily goal",
+      "estimate": "With a {{glass}} ml glass and a daily goal of {{target}} ml, you'll log {{count}} glasses through the day.",
+      "glassCount": "{{count}} glasses"
+    },
+    "export": {
+      "title": "Export my data"
+    },
+    "deleteAll": {
+      "title": "Delete all data",
+      "confirmTitle": "Are you sure?",
+      "confirmMessage": "Your food log, weight and all your settings will be deleted, and they can't be restored.",
+      "continue": "Yes, continue",
+      "finalTitle": "Final confirmation",
+      "finalMessage": "After deleting, the app starts over and you'll enter your details again.",
+      "confirm": "Delete everything",
+      "failed": "We couldn't delete the data. Try again."
+    },
+    "about": {
+      "privacy": "Privacy policy",
+      "version": "Version"
     }
   },
   "errors": {

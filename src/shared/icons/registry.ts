@@ -22,6 +22,7 @@ import Cloud from 'lucide-react-native/icons/cloud';
 import Coffee from 'lucide-react-native/icons/coffee';
 import Cookie from 'lucide-react-native/icons/cookie';
 import CupSoda from 'lucide-react-native/icons/cup-soda';
+import Download from 'lucide-react-native/icons/download';
 import Droplet from 'lucide-react-native/icons/droplet';
 import Egg from 'lucide-react-native/icons/egg';
 import Funnel from 'lucide-react-native/icons/funnel';
@@ -46,6 +47,7 @@ import Ruler from 'lucide-react-native/icons/ruler';
 import Sandwich from 'lucide-react-native/icons/sandwich';
 import Scale from 'lucide-react-native/icons/scale';
 import Search from 'lucide-react-native/icons/search';
+import ShieldCheck from 'lucide-react-native/icons/shield-check';
 import Settings from 'lucide-react-native/icons/settings';
 import Soup from 'lucide-react-native/icons/soup';
 import Sparkles from 'lucide-react-native/icons/sparkles';
@@ -84,6 +86,7 @@ export const icons = {
   coffee: Coffee,
   cookie: Cookie,
   'cup-soda': CupSoda,
+  download: Download,
   droplet: Droplet,
   egg: Egg,
   filter: Funnel,
@@ -110,6 +113,7 @@ export const icons = {
   scale: Scale,
   search: Search,
   settings: Settings,
+  'shield-check': ShieldCheck,
   soup: Soup,
   sparkles: Sparkles,
   sun: Sun,
