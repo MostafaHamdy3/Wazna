@@ -1,6 +1,7 @@
 import { Stack } from 'expo-router';
 import type { ComponentProps } from 'react';
 
+import { settingsSheetDetentFor } from '@/features/settings';
 import { pushAnimation } from '@/shared/lib/navigation';
 
 import { useOnboarded } from '../hooks/use-onboarded';
@@ -29,11 +30,18 @@ export const RootNavigator = () => {
         <Stack.Screen name="food/[id]" options={{ animation: pushAnimation }} />
         <Stack.Screen name="food/create" options={{ animation: pushAnimation }} />
         <Stack.Screen name="food/online-search" options={{ animation: pushAnimation }} />
+        <Stack.Screen name="profile/edit" options={{ animation: pushAnimation }} />
         {/* Sheets: native form sheet with drag-to-dismiss (§8.1). */}
         <Stack.Screen name="log/[entryId]" options={SHEET_OPTIONS} />
-      </Stack.Protected>
-      <Stack.Protected guard={__DEV__}>
-        <Stack.Screen name="dev/kit" />
+        <Stack.Screen
+          name="settings/[sheet]"
+          options={({ route }) => ({
+            ...SHEET_OPTIONS,
+            sheetAllowedDetents: [
+              settingsSheetDetentFor((route.params as { sheet?: unknown } | undefined)?.sheet),
+            ],
+          })}
+        />
       </Stack.Protected>
     </Stack>
   );

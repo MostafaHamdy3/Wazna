@@ -142,10 +142,10 @@ src/
     log/[entryId].tsx (S4)  settings/[sheet].tsx (S5-A language | S5-B theme | S5-C glass)
     weight/log.tsx (S6)  suggestions.tsx (S7)  profile/edit.tsx (S8)  export.tsx (S9)
     recovery.tsx (E1: encrypted data can't be opened)
-    dev/kit.tsx          (dev-only UI kit, excluded from production)
   features/
     onboarding/      # O2–O7 screens, temporary onboarding store, profile form sections (reused by S8)
-    profile/         # profile store, useTargets, T4, S8
+    profile/         # profile store, useTargets, T4 profile + targets cards
+    profile-edit/    # S8 (own feature: it reuses onboarding's field groups, and onboarding imports profile)
     foods/           # T2, S1, S3, favorites, local search, foods repository
     food-search/     # online providers (USDA, OFF), rate limiter, search cache, S2 + inline results in T2
     food-log/        # T1 Today, meal sections, log entries, S4, logs repository
@@ -153,7 +153,7 @@ src/
     weight/          # T3-A, S6, weight chart/history, weight repository
     suggestions/     # T1 suggestions card, S7 (uses domain/nutrition/suggestions)
     reports/         # T3-B, reports repository
-    settings/        # settings store, S5-A/B/C sheets, language/theme, crash-report toggle, delete all, E1
+    settings/        # settings store, T4 screen, S5-A/B/C sheets, language/theme, delete all, E1
     data-export/     # S9, CSV/JSON export (§20.5)
   domain/
     nutrition/       # PURE TypeScript: bmr, tdee, targets, bmi, scaling, suggestions (+ tests)
@@ -236,7 +236,6 @@ features/foods/
   - Uses only tokens (§8).
   - Supports RTL and dark mode.
   - Has accessibility props.
-  - Appears on the dev-only `/dev/kit` route.
 - Keep components small (~150 lines max as a guide). Split by responsibility, not by line count alone.
 
 ### 5.4 ESLint boundaries (add to `eslint.config.js` on top of the Expo config; adapt to the installed flat-config API)
@@ -545,7 +544,7 @@ The app should feel alive and friendly, but never slow. Motion explains what cha
 - **RTL:** any horizontal slide or translate uses a direction-aware sign (`I18nManager.isRTL ? -1 : 1`). Progress bars fill from the start edge.
 - Haptics pair with motion only on discrete actions (add, favorite, water, delete), per §7.4.
 - Dark mode: color transitions read tokens via the CSS-variable hook; no hex values in animation code.
-- **Shared primitives in `shared/ui`** (built in Phase 3, shown on `/dev/kit` with a Reduce Motion toggle): `PressableScale`, `AnimatedNumber`, `FadeIn` (with an optional stagger index), the animated `ProgressRing`, `MacroBar` and segmented indicator.
+- **Shared primitives in `shared/ui`** (built in Phase 3): `PressableScale`, `AnimatedNumber`, `FadeIn` (with an optional stagger index), the animated `ProgressRing`, `MacroBar` and segmented indicator.
 - **Out of scope:** shared-element transitions between screens, parallax, confetti/celebration effects, Lottie. Ask me first if you think one is needed.
 - **Tests:** use the Reanimated Jest setup so animations don't break component tests. Maestro flows wait for animations to end (`waitForAnimationToEnd`) instead of fixed sleeps.
 
@@ -638,7 +637,7 @@ The app should feel alive and friendly, but never slow. Motion explains what cha
   - Strip request bodies, query strings (search text) and any `extra`/`contexts` that aren't technical.
   - Unit-test the scrubber.
 - **What's allowed:** the error, stack trace, app version, OS and device model. Never profile data, weights, food names or search text.
-- **Opt-out:** a toggle in T4 «إرسال تقارير الأعطال», default **on**, stored in the settings store. When it's off, Sentry isn't initialized; changing it takes effect on the next launch.
+- **Opt-out:** removed (owner decision 2026-12-12): no «إرسال تقارير الأعطال» toggle in T4 and no setting for it.
 - Disabled in `__DEV__`. The DSN comes from `EXPO_PUBLIC_SENTRY_DSN` (a public value by design).
 - Source maps are uploaded through EAS Build. The auth token is an **EAS secret**, never in the repo.
 
@@ -694,12 +693,11 @@ module.exports = withUniwindConfig(config, {
 ### 10.5 RTL and language
 
 - **Default language:** the device language via `expo-localization` (`ar*` → Arabic, otherwise English). Enable RTL support in the app config (see the Expo localization guide).
-- **Language change:**
-  1. Confirm dialog.
-  2. `i18n.changeLanguage`.
-  3. `I18nManager.allowRTL(isAr)` + `I18nManager.forceRTL(isAr)`.
-  4. Save.
-  5. `Updates.reloadAsync()` (`DevSettings.reload()` in development).
+- **Language change** (applied on tap, no confirm dialog — owner decision 2026-12-12):
+  1. `i18n.changeLanguage`.
+  2. `I18nManager.allowRTL(isAr)` + `I18nManager.forceRTL(isAr)`.
+  3. Save.
+  4. `Updates.reloadAsync()` (`DevSettings.reload()` in development).
 - **Logical classes only:** `ms-/me-/ps-/pe-/start-/end-/text-start/text-end`. Never `ml-/mr-/pl-/pr-/left-/right-` for layout. Verify Uniwind maps them.
 - **Directional icons** mirror in RTL (§18).
 - **Western digits** (0-9) in both languages. Localized units: `سعر/kcal`, `جم/g`, `مل/ml`, `كجم/kg`, `سم/cm`.
@@ -1011,7 +1009,7 @@ The orchestrator runs all supporting providers, merges results, and uses the cac
   - T3-B: §16.
 - **T4:**
   - Profile card → S8. Targets card.
-  - Settings rows → S5-A / S5-B / S5-C; crash-report switch (§9.11).
+  - Settings rows → S5-A / S5-B / S5-C. No crash-report switch (owner decision 2026-12-12).
   - «تصدير بياناتي» → S9.
   - About (disclaimer, privacy policy, version).
   - «امسح كل البيانات» (double confirm, §9.1).
@@ -1025,7 +1023,7 @@ The orchestrator runs all supporting providers, merges results, and uses the cac
   - Soft warning if |kcal − (4P+4C+9F)| > 20%.
   - Edit mode adds delete.
 - **S4 Edit entry** (sheet): amount, meal time, delete (confirm).
-- **S5-A Language / S5-B Theme / S5-C Glass size** (sheets): built on one generic option-sheet component.
+- **S5-A Language / S5-B Theme / S5-C Glass size** (sheets): built on one generic option-sheet component. A choice applies as soon as it's tapped: no apply button, no confirm (owner decision 2026-12-12).
 - **S6 Log weight** (sheet): stepper (0.1) + date.
 - **S7 All suggestions:** meal segmented control + list; «+» opens S1.
 - **S8 Edit profile:** the O3–O6 field groups in one scroll + sticky targets preview.
@@ -1115,7 +1113,7 @@ If Lucide doesn't have an icon you need, ask me. Never draw your own paths.
 | --- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 1   | **Setup** (the project is already created):<br>• Git branches + CI workflow (§20.1–20.2); remove template demo code (after my OK)<br>• TS strict + `noUncheckedIndexedAccess`; `@/` alias<br>• Folder skeleton (§4); ESLint boundaries + no-console (§5.4)<br>• Confirm React Compiler is on<br>• Uniwind + tokens, fonts, SVG + Icon<br>• Encryption key bootstrap (secure store) → encrypted MMKV + SQLCipher (§9.1); `allowBackup: false`<br>• React Query, RepositoriesProvider<br>• i18n + RTL, env parsing, logger<br>• Dev build on Android | App boots in the dev build. A test screen shows tokens in light/dark and AR/EN with correct RTL. The DB file is unreadable without the key. Lint enforces the boundaries. CI is green |
 | 2   | **Design audit** (§6): read `design/screens/` + `docs/SCREENS.md` → `docs/ui-inventory.md`                                                                                                                                                                                                                                                                                                                                                                                                                                                         | I approve the inventory                                                                                                                                                               |
-| 3   | **UI kit** from the inventory (`shared/ui`, layout components) + component tests for the key ones                                                                                                                                                                                                                                                                                                                                                                                                                                                  | `/dev/kit` (dev only) shows every component, all variants, both themes, both directions                                                                                               |
+| 3   | **UI kit** from the inventory (`shared/ui`, layout components) + component tests for the key ones                                                                                                                                                                                                                                                                                                                                                                                                                                                  | Every component built with its variants, both themes, both directions (the `/dev/kit` route was removed: owner decision 2026-12-12)                                                                                               |
 | 4   | **Nutrition domain + tests** (§11, §15)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            | §11.4 cases + suggestion fixtures pass                                                                                                                                                |
 | 5   | **Data layer:** stores (versioned), migrations, seed, repositories (+ fakes), query hooks                                                                                                                                                                                                                                                                                                                                                                                                                                                          | Seed once; re-seed keeps favorites; repo tests pass; delete-all test passes                                                                                                           |
 | 6   | **Onboarding O1–O7** + root guard (+ E1)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           | Fresh install → onboarding → tabs; persists across restarts; Maestro flow `onboarding.yaml` passes                                                                                    |

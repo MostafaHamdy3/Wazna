@@ -1,3 +1,5 @@
+export { ProfileCard } from './components/account/profile-card';
+export { TargetsCard } from './components/account/targets-card';
 export { useTargets } from './hooks/use-targets';
 export {
   activitySchema,

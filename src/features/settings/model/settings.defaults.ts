@@ -8,5 +8,4 @@ export const defaultSettings = (): PersistedSettings => ({
   theme: 'system',
   waterGlassMl: 250,
   onboardingDone: false,
-  crashReportsEnabled: true,
 });

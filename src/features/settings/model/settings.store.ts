@@ -16,7 +16,6 @@ interface SettingsActions {
   setTheme: (theme: ThemePreference) => void;
   setWaterGlassMl: (ml: PersistedSettings['waterGlassMl']) => void;
   setOnboardingDone: (done: boolean) => void;
-  setCrashReportsEnabled: (enabled: boolean) => void;
 }
 
 export type SettingsState = PersistedSettings & SettingsActions;
@@ -32,7 +31,6 @@ export const useSettings = create<SettingsState>()(
       setTheme: (theme) => set({ theme }),
       setWaterGlassMl: (waterGlassMl) => set({ waterGlassMl }),
       setOnboardingDone: (onboardingDone) => set({ onboardingDone }),
-      setCrashReportsEnabled: (crashReportsEnabled) => set({ crashReportsEnabled }),
     }),
     validatedPersist<SettingsState, typeof persistedSettingsSchema>({
       name: storageKeys.settings,

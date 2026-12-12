@@ -13,7 +13,7 @@ interface MealTargetBannerProps {
   onChangeMeal: (mealTime: MealTime) => void;
 }
 
-/** «هتضيف لـ: الغدا (النهاردة)» with «تغيير الوجبة», which opens inline meal chips. */
+/** «هتضيف لـ: الغداء (النهاردة)» with «تغيير الوجبة», which opens inline meal chips. */
 export const MealTargetBanner = ({ mealTime, dayLabel, onChangeMeal }: MealTargetBannerProps) => {
   const { t } = useTranslation();
   const picker = useToggle();

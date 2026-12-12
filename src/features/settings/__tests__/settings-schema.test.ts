@@ -5,7 +5,6 @@ const valid = {
   theme: 'system',
   waterGlassMl: 250,
   onboardingDone: false,
-  crashReportsEnabled: true,
 };
 
 describe('persistedSettingsSchema', () => {
