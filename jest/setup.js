@@ -17,6 +17,8 @@ jest.mock('react-native-mmkv', () => ({
 // Uniwind ships ESM source and needs the Metro CSS pipeline; styles don't matter in unit tests.
 jest.mock('uniwind', () => ({
   useCSSVariable: () => '#000000',
+  useUniwind: () => ({ theme: 'light', hasAdaptiveThemes: true }),
+  withUniwind: (Component) => Component,
   Uniwind: { setTheme: jest.fn() },
 }));
 

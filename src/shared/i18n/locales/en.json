@@ -10,7 +10,17 @@
     "back": "Back",
     "loading": "Loading…",
     "increase": "Increase {{label}}",
-    "decrease": "Decrease {{label}}"
+    "decrease": "Decrease {{label}}",
+    "tabs": {
+      "today": "Today",
+      "foods": "Foods",
+      "progress": "Progress",
+      "profile": "Account"
+    },
+    "comingSoon": {
+      "title": "Coming soon",
+      "message": "We're still building this page."
+    }
   },
   "units": {
     "kcal": "kcal",
@@ -152,9 +162,76 @@
     }
   },
   "today": {
-    "placeholderTitle": "Hi {{name}}",
-    "placeholderTitleNoName": "Welcome",
-    "placeholderBody": "Your target today is {{kcal}} kcal. The full Today screen is coming soon."
+    "greeting": {
+      "morning": "Good morning, {{name}}",
+      "evening": "Good evening, {{name}}",
+      "morningNoName": "Good morning",
+      "eveningNoName": "Good evening"
+    },
+    "profileLabel": "Open my account",
+    "week": {
+      "title": "This week",
+      "todayLabel": "Today ({{day}})",
+      "previous": "Previous week",
+      "next": "Next week",
+      "backToToday": "Back to today",
+      "hasLogs": "Has entries",
+      "days": {
+        "sun": "Sun",
+        "mon": "Mon",
+        "tue": "Tue",
+        "wed": "Wed",
+        "thu": "Thu",
+        "fri": "Fri",
+        "sat": "Sat"
+      }
+    },
+    "calories": {
+      "remaining": "kcal left",
+      "over": "kcal over",
+      "of": "of {{target}}",
+      "eatenToday": "Eaten today",
+      "eaten": "Eaten",
+      "goal": "Daily goal",
+      "completion": "Daily progress",
+      "ringLabel": "{{remaining}} kcal left of {{target}}",
+      "ringOverLabel": "{{over}} kcal over your {{target}} target"
+    },
+    "macros": {
+      "title": "Macronutrients",
+      "caption": "Daily target",
+      "protein": "Protein",
+      "carbs": "Carbs",
+      "fat": "Fat"
+    },
+    "water": {
+      "title": "Water",
+      "hint": "Each glass is {{ml}} ml. Tap a glass to add or remove it.",
+      "glassLabel": "Glass {{number}} ({{ml}} ml)"
+    },
+    "suggestions": {
+      "title": "Suggestions for you",
+      "soon": "We'll suggest foods that fit your remaining calories once the food list is ready."
+    },
+    "meals": {
+      "title": "Today's meals",
+      "itemsCount": "Items logged: {{count}}",
+      "servings": "{{amount}} × {{label}}",
+      "add": {
+        "breakfast": "Add to breakfast",
+        "lunch": "Add to lunch",
+        "dinner": "Add to dinner",
+        "snack": "Add a snack"
+      },
+      "empty": {
+        "breakfast": "No breakfast logged yet",
+        "lunch": "No lunch logged yet",
+        "dinner": "No dinner logged yet",
+        "snack": "No snacks logged yet"
+      }
+    },
+    "addFood": "Add food",
+    "loadError": "We couldn't load today's log."
   },
   "foods": {},
   "food": {},
@@ -197,7 +274,12 @@
     "offlineMessage": "You can still search the list on your device."
   },
   "categories": {},
-  "mealTimes": {},
+  "mealTimes": {
+    "breakfast": "Breakfast",
+    "lunch": "Lunch",
+    "dinner": "Dinner",
+    "snack": "Snacks"
+  },
   "activity": {
     "sedentary": {
       "title": "Sedentary",

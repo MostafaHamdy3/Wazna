@@ -6,7 +6,8 @@ const prettierConfig = require('eslint-config-prettier');
 // Icons come only through <Icon name> from @/shared/icons (§18).
 const noDirectLucide = {
   group: ['lucide-react-native', 'lucide-react-native/**'],
-  message: 'Use <Icon name="…" /> from @/shared/icons; register new icons in src/shared/icons/registry.ts (§18).',
+  message:
+    'Use <Icon name="…" /> from @/shared/icons; register new icons in src/shared/icons/registry.ts (§18).',
 };
 
 module.exports = defineConfig([

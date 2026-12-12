@@ -21,9 +21,7 @@ export const CalculationStepRow = ({ index, step }: CalculationStepRowProps) => 
             {index}
           </Text>
         </View>
-        <Text
-          variant="body-sm"
-          className={`flex-1 font-semibold ltr:font-en-semibold ${toneText[step.tone]}`}>
+        <Text variant="body-sm" weight="semibold" className={`flex-1 ${toneText[step.tone]}`}>
           {step.title}
         </Text>
       </View>

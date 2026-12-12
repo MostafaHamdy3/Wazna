@@ -27,7 +27,7 @@ export const HowWeCalculated = ({ profile, breakdown }: HowWeCalculatedProps) =>
         className="min-h-11 flex-row items-center gap-2"
         testID="results-how">
         <Icon name="info" size={20} color="primary" />
-        <Text variant="body" className="flex-1 font-semibold ltr:font-en-semibold">
+        <Text variant="body" weight="semibold" className="flex-1">
           {t('onboarding.results.how.title')}
         </Text>
         <View style={open ? { transform: [{ rotate: '180deg' }] } : undefined}>

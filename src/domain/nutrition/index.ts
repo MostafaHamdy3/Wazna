@@ -21,3 +21,13 @@ export {
   type Sex,
   type Targets,
 } from './types';
+export {
+  EMPTY_TOTALS,
+  dailyProgress,
+  waterGlasses,
+  type DailyProgress,
+  type MacroProgress,
+  type MacroTotals,
+  type WaterGlasses,
+} from './daily-progress';
+export { MEAL_TIMES, isMealTime, type MealTime } from './meal-time';

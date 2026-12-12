@@ -17,7 +17,7 @@ export const BmiScaleCard = ({ bmi, category }: BmiScaleCardProps) => {
   return (
     <Card inset className="gap-3">
       <View className="flex-row items-center justify-between gap-2">
-        <Text variant="body-sm" className="flex-1 font-semibold ltr:font-en-semibold">
+        <Text variant="body-sm" weight="semibold" className="flex-1">
           {t('onboarding.results.bmiScaleTitle')}
         </Text>
         <Text variant="body-sm" className={toneText[bmiTone[category]]}>

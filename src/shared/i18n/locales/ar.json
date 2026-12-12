@@ -10,7 +10,17 @@
     "back": "رجوع",
     "loading": "بيحمّل…",
     "increase": "زوّد {{label}}",
-    "decrease": "قلّل {{label}}"
+    "decrease": "قلّل {{label}}",
+    "tabs": {
+      "today": "اليوم",
+      "foods": "الأكلات",
+      "progress": "التقدم",
+      "profile": "حسابي"
+    },
+    "comingSoon": {
+      "title": "قريب جدًا",
+      "message": "الصفحة دي لسه بنجهزها."
+    }
   },
   "units": {
     "kcal": "سعر",
@@ -152,9 +162,76 @@
     }
   },
   "today": {
-    "placeholderTitle": "أهلًا {{name}}",
-    "placeholderTitleNoName": "أهلًا بيك",
-    "placeholderBody": "هدفك النهارده {{kcal}} سعر. صفحة اليوم الكاملة جاية قريب."
+    "greeting": {
+      "morning": "صباح الخير يا {{name}}",
+      "evening": "مساء الخير يا {{name}}",
+      "morningNoName": "صباح الخير",
+      "eveningNoName": "مساء الخير"
+    },
+    "profileLabel": "افتح حسابي",
+    "week": {
+      "title": "أيام الأسبوع",
+      "todayLabel": "النهارده ({{day}})",
+      "previous": "الأسبوع اللي فات",
+      "next": "الأسبوع الجاي",
+      "backToToday": "رجوع للنهارده",
+      "hasLogs": "فيه تسجيل",
+      "days": {
+        "sun": "أحد",
+        "mon": "اتنين",
+        "tue": "تلات",
+        "wed": "أربع",
+        "thu": "خميس",
+        "fri": "جمعة",
+        "sat": "سبت"
+      }
+    },
+    "calories": {
+      "remaining": "سعر فاضلك",
+      "over": "سعر زيادة",
+      "of": "من {{target}}",
+      "eatenToday": "أكلت النهارده",
+      "eaten": "أكلت",
+      "goal": "الهدف الكلي",
+      "completion": "نسبة الإنجاز اليومي",
+      "ringLabel": "فاضلك {{remaining}} سعر من {{target}}",
+      "ringOverLabel": "زيادة {{over}} سعر عن هدفك {{target}}"
+    },
+    "macros": {
+      "title": "الماكروز المستهلكة",
+      "caption": "الهدف اليومي",
+      "protein": "بروتين",
+      "carbs": "كارب",
+      "fat": "دهون"
+    },
+    "water": {
+      "title": "شرب المية",
+      "hint": "كل كوباية {{ml}} مل. دوس على الكوباية عشان تضيفها أو تشيلها.",
+      "glassLabel": "كوباية {{number}} ({{ml}} مل)"
+    },
+    "suggestions": {
+      "title": "اقتراحات ليك دلوقتي",
+      "soon": "هنقترح عليك أكلات تناسب السعرات اللي فاضلالك، أول ما قائمة الأكلات تجهز."
+    },
+    "meals": {
+      "title": "وجبات اليوم",
+      "itemsCount": "أصناف مسجلة: {{count}}",
+      "servings": "{{amount}} × {{label}}",
+      "add": {
+        "breakfast": "أضف للفطار",
+        "lunch": "أضف للغدا",
+        "dinner": "أضف للعشا",
+        "snack": "أضف سناك"
+      },
+      "empty": {
+        "breakfast": "لسه مسجلتش فطار",
+        "lunch": "لسه مسجلتش غدا",
+        "dinner": "لسه مسجلتش عشا",
+        "snack": "لسه مسجلتش سناكس"
+      }
+    },
+    "addFood": "أضف أكلة",
+    "loadError": "مقدرناش نجيب سجل اليوم."
   },
   "foods": {},
   "food": {},
@@ -197,7 +274,12 @@
     "offlineMessage": "بس تقدر تدور في القائمة اللي على الجهاز عادي."
   },
   "categories": {},
-  "mealTimes": {},
+  "mealTimes": {
+    "breakfast": "الفطار",
+    "lunch": "الغدا",
+    "dinner": "العشا",
+    "snack": "سناكس"
+  },
   "activity": {
     "sedentary": {
       "title": "قليل جدًا",

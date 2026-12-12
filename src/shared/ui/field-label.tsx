@@ -17,7 +17,7 @@ export const FieldLabel = ({ label, hint, icon }: FieldLabelProps) => {
     <View className="flex-row items-center justify-between gap-2">
       <View className="flex-row items-center gap-2">
         {icon}
-        <Text variant="body-sm" className="font-semibold ltr:font-en-semibold">
+        <Text variant="body-sm" weight="semibold">
           {label}
         </Text>
       </View>

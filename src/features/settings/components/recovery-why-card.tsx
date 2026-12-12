@@ -11,7 +11,7 @@ export const RecoveryWhyCard = () => {
     <Card inset className="gap-2">
       <View className="flex-row items-center gap-2">
         <Icon name="info" size={20} color="primary" />
-        <Text variant="body" className="font-semibold ltr:font-en-semibold">
+        <Text variant="body" weight="semibold">
           {t('settings.recovery.whyTitle')}
         </Text>
       </View>

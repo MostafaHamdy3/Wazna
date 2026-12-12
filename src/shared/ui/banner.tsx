@@ -36,7 +36,7 @@ export const Banner = ({
       <IconBadge icon={icon} tone={tone} size="md" />
       <View className="flex-1 gap-0.5">
         {title ? (
-          <Text variant="body" className={`font-semibold ltr:font-en-semibold ${toneText[tone]}`}>
+          <Text variant="body" weight="semibold" className={`${toneText[tone]}`}>
             {title}
           </Text>
         ) : null}
@@ -51,9 +51,7 @@ export const Banner = ({
           onPress={action.onPress}
           className={`min-h-11 flex-row items-center gap-1.5 rounded-control px-3 active:opacity-70 ${softBg[tone]}`}>
           {action.icon ? <Icon name={action.icon} size={18} color={tone} /> : null}
-          <Text
-            variant="body-sm"
-            className={`font-semibold ltr:font-en-semibold ${toneText[tone]}`}>
+          <Text variant="body-sm" weight="semibold" className={`${toneText[tone]}`}>
             {action.label}
           </Text>
         </Pressable>
