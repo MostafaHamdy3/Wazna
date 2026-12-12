@@ -7,6 +7,7 @@ import { ErrorBoundary } from '@/shared/ui';
 
 import { StartupErrorScreen } from '../screens/startup-error-screen';
 import { HideSplash } from './hide-splash';
+import { RepositoriesProvider } from './repositories-provider';
 import { StartupFallback } from './startup-fallback';
 
 interface AppShellProps {
@@ -15,7 +16,7 @@ interface AppShellProps {
   children: ReactNode;
 }
 
-/** Root providers: gestures → React Query → error boundary (E1) → encrypted DB. */
+/** Root providers: gestures → React Query → error boundary (E1) → encrypted DB → repositories. */
 export const AppShell = ({ keyHex, children }: AppShellProps) => {
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
@@ -25,8 +26,10 @@ export const AppShell = ({ keyHex, children }: AppShellProps) => {
         <QueryProvider>
           <ErrorBoundary fallback={(error) => <StartupFallback error={error} />}>
             <DatabaseProvider keyHex={keyHex}>
-              <HideSplash />
-              {children}
+              <RepositoriesProvider>
+                <HideSplash />
+                {children}
+              </RepositoriesProvider>
             </DatabaseProvider>
           </ErrorBoundary>
         </QueryProvider>

@@ -39,7 +39,8 @@ export const MathLine = ({
             <Text
               key={`r${i}`}
               variant={variant}
-              className={`font-semibold ltr:font-en-semibold ${resultClassName}`}>
+              weight="semibold"
+              className={`${resultClassName}`}>
               {pin(token)}
             </Text>
           ))}

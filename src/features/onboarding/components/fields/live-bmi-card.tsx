@@ -14,7 +14,7 @@ export const LiveBmiCard = () => {
   return (
     <Card tone={tone} className="gap-3" testID="onboarding-bmi">
       <View className="flex-row items-center justify-between gap-2">
-        <Text variant="body" className="flex-1 font-semibold ltr:font-en-semibold">
+        <Text variant="body" weight="semibold" className="flex-1">
           {t('bmi.label')}: {value.toFixed(1)}
         </Text>
         <Chip label={t(`bmi.category.${category}`)} tone={tone} variant="outline" />

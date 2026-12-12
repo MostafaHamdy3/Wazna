@@ -16,12 +16,12 @@ export const DraftSummary = () => {
         <Text variant="body-sm" className="text-muted">
           {t('onboarding.goal.summaryTitle')}
         </Text>
-        <Text variant="body-sm" className="font-semibold ltr:font-en-semibold">
+        <Text variant="body-sm" weight="semibold">
           {summary.who}
         </Text>
       </View>
       <View className="flex-row items-center justify-between gap-2 border-t border-border pt-3">
-        <Text variant="body-sm" className="font-semibold ltr:font-en-semibold">
+        <Text variant="body-sm" weight="semibold">
           {summary.body}
         </Text>
         {summary.activity ? (

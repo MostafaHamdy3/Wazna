@@ -45,7 +45,8 @@ export const Toast = ({ message, tone = 'success', actionLabel, onAction, testID
           <Icon name="rotate-ccw" size={18} color={danger ? 'danger' : 'primary'} />
           <Text
             variant="body-sm"
-            className={`font-semibold ltr:font-en-semibold ${danger ? 'text-danger' : 'text-primary'}`}>
+            weight="semibold"
+            className={`${danger ? 'text-danger' : 'text-primary'}`}>
             {actionLabel}
           </Text>
         </Pressable>
