@@ -388,8 +388,83 @@
   "search": {
     "title": "بحث أونلاين"
   },
-  "progress": {},
-  "reports": {},
+  "progress": {
+    "tabsLabel": "أقسام التقدم",
+    "tabs": {
+      "weight": "الوزن",
+      "reports": "التقارير"
+    },
+    "weight": {
+      "current": "وزنك دلوقتي",
+      "kg": "{{kg}} كجم",
+      "changeFromStart": "{{change}} كجم من البداية",
+      "noChange": "زي ما أنت من البداية",
+      "startedAt": "البداية {{kg}} كجم",
+      "goalChip": "الهدف: {{goal}}",
+      "chartTitle": "منحنى الوزن",
+      "rangeLabel": "مدة الرسم",
+      "ranges": {
+        "30": "30 يوم",
+        "90": "90 يوم",
+        "all": "الكل"
+      },
+      "chartNeedsMore": "سجّل وزنك أكتر من مرة في المدة دي عشان يظهر المنحنى",
+      "chartLabel": "منحنى الوزن من {{from}} لـ {{to}}: من {{start}} لـ {{end}} كجم",
+      "historyTitle": "السجل",
+      "firstEntry": "أول قياس",
+      "rowLabel": "{{date}}، {{weight}}، {{diff}}",
+      "logButton": "سجّل وزنك",
+      "emptyTitle": "لسه مفيش أوزان",
+      "emptyMessage": "سجّل وزنك أول مرة عشان نتابع تقدمك",
+      "loadError": "مقدرناش نجيب أوزانك دلوقتي.",
+      "log": {
+        "title": "سجّل وزنك الجديد",
+        "weightTitle": "الوزن (بخطوات 0.1 كجم)",
+        "weightLabel": "الوزن",
+        "dateTitle": "تاريخ القياس",
+        "previousDay": "اليوم اللي قبله",
+        "nextDay": "اليوم اللي بعده",
+        "todayDate": "النهارده، {{date}}",
+        "fromStart": "الفرق عن البداية",
+        "firstEntry": "ده هيبقى أول قياس ليك",
+        "pastNote": "عندك وزن أحدث من اليوم ده، فأهدافك هتفضل محسوبة على آخر وزن.",
+        "save": "احفظ الوزن",
+        "saveAndUpdate": "احفظ الوزن وحدّث أهدافي",
+        "saved": "اتسجل الوزن",
+        "targetsUpdated": "تم تحديث أهدافك",
+        "saveError": "مقدرناش نحفظ الوزن، جرب تاني."
+      }
+    }
+  },
+  "reports": {
+    "periodLabel": "مدة التقرير",
+    "periods": {
+      "week": "أسبوع",
+      "month": "شهر"
+    },
+    "previousPeriod": "الفترة اللي قبلها",
+    "nextPeriod": "الفترة اللي بعدها",
+    "range": "{{from}} – {{to}}",
+    "kpi": {
+      "avgKcal": "متوسط السعرات",
+      "avgProtein": "متوسط البروتين",
+      "daysLogged": "أيام التسجيل",
+      "daysOnTarget": "أيام في الهدف",
+      "proteinDays": "أيام البروتين اتحقق",
+      "weightChange": "تغيّر الوزن",
+      "avgWater": "متوسط المية"
+    },
+    "kcalChart": "السعرات كل يوم",
+    "proteinChart": "البروتين كل يوم",
+    "target": "الهدف {{value}}",
+    "chartLabel": "{{title}}: المتوسط {{avg}} والهدف {{target}}",
+    "macroSplit": "توزيع الماكروز",
+    "macroSplitLabel": "بروتين {{protein}}% · كارب {{carbs}}% · دهون {{fat}}%",
+    "targetNote": "التقارير بتقارن بأهدافك الحالية.",
+    "emptyTitle": "لسه مفيش تقارير",
+    "emptyMessage": "سجّل أكلك كام يوم عشان تظهرلك التقارير",
+    "loadError": "مقدرناش نجهز التقرير دلوقتي."
+  },
   "profile": {
     "card": {
       "noName": "حسابك",

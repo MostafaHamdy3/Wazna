@@ -27,6 +27,10 @@ export const weekOf = (key: DateKey): DateKey[] => {
   return Array.from({ length: 7 }, (_, i) => toDateKey(addDays(start, i)));
 };
 
+/** The day `delta` days away (negative = earlier). */
+export const shiftDays = (key: DateKey, delta: number): DateKey =>
+  toDateKey(addDays(fromDateKey(key), delta));
+
 /** Same weekday `delta` weeks away. */
 export const shiftWeek = (key: DateKey, delta: number): DateKey =>
   toDateKey(addWeeks(fromDateKey(key), delta));
@@ -48,3 +52,9 @@ export const formatShortDate = (key: DateKey, language: string): string =>
   language === 'ar'
     ? format(fromDateKey(key), 'd MMMM', { locale: ar })
     : format(fromDateKey(key), 'MMM d', { locale: enUS });
+
+/** «27 نوفمبر 2026» / "Nov 27, 2026". Western digits in both. */
+export const formatMediumDate = (key: DateKey, language: string): string =>
+  language === 'ar'
+    ? format(fromDateKey(key), 'd MMMM yyyy', { locale: ar })
+    : format(fromDateKey(key), 'MMM d, yyyy', { locale: enUS });
