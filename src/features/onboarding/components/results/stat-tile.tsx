@@ -1,0 +1,36 @@
+import { View } from 'react-native';
+
+import type { IconName } from '@/shared/icons';
+import { Card, IconBadge, Text, toneText, type Tone } from '@/shared/ui';
+
+interface StatTileProps {
+  tone: Tone;
+  icon: IconName;
+  label: string;
+  value: string;
+  unit: string;
+  testID?: string;
+}
+
+/** Centered tile: icon, label, value + unit. */
+export const StatTile = ({ tone, icon, label, value, unit, testID }: StatTileProps) => {
+  return (
+    <Card
+      tone={tone}
+      className="flex-1 items-center gap-2 px-2"
+      accessible
+      accessibilityLabel={`${label}: ${value} ${unit}`}
+      testID={testID}>
+      <IconBadge icon={icon} tone={tone} size="md" />
+      <Text variant="body-sm" className="text-muted">
+        {label}
+      </Text>
+      <View className="flex-row items-baseline gap-1">
+        <Text variant="h3">{value}</Text>
+        <Text variant="caption" className={toneText[tone]}>
+          {unit}
+        </Text>
+      </View>
+    </Card>
+  );
+};

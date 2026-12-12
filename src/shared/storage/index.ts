@@ -1,3 +1,5 @@
 export { deleteSecret, loadOrCreateSecret, type EncryptionSecret } from './encryption-key';
-export { getStorage, initStorage, storageKeys } from './mmkv';
+export { clearStorage, getStorage, initStorage } from './mmkv';
+export { storageKeys } from './storage-keys';
+export { validatedPersist } from './validated-persist';
 export { zustandStorage } from './zustand-storage';

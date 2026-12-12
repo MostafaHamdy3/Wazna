@@ -86,7 +86,7 @@ A bilingual (Arabic RTL + English) nutrition app. The user enters body data and 
 | Forms              | react-hook-form + zod + @hookform/resolvers                                    |                                                                                     |
 | Validation         | zod                                                                            | All trust boundaries (§9)                                                           |
 | i18n               | i18next + react-i18next + expo-localization                                    |                                                                                     |
-| Icons              | **Local SVG files** + react-native-svg + react-native-svg-transformer          | No icon library (§18)                                                               |
+| Icons              | **lucide-react-native** (+ react-native-svg)                                   | Per-icon imports, only in `shared/icons/registry.ts` (§18)                          |
 | Lists              | **@shopify/flash-list** (v2)                                                   | All lists that can grow (§7.3)                                                      |
 | Secrets on device  | **expo-secure-store**                                                          | Holds the DB/MMKV encryption key (§9.1)                                             |
 | Export             | **expo-file-system** + **expo-sharing**                                        | Data export (§20.5)                                                                 |
@@ -127,7 +127,6 @@ maestro test .maestro/                # E2E flows on a running dev/release build
 
 ```
 assets/
-  icons/*.svg                    # downloaded SVG icons (§18)
   fonts                          # app font
   images/                        # app icon, splash (native splash via expo-splash-screen)
 design/screens/                  # Brono exports (PNG), see §6
@@ -167,7 +166,7 @@ src/
     db/              # SQLite client, migrations, seed runner, transaction helper
     i18n/            # setup + ar.json + en.json
     config/          # env parsing (zod), constants
-    types/           # svg.d.ts, global types
+    types/           # global types
   data/meals.seed.json
   global.css         # Uniwind entry + ALL design tokens (§8)
 ```
@@ -247,13 +246,17 @@ features/foods/
   rules: {
     'no-restricted-imports': ['error', { patterns: [
       { group: ['@/features/*/*'], message: 'Import other features only via their public API: @/features/<name>' },
+      { group: ['lucide-react-native', 'lucide-react-native/**'], message: 'Use <Icon name> from @/shared/icons (§18)' },
     ]}],
     'no-console': ['error', { allow: ['warn', 'error'] }],   // use shared/lib/logger
   },
 },
 { files: ['src/domain/**'], rules: { 'no-restricted-imports': ['error', { patterns: [
   '@/features/*', '@/shared/*', 'react', 'react-native', 'expo-*' ] }] } },
-{ files: ['src/shared/**'], rules: { 'no-restricted-imports': ['error', { patterns: ['@/features/*'] }] } },
+{ files: ['src/shared/**'], rules: { 'no-restricted-imports': ['error', { patterns: ['@/features/*', 'lucide-react-native', 'lucide-react-native/**'] }] } },
+// The icon registry is the only Lucide importer, one icon per path (§18):
+{ files: ['src/shared/icons/registry.ts'], rules: { 'no-restricted-imports': ['error', { patterns: [
+  '@/features/*', { regex: '^lucide-react-native(/icons)?$', allowTypeImports: true } ] }] } },
 ```
 
 ### 5.5 Coding conventions
@@ -269,6 +272,31 @@ features/foods/
   - Support the system font scale (no clipped text).
   - `testID`s on elements used by E2E flows.
 - User-facing errors come from i18n. Technical details go to `logger` only.
+
+### 5.6 Scalability & maintainability
+
+Every change must keep the app easy to grow (more features, more data, more people working on it) and easy to change later. This works **together with KISS/YAGNI (§5.2)**: be ready to extend, but don't build what isn't asked for.
+
+**Scalability: growth must not need rewrites**
+
+- **New features:** adding a feature means adding a new folder under `features/` and wiring it in a route. Existing features change only through their public `index.ts`, if at all.
+- **New sources and variants:** extend through interfaces (`FoodSearchProvider`, repositories) and `variant` unions, not `if/switch` chains spread across files.
+- **Data growth:** assume years of logs. Every query that can grow uses an index, SQL aggregation and pagination (§7.3, §7.5). No "load everything then filter in JS".
+- **Schema evolution:** migrations are append-only. Never edit a migration that has shipped; add a new one. Prefer additive changes (new columns/tables with defaults).
+- **Persisted state evolution:** every persisted store has a `version` + `migrate`, so old installs upgrade safely (§9.2).
+- **Content growth:** foods via the seed + `seedVersion` (§12.3), new text via i18n keys in both files. No code change needed to add foods or copy.
+
+**Maintainability: the next change should be easy and safe**
+
+- **One way to do each thing.** Follow the existing pattern in the codebase (how a repository, hook or screen is built). If a better pattern is needed, propose it and migrate the old usages instead of having two styles.
+- **Clear names over comments.** Comments explain *why*, not *what*.
+- **No magic numbers or strings:** limits, ranges and keys live in named constants (feature `model/` or `shared/config`), motion values in `motion.ts`, colors in `global.css`.
+- **Small, focused units:** files, functions and components with one responsibility (§5.1, §5.3). Split before a file becomes hard to read.
+- **Tests protect change:** every domain rule, normalizer and repository has tests; every bug fix adds a test that reproduces it.
+- **No dead code:** remove unused files, exports, keys and dependencies in the same change that makes them unused. No commented-out code.
+- **Explicit boundaries:** respect §4.2 and §5.4. A lint rule is better than a convention.
+- **Decisions are written down:** owner decisions go into this file with their date, so the reason survives.
+- **Every phase plan (§0.3)** mentions any scalability or maintainability risk in the proposed design, and the phase summary notes any tech debt left on purpose.
 
 ---
 
@@ -345,6 +373,7 @@ features/foods/
 - Animations run on the UI thread with Reanimated: shared values, `useAnimatedProps` for the progress ring. Never `setState` per frame or in scroll handlers.
 - Debounce search input (local 150 ms, online 800 ms).
 - Haptics fire only on discrete user actions.
+- Motion tokens, screen transitions and micro-interactions: see §8.1.
 
 ### 7.5 CPU
 
@@ -464,6 +493,62 @@ features/foods/
 
 - Spacing: 4-pt grid. Screen padding 20, card padding 16, touch targets ≥ 44×44.
 
+### 8.1 Motion & transitions
+
+The app should feel alive and friendly, but never slow. Motion explains what changed (something was added, a value went up, a screen opened). It's never decoration that makes the user wait.
+
+**Tools (no new dependencies):** Reanimated (already in the template) for everything in JS, plus the native screen transitions of Expo Router's stack. No Lottie or other animation library without asking me first (§0.4). Check the installed Reanimated version's docs for the current API names.
+
+**Motion tokens:** `src/shared/ui/motion.ts` is the only place for durations, easings and spring configs. No magic numbers in components.
+
+| Token      | Value                                   | Use                                         |
+| ---------- | --------------------------------------- | ------------------------------------------- |
+| `fast`     | 150 ms                                  | press feedback, chip/toggle color change    |
+| `base`     | 250 ms                                  | most enter/exit, fades, segmented indicator |
+| `slow`     | 400 ms                                  | cards entering, toast, sheet content        |
+| `progress` | 600 ms                                  | ring, macro bars, number count-up           |
+| `stagger`  | 60 ms per item (max 6 items, then 0)    | O7 target cards, T1 header cards on mount   |
+| easing     | enter `out(cubic)`, exit `in(cubic)`    | timing animations                           |
+| `spring`   | snappy, no visible overshoot on layout  | press scale, heart pop, indicators          |
+
+**Screen transitions (native, never JS-driven):**
+
+- Stack screens (S1, S2, S3, S7, S8): the platform default push (slide). It must come from the correct side in RTL; verify on device.
+- Onboarding O3 → O6: push slide, and the step indicator fill animates to the next step. Back gesture works.
+- O7 → tabs and the root guard switch: a fade, not a push (no "back" to onboarding).
+- Sheets (S4, S5-A/B/C, S6, S9): native sheet presentation (`formSheet` or the current Expo Router equivalent) with its native slide-up and drag-to-dismiss.
+- Tabs: a short cross-fade between tabs (if the installed tabs API supports it), otherwise none.
+- Splash → first screen: fade out the native splash (expo-splash-screen fade option).
+
+**Micro-interactions (built in the phase of each screen):**
+
+- **Press feedback:** buttons, cards, chips and list rows scale to ~0.97 with `fast` + spring, and back. Built once as `PressableScale` in `shared/ui`.
+- **T1 ring + remaining kcal:** the ring animates from the old value to the new one (`useAnimatedProps`, `progress`). The number counts up/down on the UI thread (animated-text pattern, no `setState` per frame). Crossing into negative transitions the color to `danger`.
+- **Macro bars:** fill animates to the new value (`progress`). On the first mount they fill from 0.
+- **Water card:** +1 glass gives a small bounce of the glass icon + the fill rises + a light haptic. Long-press undo plays the reverse.
+- **Adding/removing a log entry:** the new row fades + slides in, siblings move with a layout transition; a deleted row fades out. Then the undo toast.
+- **Favorite heart:** a pop (1 → 1.2 → 1, spring) + haptic when it turns on; no pop when it turns off.
+- **Segmented controls, week strip, tabs (All / Favorites / My foods):** the selected indicator slides to the new position (`base`). Chips change color with `fast`.
+- **O7 results:** the target cards enter with a stagger (fade + small rise), and the numbers count up once.
+- **Toast:** slides up + fades in (`slow`), slides down on dismiss. Swipe to dismiss.
+- **Loading:** `Skeleton` uses a soft pulse (opacity loop). Swapping skeleton → content is a cross-fade (`base`).
+- **Empty/error states:** fade in, the illustration/icon gets one gentle float. No looping animations except skeletons.
+- **Charts:** use the chart library's built-in animation on the first mount and on range change only (30/90/all, week/month), not on every re-render.
+- **S1 live macros:** values update instantly while stepping (no animation lag on fast taps).
+
+**Rules:**
+
+- **Reduce Motion:** respect the system setting (`useReducedMotion()` / `ReduceMotion.System` in Reanimated). When on: no slides, scales, pops, staggers or count-ups; use instant changes or short fades only.
+- Run animations on the UI thread (shared values, worklets). Animate `transform` and `opacity`. Animating layout props (width, height) is allowed only for small isolated elements like macro bars.
+- **Lists:** no entering animations on FlashList rows while scrolling or on recycle. Only animate a row the user just added or removed (track its id). Never animate the whole list on mount.
+- Never block input: the user can tap, scroll or go back during any animation. No animation longer than 600 ms.
+- **RTL:** any horizontal slide or translate uses a direction-aware sign (`I18nManager.isRTL ? -1 : 1`). Progress bars fill from the start edge.
+- Haptics pair with motion only on discrete actions (add, favorite, water, delete), per §7.4.
+- Dark mode: color transitions read tokens via the CSS-variable hook; no hex values in animation code.
+- **Shared primitives in `shared/ui`** (built in Phase 3, shown on `/dev/kit` with a Reduce Motion toggle): `PressableScale`, `AnimatedNumber`, `FadeIn` (with an optional stagger index), the animated `ProgressRing`, `MacroBar` and segmented indicator.
+- **Out of scope:** shared-element transitions between screens, parallax, confetti/celebration effects, Lottie. Ask me first if you think one is needed.
+- **Tests:** use the Reanimated Jest setup so animations don't break component tests. Maestro flows wait for animations to end (`waitForAnimationToEnd`) instead of fixed sleeps.
+
 ---
 
 ## 9. Security & privacy
@@ -566,7 +651,7 @@ features/foods/
 
 ## 10. Setup details
 
-### 10.1 Metro (Uniwind + SVG transformer)
+### 10.1 Metro (Uniwind)
 
 ```js
 // metro.config.js
@@ -575,33 +660,18 @@ const { withUniwindConfig } = require("uniwind/metro");
 
 const config = getDefaultConfig(__dirname);
 
-config.transformer.babelTransformerPath =
-  require.resolve("react-native-svg-transformer/expo");
-config.resolver.assetExts = config.resolver.assetExts.filter(
-  (ext) => ext !== "svg",
-);
-config.resolver.sourceExts = [...config.resolver.sourceExts, "svg"];
-
 // Uniwind must wrap the final config (outermost)
 module.exports = withUniwindConfig(config, {
   cssEntryFile: "./src/global.css",
 });
 ```
 
-- Sentry's Expo setup replaces `getDefaultConfig` with its own Metro helper (`getSentryExpoConfig` or the current equivalent). Use it as the base config, then add SVG, then wrap with Uniwind last.
+- Sentry's Expo setup replaces `getDefaultConfig` with its own Metro helper (`getSentryExpoConfig` or the current equivalent). Use it as the base config, then wrap with Uniwind last.
 - Import `src/global.css` once in `src/app/_layout.tsx`.
 - Check the Uniwind docs for current option names.
+- No SVG transformer: icons are Lucide components (§18).
 
-### 10.2 SVG typing — `src/shared/types/svg.d.ts`
-
-```ts
-declare module "*.svg" {
-  import type { FC } from "react";
-  import type { SvgProps } from "react-native-svg";
-  const content: FC<SvgProps>;
-  export default content;
-}
-```
+### 10.2 (removed: icons no longer need SVG typing, see §18)
 
 ### 10.3 MMKV — `src/shared/storage/mmkv.ts`
 
@@ -664,9 +734,9 @@ export type Goal = "lose" | "maintain" | "gain";
 export interface Profile {
   name?: string;
   sex: Sex;
-  age: number; // years, 18–100
-  heightCm: number; // 120–230
-  weightKg: number; // 30–300
+  age: number; // years, 7–100 (owner decision 2026-11-29; under 18 → note on O7)
+  heightCm: number; // 30–250
+  weightKg: number; // 10–250
   activity: Activity;
   goal: Goal;
 }
@@ -916,8 +986,8 @@ The orchestrator runs all supporting providers, merges results, and uses the cac
 **Every screen in `docs/SCREENS.md` is a separate screen. Don't merge screens, and don't add new ones without asking.**
 
 - **Root guard:** `!onboardingDone || !profile` → onboarding, else tabs. If the encrypted data can't be opened → E1. Use `Stack.Protected` or the current Expo Router equivalent.
-- **O1:** native splash (expo-splash-screen) while fonts, key, DB and stores load.
-- **O2:** language + start + privacy-policy link.
+- **O1:** native splash only (expo-splash-screen) while fonts, key, DB and stores load. No custom splash screen (owner decision 2026-11-29).
+- **O2:** not built (owner decision 2026-11-29). The language follows the device and is changed from S5-A, like the theme. Onboarding starts at O3. The privacy-policy link lives in T4 → About.
 - **O3–O6:** one topic per screen + step indicator (x of 4):
   - O3: name (optional), sex, age.
   - O4: height, weight.
@@ -1013,16 +1083,29 @@ The orchestrator runs all supporting providers, merges results, and uses the cac
 
 ---
 
-## 18. Icons (local SVG) — `src/shared/icons`
+## 18. Icons (lucide-react-native) — `src/shared/icons`
 
-- SVGs live in `assets/icons/` (Lucide style, 24×24 viewBox, `currentColor`). Replace hard-coded colors with `currentColor` and keep `viewBox`.
-- `registry.ts` maps a typed `IconName` to the SVG component.
-- `<Icon name size? color? />`: `color` is a **token name** resolved via the CSS-variable hook. Directional icons mirror in RTL (`scaleX: -1` when `I18nManager.isRTL`).
+All icons come from **`lucide-react-native`** (owner decision 2026-12-03). No local SVG files, no `react-native-svg-transformer`, no other icon library.
 
-**Icons needed:**
+**How to use it correctly:**
+
+- **Screens and components never import Lucide.** They render `<Icon name="…" />` from `@/shared/icons`. The same icon can be used anywhere at any size and color; that costs nothing extra in the bundle.
+- **`registry.ts` is the only file that imports `lucide-react-native`**, and it imports **each icon from its own path**: `import Heart from 'lucide-react-native/icons/heart'`.
+  - Never import from the package root (`import { Heart } from 'lucide-react-native'`) or from `lucide-react-native/icons`. Both re-export ~1,500 icons and Metro would bundle all of them.
+  - A `type` import from the root is fine (`import type { LucideIcon } …`); it disappears at build time.
+  - ESLint enforces all of this (§5.4).
+- **Use Lucide's current (canonical) names in imports**, not deprecated aliases (`house`, not `home`; `funnel`, not `filter`). The app's `IconName` keys stay stable even if Lucide renames an icon: only the import line changes.
+- **Adding an icon:** find it on lucide.dev, add one import + one registry entry. If it points in a reading direction (arrows, chevrons), also add it to `directionalIcons`.
+- **Filled variants:** Lucide has none. Register the outline icon under a `-filled` name and add it to `filledIcons`; `Icon` passes `fill` with the same color (e.g. `heart-filled`).
+- `<Icon name size? color? strokeWidth? absoluteStrokeWidth? flipped? />`:
+  - `color` is a **token name** resolved via the CSS-variable hook. Never a hex value.
+  - Directional icons mirror in RTL (`scaleX: -1` when `I18nManager.isRTL`).
+  - Icons are decorative (`accessible={false}`): put the `accessibilityLabel` on the parent control.
+
+**Icons needed (app names):**
 `home, utensils, chart-line, user, plus, minus, search, x, check, circle-check, chevron-left, chevron-right, chevron-down, arrow-left, heart, heart-filled, flame, beef, wheat, droplet, glass-water, scale, ruler, activity, target, sparkles, calendar, settings, globe, moon, sun, monitor, pencil, trash, info, triangle-alert, wifi-off, refresh, rotate-ccw, clock, cloud, coffee, soup, moon-star, cookie, mars, venus, trending-up, trending-down, filter`
 
-If one is missing, ask me to download it. Never draw your own paths.
+If Lucide doesn't have an icon you need, ask me. Never draw your own paths.
 
 ---
 
@@ -1053,6 +1136,8 @@ If one is missing, ask me to download it. Never draw your own paths.
 - [ ] RTL/LTR correct everywhere: no clipped text, mirrored icons, logical spacing.
 - [ ] Light/dark: no hard-coded colors anywhere.
 - [ ] Large system font usable.
+- [ ] Animations match §8.1; with Reduce Motion on, nothing slides, pops or counts up.
+- [ ] Screen transitions and slides come from the correct side in RTL.
 
 **Data**
 
@@ -1064,7 +1149,7 @@ If one is missing, ask me to download it. Never draw your own paths.
 
 - [ ] Profiler pass on T1, T2, S1 and T3: no avoidable re-renders.
 - [ ] All growing lists use FlashList; no nested-list warnings.
-- [ ] Release build feels smooth on a mid-range Android.
+- [ ] Release build feels smooth on a mid-range Android, including animations (no dropped frames on T1 ring/water, no jank in list add/remove).
 
 **Code**
 

@@ -21,11 +21,11 @@ export interface TextProps extends RNTextProps {
   className?: string;
 }
 
-export function Text({ variant = 'body', className, ...rest }: TextProps) {
+export const Text = ({ variant = 'body', className, ...rest }: TextProps) => {
   return (
     <RNText
       className={`text-start text-foreground ${variantClass[variant]} ${className ?? ''}`}
       {...rest}
     />
   );
-}
+};

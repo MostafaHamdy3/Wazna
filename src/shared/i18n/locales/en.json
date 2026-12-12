@@ -6,17 +6,156 @@
     "confirm": "Confirm",
     "apply": "Apply",
     "save": "Save",
-    "retry": "Try again"
+    "retry": "Try again",
+    "back": "Back",
+    "loading": "Loading…",
+    "increase": "Increase {{label}}",
+    "decrease": "Decrease {{label}}"
   },
   "units": {
     "kcal": "kcal",
     "g": "g",
     "ml": "ml",
     "kg": "kg",
-    "cm": "cm"
+    "cm": "cm",
+    "years": "yrs",
+    "bmi": "kg/m²"
   },
-  "onboarding": {},
-  "today": {},
+  "onboarding": {
+    "step": "Step {{current}} of {{total}}",
+    "basics": {
+      "title": "Tell us about you",
+      "subtitle": "A few simple details so we can work out your body's needs and calories accurately.",
+      "nameLabel": "Your name (optional)",
+      "nameHint": "Shown in your daily greeting",
+      "namePlaceholder": "e.g. Ahmed",
+      "nameTooLong": "That name is a bit long. Keep it to {{max}} characters",
+      "sexLabel": "Sex",
+      "sexHint": "Needed to calculate your burn rate",
+      "ageLabel": "Age",
+      "ageHint": "From {{min}} to {{max}} years",
+      "next": "Next: height & weight"
+    },
+    "body": {
+      "title": "Your height & weight",
+      "subtitle": "These help us calculate your basal metabolic rate (BMR) and body mass index accurately.",
+      "heightLabel": "Height",
+      "heightHint": "In centimeters (cm)",
+      "weightLabel": "Weight",
+      "weightHint": "In 0.1 kg steps",
+      "next": "Next: activity level"
+    },
+    "activity": {
+      "title": "How active are you?",
+      "subtitle": "Pick what's closest to a typical day, without overdoing it, so your calories are spot on.",
+      "next": "Next: your goal"
+    },
+    "goal": {
+      "title": "What's your goal?",
+      "subtitle": "We'll set your plan, calories and macro split based on your choice.",
+      "summaryTitle": "Your details",
+      "next": "Calculate my daily needs"
+    },
+    "results": {
+      "calculated": "Calculated successfully",
+      "title": "Here's your daily target",
+      "titleWithName": "Here's your daily target, {{name}}",
+      "basis": "Based on your height ({{height}} cm), weight ({{weight}} kg), and {{activity}} activity to {{goal}} weight.",
+      "heroChip": "Recommended daily target",
+      "perDay": "kcal / day",
+      "heroNote": {
+        "lose": "A little below your needs, to lose weight steadily without starving.",
+        "maintain": "Maintenance calories to keep your current weight, health and daily energy.",
+        "gain": "A little above your needs, for gradual weight and muscle gain."
+      },
+      "macrosTitle": "Suggested daily macro split",
+      "protein": "Protein",
+      "carbs": "Carbs",
+      "fat": "Fat",
+      "water": "Daily water",
+      "bmiTile": "Body mass index (BMI)",
+      "bmiScaleTitle": "BMI category scale",
+      "how": {
+        "title": "How we calculated this",
+        "bmr": {
+          "title": "Basal metabolic rate (BMR)",
+          "explain": {
+            "male": "Calories your body burns at complete rest, using the Mifflin-St Jeor equation. For men we add 5 at the end.",
+            "female": "Calories your body burns at complete rest, using the Mifflin-St Jeor equation. For women we subtract 161 at the end."
+          }
+        },
+        "tdee": {
+          "title": "Total daily energy (TDEE)",
+          "explain": "BMR × activity factor. Your activity is {{activity}}; the factors are: sedentary 1.2 · light 1.375 · moderate 1.55 · active 1.725 · very active 1.9"
+        },
+        "calories": {
+          "title": "Calories for your goal",
+          "explain": {
+            "lose": "To lose weight we subtract 500 kcal from your TDEE, about 0.5 kg per week.",
+            "maintain": "To maintain we use your TDEE as is, so your weight stays stable.",
+            "gain": "To gain weight we add 300 kcal to your TDEE, for gradual gain."
+          },
+          "rounding": "Then we round to the nearest 10 kcal.",
+          "floor": "The result ({{value}}) was below the safe minimum, so we used {{floor}} kcal instead."
+        },
+        "protein": {
+          "title": "Protein",
+          "explain": "{{factor}} g of protein per kg of body weight; the factor depends on your goal and activity.",
+          "reference": "Because your BMI is {{bmi}} (30 or more), we use a reference weight instead of your actual weight: 25 × {{m}}² = {{ref}} kg."
+        },
+        "fat": {
+          "title": "Fat",
+          "explain": "{{pct}}% of your daily calories; each gram of fat has 9 kcal.",
+          "lowered": "We lowered fat to 20% so carbs don't drop below 50 g."
+        },
+        "carbs": {
+          "title": "Carbs",
+          "explain": "The calories left after protein and fat. Protein has 4 kcal per gram, fat 9, and carbs 4."
+        },
+        "water": {
+          "title": "Water",
+          "explain": "35 ml per kg of body weight.",
+          "rounding": "That gives {{raw}} ml, rounded to the nearest 250 ml (one glass)."
+        },
+        "bmi": {
+          "title": "Body mass index (BMI)",
+          "explain": "Weight in kg ÷ height in meters squared.",
+          "ranges": "Under 18.5 underweight · 18.5–24.9 normal · 25–29.9 overweight · 30+ obese"
+        },
+        "unit": {
+          "kcal": "kcal",
+          "g": "g",
+          "ml": "ml",
+          "kg": "kg"
+        },
+        "vars": {
+          "weight": "weight",
+          "height": "height",
+          "heightM": "height in m",
+          "age": "age",
+          "activityFactor": "activity factor",
+          "refWeight": "reference weight",
+          "proteinFactor": "protein factor",
+          "calories": "calories",
+          "protein": "protein",
+          "fat": "fat"
+        }
+      },
+      "minorNote": "These numbers use adult formulas, so they're only a rough guide under 18. It's best to ask a pediatrician or dietitian about the right needs for growth.",
+      "floorNote": "We used the minimum safe calories ({{floor}} kcal) to protect your health and muscle mass.",
+      "start": "Get started"
+    },
+    "disclaimer": "These numbers are estimates for awareness only and are not a substitute for advice from a doctor or dietitian. If you have a health condition or are pregnant, consult a professional.",
+    "sex": {
+      "male": "Male",
+      "female": "Female"
+    }
+  },
+  "today": {
+    "placeholderTitle": "Hi {{name}}",
+    "placeholderTitleNoName": "Welcome",
+    "placeholderBody": "Your target today is {{kcal}} kcal. The full Today screen is coming soon."
+  },
   "foods": {},
   "food": {},
   "search": {},
@@ -37,14 +176,96 @@
       "system": "Same as phone",
       "light": "Light",
       "dark": "Dark"
+    },
+    "recovery": {
+      "title": "We can't open your old data",
+      "message": "This can happen after moving to a new phone or restoring a backup. Don't worry, you can easily start fresh.",
+      "whyTitle": "Why did this happen?",
+      "why": "Wazna encrypts your data and food log on this device only, for your privacy. When the device changes without the encryption key, the old log can't be read.",
+      "startOver": "Start fresh",
+      "confirmTitle": "Start fresh?",
+      "confirmMessage": "This deletes the old log that we can't open.",
+      "confirmDetails": "Then we'll set the app up again and you'll enter your details from scratch.",
+      "confirm": "Yes, start fresh",
+      "failed": "We couldn't delete the data. Please try again."
     }
   },
   "errors": {
-    "generic": "Something went wrong"
+    "generic": "Something went wrong",
+    "genericMessage": "Something unexpected happened. Please try again.",
+    "offlineTitle": "You're offline",
+    "offlineMessage": "You can still search the list on your device."
   },
   "categories": {},
   "mealTimes": {},
-  "activity": {},
-  "goals": {},
-  "bmi": {}
+  "activity": {
+    "sedentary": {
+      "title": "Sedentary",
+      "description": "Desk job, no exercise",
+      "adjective": "sedentary",
+      "summary": "Sedentary"
+    },
+    "light": {
+      "title": "Light",
+      "description": "Exercise 1–3 days a week",
+      "adjective": "light",
+      "summary": "Light (1–3 days)"
+    },
+    "moderate": {
+      "title": "Moderate",
+      "description": "Exercise 3–5 days a week",
+      "adjective": "moderate",
+      "summary": "Moderate (3–5 days)"
+    },
+    "active": {
+      "title": "Active",
+      "description": "Exercise 6–7 days a week",
+      "adjective": "high",
+      "summary": "Active (6–7 days)"
+    },
+    "very_active": {
+      "title": "Very active",
+      "description": "Athlete or heavy physical work",
+      "adjective": "very high",
+      "summary": "Very active"
+    }
+  },
+  "goals": {
+    "lose": {
+      "title": "Lose weight",
+      "description": "About half a kilo a week",
+      "short": "lose"
+    },
+    "maintain": {
+      "title": "Maintain weight",
+      "description": "Keep your current weight, health and energy",
+      "short": "maintain"
+    },
+    "gain": {
+      "title": "Gain weight / muscle",
+      "description": "Gradual gain with high protein",
+      "short": "gain"
+    }
+  },
+  "bmi": {
+    "label": "Body mass index (BMI)",
+    "category": {
+      "underweight": "Underweight",
+      "normal": "Healthy weight",
+      "overweight": "Overweight",
+      "obese": "Obese"
+    },
+    "short": {
+      "underweight": "Under",
+      "normal": "Healthy",
+      "overweight": "Over",
+      "obese": "Obese"
+    },
+    "range": {
+      "underweight": "(<18.5)",
+      "normal": "(18.5–24.9)",
+      "overweight": "(25–29.9)",
+      "obese": "(30+)"
+    }
+  }
 }

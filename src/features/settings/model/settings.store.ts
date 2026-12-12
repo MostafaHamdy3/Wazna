@@ -1,10 +1,10 @@
 import { create } from 'zustand';
-import { createJSONStorage, persist } from 'zustand/middleware';
+import { persist } from 'zustand/middleware';
 
-import { getDeviceLanguage, type Language } from '@/shared/i18n';
-import { logger } from '@/shared/lib/logger';
-import { storageKeys, zustandStorage } from '@/shared/storage';
+import type { Language } from '@/shared/i18n';
+import { storageKeys, validatedPersist } from '@/shared/storage';
 
+import { defaultSettings } from './settings.defaults';
 import {
   persistedSettingsSchema,
   type PersistedSettings,
@@ -23,14 +23,7 @@ export type SettingsState = PersistedSettings & SettingsActions;
 
 const SETTINGS_VERSION = 1;
 
-export const defaultSettings = (): PersistedSettings => ({
-  language: getDeviceLanguage(),
-  theme: 'system',
-  waterGlassMl: 250,
-  onboardingDone: false,
-  crashReportsEnabled: true,
-});
-
+/** Client preferences (§12.1). Always read with a selector: useSettings((s) => s.theme). */
 export const useSettings = create<SettingsState>()(
   persist(
     (set) => ({
@@ -41,36 +34,16 @@ export const useSettings = create<SettingsState>()(
       setOnboardingDone: (onboardingDone) => set({ onboardingDone }),
       setCrashReportsEnabled: (crashReportsEnabled) => set({ crashReportsEnabled }),
     }),
-    {
+    validatedPersist<SettingsState, typeof persistedSettingsSchema>({
       name: storageKeys.settings,
       version: SETTINGS_VERSION,
-      storage: createJSONStorage(() => zustandStorage),
-      // MMKV is created asynchronously (after the key loads), so hydrate manually at startup.
-      skipHydration: true,
-      partialize: ({ language, theme, waterGlassMl, onboardingDone, crashReportsEnabled }) => ({
-        language,
-        theme,
-        waterGlassMl,
-        onboardingDone,
-        crashReportsEnabled,
-      }),
-      // Validate persisted data; fall back to defaults if it is invalid (§9.2).
-      merge: (persisted, current) => {
-        const parsed = persistedSettingsSchema.safeParse(persisted);
-        if (!parsed.success) {
-          if (persisted !== undefined) logger.warn('Invalid persisted settings, using defaults');
-          return current;
-        }
-        return { ...current, ...parsed.data };
-      },
-    },
+      schema: persistedSettingsSchema,
+    }),
   ),
 );
 
 /** Loads persisted settings from MMKV. Call once, after initStorage(). */
-export async function hydrateSettings(): Promise<PersistedSettings> {
+export const hydrateSettings = async (): Promise<PersistedSettings> => {
   await useSettings.persist.rehydrate();
-  const { language, theme, waterGlassMl, onboardingDone, crashReportsEnabled } =
-    useSettings.getState();
-  return { language, theme, waterGlassMl, onboardingDone, crashReportsEnabled };
-}
+  return useSettings.getState();
+};
