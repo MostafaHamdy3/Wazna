@@ -7,12 +7,15 @@ import { useFoodAmount } from '@/features/food-log';
 import { useSettings } from '@/features/settings';
 import { formatShortDate, todayKey } from '@/shared/lib/date';
 import { formatInt } from '@/shared/lib/format';
+import { logger } from '@/shared/lib/logger';
+import { showToast } from '@/shared/toast';
 
-import { isCustomFood, type Food } from '../model/food';
+import { isCustomFood } from '../model/food';
 import { customFoodHref } from '../model/food-routes';
 import { parseFoodId, parseLogTarget } from '../model/route-params';
 import { useAddToLog } from './use-add-to-log';
-import { useFood } from './use-food-queries';
+import { useResolvedFood } from './use-resolved-food';
+import { useSaveOnlineFood } from './use-save-online-food';
 import { useSetFavorite } from './use-set-favorite';
 
 const NO_MACROS = { kcal: 0, protein: 0, carbs: 0, fat: 0 };
@@ -24,8 +27,8 @@ export const useFoodDetailsScreen = () => {
   const params = useLocalSearchParams();
   const id = parseFoodId(params.id);
   const target = parseLogTarget(params);
-  const query = useFood(id);
-  const food: Food | null = query.data ?? null;
+  const resolved = useResolvedFood(id);
+  const { food, unsaved } = resolved;
 
   const amount = useFoodAmount(food?.servingG ?? 0);
   // The meal T1 asked for, else the one that fits the current hour (§15).
@@ -36,7 +39,9 @@ export const useFoodDetailsScreen = () => {
   const macros = food && amount.grams !== null ? scale(food.per100g, amount.grams) : NO_MACROS;
 
   const setFavorite = useSetFavorite();
+  const saveOnline = useSaveOnlineFood();
   const log = useAddToLog();
+  const isBusy = log.isAdding || saveOnline.isPending;
 
   const kcal = formatInt(macros.kcal);
   const addLabel =
@@ -44,8 +49,13 @@ export const useFoodDetailsScreen = () => {
       ? t('food.details.addToday', { kcal })
       : t('food.details.addDay', { kcal, date: formatShortDate(date, language) });
 
+  const showSaveError = (error: unknown) => {
+    logger.warn('Saving an online food failed', error);
+    showToast({ message: t('food.details.saveError'), tone: 'danger' });
+  };
+
   return {
-    status: id === null ? ('missing' as const) : query.status,
+    status: resolved.status,
     food,
     language,
     amount,
@@ -53,14 +63,32 @@ export const useFoodDetailsScreen = () => {
     mealTime,
     setMealTime,
     addLabel,
-    canAdd: food !== null && amount.grams !== null && !log.isAdding,
+    canAdd: food !== null && amount.grams !== null && !isBusy,
     isAdding: log.isAdding,
     canEdit: food !== null && isCustomFood(food),
-    retry: () => void query.refetch(),
+    /** An online result not in «أكلاتي» yet: no heart, and «احفظ في أكلاتي» is offered. */
+    isUnsavedOnline: unsaved !== null,
+    isSaving: saveOnline.isPending,
+    retry: resolved.retry,
     goBack: () => router.back(),
-    add: () => {
+    add: async () => {
       if (!food || amount.grams === null) return;
-      log.add({ foodId: food.id, date, mealTime, grams: amount.grams });
+      const entry = { foodId: food.id, date, mealTime, grams: amount.grams };
+      if (!unsaved) return log.add(entry);
+      // A log entry references its food, so an online result is saved first (§13.1).
+      try {
+        await saveOnline.mutateAsync(unsaved);
+        log.add(entry);
+      } catch (error) {
+        showSaveError(error);
+      }
+    },
+    saveToMine: () => {
+      if (!unsaved) return;
+      saveOnline.mutate(unsaved, {
+        onSuccess: () => showToast({ message: t('food.details.savedToMine') }),
+        onError: showSaveError,
+      });
     },
     toggleFavorite: (favorite: boolean) => {
       if (food) setFavorite.mutate({ id: food.id, favorite });

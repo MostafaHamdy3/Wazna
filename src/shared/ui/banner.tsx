@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { Pressable, View } from 'react-native';
 
 import { Icon, type IconName } from '@/shared/icons';
@@ -12,6 +13,8 @@ export interface BannerProps {
   icon?: IconName;
   tone?: Extract<Tone, 'primary' | 'protein' | 'warning' | 'danger' | 'muted'>;
   action?: { label: string; icon?: IconName; onPress: () => void };
+  /** Custom trailing content (e.g. a countdown), shown when there is no `action`. */
+  accessory?: ReactNode;
   testID?: string;
 }
 
@@ -25,6 +28,7 @@ export const Banner = ({
   icon = 'info',
   tone = 'protein',
   action,
+  accessory,
   testID,
 }: BannerProps) => {
   return (
@@ -55,7 +59,9 @@ export const Banner = ({
             {action.label}
           </Text>
         </Pressable>
-      ) : null}
+      ) : (
+        accessory
+      )}
     </View>
   );
 };

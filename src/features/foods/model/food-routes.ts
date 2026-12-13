@@ -14,6 +14,9 @@ export const foodDetailsHref = (id: string, target: LogTarget) =>
 export const customFoodHref = (id?: string) =>
   ({ pathname: '/food/create', params: id ? { id } : {} }) as const;
 
-/** S2 with the current search text. */
-export const onlineSearchHref = (q: string) =>
-  ({ pathname: '/food/online-search', params: q ? { q } : {} }) as const;
+/** S2 with the current search text; the meal/day chosen on T1 travels on to S1. */
+export const onlineSearchHref = (q: string, target: LogTarget) =>
+  ({
+    pathname: '/food/online-search',
+    params: { ...(q ? { q } : {}), ...targetParams(target) },
+  }) as const;

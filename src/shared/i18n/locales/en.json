@@ -353,7 +353,13 @@
       "deleteTitle": "Delete this food?",
       "deleteMessage": "It will be removed from My foods. Entries you already logged stay in your log.",
       "deleteConfirm": "Delete",
-      "deleted": "Food deleted"
+      "deleted": "Food deleted",
+      "saveToMine": "Save to my foods",
+      "savedToMine": "Saved to my foods",
+      "saveError": "We couldn't save the food. Please try again.",
+      "onlineNote": "Data from the internet, check the values",
+      "onlinePer100g": "Per 100 g: {{kcal}} kcal · {{protein}} g protein",
+      "onlineLoadError": "We couldn't load this food from the internet. Check your connection and try again."
     },
     "form": {
       "createTitle": "Add a new food",
@@ -386,7 +392,45 @@
     }
   },
   "search": {
-    "title": "Online search"
+    "title": "Online search",
+    "heading": "Search worldwide sources",
+    "subtitle": "If a food isn't in the app's list, we'll look for it in USDA and Open Food Facts.",
+    "searchLabel": "Search foods online",
+    "searchPlaceholder": "Type a food name… (e.g. halloumi)",
+    "sourcesLabel": "Sources",
+    "sources": {
+      "usda": "Generic foods (USDA)",
+      "off": "Packaged products (Open Food Facts)"
+    },
+    "badge": {
+      "usda": "USDA",
+      "off": "Open Food Facts"
+    },
+    "tipTitle": "Tip",
+    "tip": "Try typing the food name in English to get more results",
+    "resultsTitle": "Results ({{count}})",
+    "per100g": "Values per 100 g",
+    "row": {
+      "kcal": "{{value}} kcal",
+      "protein": "{{value}} g protein",
+      "carbsFat": "Carbs: {{carbs}} g · Fat: {{fat}} g",
+      "add": "Add to meal",
+      "a11y": "{{name}}, per 100 g: {{kcal}} kcal, {{protein}} g protein. Open details"
+    },
+    "idleTitle": "Search for any food",
+    "idleMessage": "Type at least 2 letters and we'll search.",
+    "emptyTitle": "Nothing found",
+    "emptyMessage": "We found nothing. Try another name or add it yourself",
+    "emptyAction": "Add it yourself",
+    "rateLimitedTitle": "Wait a minute and try again",
+    "rateLimitedMessage": "Too many searches in a short time. We'll continue when the timer ends.",
+    "countdown": "{{count}}s",
+    "countdownLabel": "{{count}} seconds left",
+    "sourceDown": "One source isn't available right now; these results are from the other one.",
+    "errorMessage": "We couldn't search right now.",
+    "inlineTitle": "Results from the internet",
+    "per100gShort": "Per 100 g",
+    "seeAll": "See all results"
   },
   "progress": {
     "tabsLabel": "Progress sections",

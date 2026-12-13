@@ -1,0 +1,42 @@
+{
+  "count": 5,
+  "page": 1,
+  "page_size": 20,
+  "products": [
+    {
+      "code": "3560071458720",
+      "product_name": "Halloumi",
+      "brands": "Carrefour, Carrefour Classic",
+      "serving_quantity": "60",
+      "nutriments": {
+        "energy-kcal_100g": 332,
+        "proteins_100g": 22,
+        "carbohydrates_100g": 2.1,
+        "fat_100g": 26
+      }
+    },
+    {
+      "code": 6221007000000,
+      "product_name": "جبنة حلوم",
+      "product_name_en": "Halloumi cheese",
+      "brands": "Dodoni",
+      "nutriments": { "energy_100g": 1004.16, "proteins_100g": "24", "fat_100g": 15.5 }
+    },
+    {
+      "code": "111",
+      "product_name": "No protein",
+      "nutriments": { "energy-kcal_100g": 100 }
+    },
+    {
+      "code": "222",
+      "product_name": "No kcal",
+      "nutriments": { "proteins_100g": 3 }
+    },
+    {
+      "code": "../../etc",
+      "product_name": "Bad code",
+      "nutriments": { "energy-kcal_100g": 1, "proteins_100g": 1 }
+    },
+    "not an object"
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "fdcId": 170379,
+  "description": "Broccoli, raw",
+  "dataType": "SR Legacy",
+  "foodNutrients": [
+    {
+      "type": "FoodNutrient",
+      "nutrient": { "id": 1003, "number": "203", "name": "Protein", "unitName": "g" },
+      "id": 1,
+      "amount": 2.82
+    },
+    {
+      "type": "FoodNutrient",
+      "nutrient": { "id": 1004, "number": "204", "name": "Total lipid (fat)", "unitName": "g" },
+      "id": 2,
+      "amount": 0.37
+    },
+    {
+      "type": "FoodNutrient",
+      "nutrient": { "id": 1005, "number": "205", "name": "Carbohydrate", "unitName": "g" },
+      "id": 3,
+      "amount": 6.64
+    },
+    {
+      "type": "FoodNutrient",
+      "nutrient": { "id": 1008, "number": "208", "name": "Energy", "unitName": "kcal" },
+      "id": 4,
+      "amount": 34
+    }
+  ]
+}

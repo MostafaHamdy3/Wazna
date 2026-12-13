@@ -112,6 +112,40 @@ describe('SQLite foods repository', () => {
     expect((sql.match(/\?/g) ?? []).length).toBe(params.length);
   });
 
+  it('upserts an online food, keeping favorite and created_at on conflict', async () => {
+    const db = fakeDb();
+    await createSqliteFoodsRepository(db).upsertOnline({
+      id: 'off:3560071458720',
+      source: 'off',
+      sourceRef: '3560071458720',
+      nameAr: 'حلوم',
+      nameEn: 'Halloumi',
+      brand: 'Carrefour',
+      per100g: { kcal: 332, protein: 22, carbs: 2.1, fat: 26 },
+      servingG: 60,
+    });
+    const [sql, params] = lastRun(db);
+    expect(sql).toContain("'online'");
+    expect(sql).toContain('ON CONFLICT(id) DO UPDATE SET');
+    const updateClause = sql.slice(sql.indexOf('DO UPDATE'));
+    expect(updateClause).not.toContain('is_favorite');
+    expect(updateClause).not.toContain('created_at');
+    expect(params.slice(0, 11)).toEqual([
+      'off:3560071458720',
+      'off',
+      '3560071458720',
+      'حلوم',
+      'Halloumi',
+      332,
+      22,
+      2.1,
+      26,
+      60,
+      'Carrefour',
+    ]);
+    expect(params[11]).toBe('حلوم halloumi carrefour');
+  });
+
   it('only updates and deletes custom foods', async () => {
     const db = fakeDb();
     const repo = createSqliteFoodsRepository(db);

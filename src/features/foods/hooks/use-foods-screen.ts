@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import type { FoodCategory, MealTime } from '@/domain/nutrition';
+import { MIN_INLINE_QUERY_LENGTH, ONLINE_SEARCH_DEBOUNCE_MS } from '@/features/food-search';
 import { useSettings } from '@/features/settings';
 import { useDebouncedValue } from '@/shared/hooks/use-debounced-value';
 import { formatShortDate, todayKey } from '@/shared/lib/date';
@@ -30,6 +31,7 @@ export const useFoodsScreen = () => {
   const [tab, setTab] = useState<FoodTab>('all');
   const [category, setCategory] = useState<FoodCategory | null>(null);
   const debouncedText = useDebouncedValue(text, LOCAL_SEARCH_DEBOUNCE_MS);
+  const onlineText = useDebouncedValue(text, ONLINE_SEARCH_DEBOUNCE_MS).trim();
   const query = { text: debouncedText, tab, category, language };
 
   const results = useFoodSearch(query);
@@ -37,6 +39,17 @@ export const useFoodsScreen = () => {
   const setFavorite = useSetFavorite();
   const bottomInset = useTabBarInset();
   const foods = results.data ?? [];
+  // Nothing on the device for a real query → search online inline after 800 ms idle (§13.1).
+  const localFoundNothing =
+    results.status === 'success' && !results.isPlaceholderData && foods.length === 0;
+  const inlineOnlineText =
+    tab === 'all' &&
+    category === null &&
+    localFoundNothing &&
+    onlineText.length >= MIN_INLINE_QUERY_LENGTH &&
+    onlineText === debouncedText.trim()
+      ? onlineText
+      : null;
 
   const day = target.date ?? todayKey();
   const meal = target.mealTime
@@ -59,6 +72,7 @@ export const useFoodsScreen = () => {
     status: results.status,
     emptyKind: foodsEmptyKind(query),
     showOnlinePrompt: tab === 'all' && foods.length > 0,
+    inlineOnlineText,
     bottomInset,
     retry: () => void results.refetch(),
     changeMeal: (mealTime: MealTime) => router.setParams({ mealTime }),
@@ -66,6 +80,7 @@ export const useFoodsScreen = () => {
       setFavorite.mutate({ id: food.id, favorite }),
     openFood: (food: Food) => router.push(foodDetailsHref(food.id, target)),
     openCreate: () => router.push(customFoodHref()),
-    openOnlineSearch: () => router.push(onlineSearchHref(text.trim())),
+    openOnlineSearch: () => router.push(onlineSearchHref(text.trim(), target)),
+    openOnlineFood: (id: string) => router.push(foodDetailsHref(id, target)),
   };
 };
