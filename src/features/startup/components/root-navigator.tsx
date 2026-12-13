@@ -35,6 +35,8 @@ export const RootNavigator = () => {
         {/* Sheets: native form sheet with drag-to-dismiss (§8.1). */}
         <Stack.Screen name="log/[entryId]" options={SHEET_OPTIONS} />
         <Stack.Screen name="weight/log" options={SHEET_OPTIONS} />
+        <Stack.Screen name="export" options={SHEET_OPTIONS} />
+        <Stack.Screen name="restore" options={SHEET_OPTIONS} />
         <Stack.Screen
           name="settings/[sheet]"
           options={({ route }) => ({

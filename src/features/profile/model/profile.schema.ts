@@ -1,15 +1,13 @@
 import { z } from 'zod';
 
 import { ACTIVITIES, GOALS, PROFILE_LIMITS, SEXES } from '@/domain/nutrition';
+import { cleanText } from '@/shared/lib/text';
 
 const { age, heightCm, weightKg, nameMaxLength } = PROFILE_LIMITS;
 
-// Strip control characters before storing user text (§9.2).
-const CONTROL_CHARS = /[\u0000-\u001f\u007f]/g;
-
 export const nameSchema = z
   .string()
-  .transform((s) => s.replace(CONTROL_CHARS, '').trim())
+  .transform(cleanText)
   .pipe(z.string().max(nameMaxLength));
 
 export const sexSchema = z.enum(SEXES);

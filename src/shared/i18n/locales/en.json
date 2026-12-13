@@ -17,10 +17,6 @@
       "progress": "Progress",
       "profile": "Account"
     },
-    "comingSoon": {
-      "title": "Coming soon",
-      "message": "We're still building this page."
-    },
     "undo": "Undo",
     "today": "Today",
     "favoriteOn": "Add to favorites",
@@ -590,7 +586,65 @@
       "glassCount": "{{count}} glasses"
     },
     "export": {
-      "title": "Export my data"
+      "title": "Export my data",
+      "description": "Save a copy of everything logged on this phone, to share it or open it in spreadsheet apps like Excel and Google Sheets.",
+      "formatLabel": "Choose a file format:",
+      "formats": {
+        "csv": {
+          "title": "CSV (Excel)",
+          "subtitle": "Good for spreadsheets and printing"
+        },
+        "json": {
+          "title": "JSON",
+          "subtitle": "A full copy you can restore on another phone"
+        }
+      },
+      "partsLabel": "What to export (CSV):",
+      "parts": {
+        "foodLogs": "Food log (meals, items, calories and macros)",
+        "weight": "Weight entries and their dates",
+        "water": "Daily water intake"
+      },
+      "counts": {
+        "foodLogs": "{{n}} items",
+        "weight": "{{n}} entries",
+        "water": "{{n}} days"
+      },
+      "pickPart": "Choose at least one thing to export.",
+      "warningTitle": "Security note",
+      "warning": "The exported file isn't encrypted. Keep it somewhere safe, or share it only with your dietitian.",
+      "submit": "Export and share the file",
+      "preparing": "Preparing your file… {{percent}}%",
+      "failed": "We couldn't prepare the file. Try again.",
+      "shareUnavailable": "Sharing isn't available on this phone."
+    },
+    "restore": {
+      "title": "Restore my data",
+      "description": "Moved to a new phone? Pick the JSON file you exported from Wazna and we'll bring back your food log, weight, water, foods and profile.",
+      "replaceTitle": "Your current log will be erased",
+      "replaceMessage": "Restoring deletes the food log, weight, water and your foods on this phone, and puts the ones in the file in their place.",
+      "pick": "Choose a file",
+      "pickAnother": "Choose another file",
+      "summaryTitle": "What's in the file",
+      "exportedOn": "Exported on {{date}}",
+      "rows": {
+        "foodLogs": "Food log items",
+        "weights": "Weight entries",
+        "waterDays": "Days with water",
+        "foods": "Your foods (added or saved from online)"
+      },
+      "submit": "Restore data",
+      "confirmTitle": "Are you sure?",
+      "confirmMessage": "Your current log will be erased and replaced with the file's data. This can't be undone.",
+      "confirm": "Yes, restore",
+      "done": "Your data is restored ✓",
+      "errors": {
+        "too_large": "This file is too large to be a Wazna backup.",
+        "read_failed": "We couldn't read the file. Try again.",
+        "invalid": "This file isn't a Wazna backup, or it's damaged.",
+        "newer_version": "This file is from a newer version of Wazna. Update the app and try again.",
+        "failed": "We couldn't restore your data. Your current data is unchanged."
+      }
     },
     "deleteAll": {
       "title": "Delete all data",
