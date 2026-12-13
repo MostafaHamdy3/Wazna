@@ -12,7 +12,7 @@ import { useDeleteFoodFlow } from '../hooks/use-delete-food-flow';
 import { useFoodDetailsScreen } from '../hooks/use-food-details-screen';
 import { servingLabel } from '../model/food-display';
 
-/** S1 — Food details: amount, live macros, meal, «أضف للسجل». */
+/** S1 — Food details: amount, live macros, meal, «أضف للسجل» (+ «احفظ في أكلاتي» for online foods). */
 export const FoodDetailsScreen = () => {
   const { t } = useTranslation();
   const screen = useFoodDetailsScreen();
@@ -31,6 +31,7 @@ export const FoodDetailsScreen = () => {
             food ? (
               <FoodDetailsActions
                 isFavorite={food.isFavorite}
+                showFavorite={!screen.isUnsavedOnline}
                 onToggleFavorite={screen.toggleFavorite}
                 editable={screen.canEdit}
                 onEdit={screen.edit}
@@ -42,14 +43,27 @@ export const FoodDetailsScreen = () => {
       }
       footer={
         food ? (
-          <Button
-            label={screen.addLabel}
-            leadingIcon="plus"
-            onPress={screen.add}
-            disabled={!screen.canAdd}
-            loading={screen.isAdding}
-            testID="food-add"
-          />
+          <>
+            <Button
+              label={screen.addLabel}
+              leadingIcon="plus"
+              onPress={screen.add}
+              disabled={!screen.canAdd}
+              loading={screen.isAdding}
+              testID="food-add"
+            />
+            {screen.isUnsavedOnline ? (
+              <Button
+                label={t('food.details.saveToMine')}
+                variant="secondary"
+                leadingIcon="heart"
+                onPress={screen.saveToMine}
+                disabled={!screen.canAdd}
+                loading={screen.isSaving}
+                testID="food-save-online"
+              />
+            ) : null}
+          </>
         ) : null
       }>
       {food ? (

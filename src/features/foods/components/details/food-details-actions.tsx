@@ -6,6 +6,8 @@ import { FavoriteButton } from '../favorite-button';
 
 interface FoodDetailsActionsProps {
   isFavorite: boolean;
+  /** Hidden for an online result that isn't saved yet (nothing to heart in `foods`). */
+  showFavorite: boolean;
   onToggleFavorite: (favorite: boolean) => void;
   /** Edit + delete, only for the user's own foods. */
   editable: boolean;
@@ -13,9 +15,10 @@ interface FoodDetailsActionsProps {
   onDelete: () => void;
 }
 
-/** S1 header actions: heart, and edit/delete for custom foods. */
+/** S1 header actions: heart (saved foods), and edit/delete for custom foods. */
 export const FoodDetailsActions = ({
   isFavorite,
+  showFavorite,
   onToggleFavorite,
   editable,
   onEdit,
@@ -43,12 +46,14 @@ export const FoodDetailsActions = ({
           />
         </>
       ) : null}
-      <FavoriteButton
-        variant="outline"
-        isFavorite={isFavorite}
-        onToggle={onToggleFavorite}
-        testID="food-favorite"
-      />
+      {showFavorite ? (
+        <FavoriteButton
+          variant="outline"
+          isFavorite={isFavorite}
+          onToggle={onToggleFavorite}
+          testID="food-favorite"
+        />
+      ) : null}
     </>
   );
 };

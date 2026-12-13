@@ -1,9 +1,11 @@
 /** In-memory FoodsRepository for component tests (not bundled: only tests import it). */
 import type { MealTime } from '@/domain/nutrition';
+import type { OnlineFood } from '@/features/food-search';
 import { buildSearchText, searchTokens } from '@/shared/lib/arabic-normalize';
 
 import type { FoodsRepository } from '../data/foods.repository';
 import { MY_FOOD_SOURCES, type Food } from '../model/food';
+import { onlineToFood } from '../model/online-food-mapping';
 
 export const koshary: Food = {
   id: 'seed:koshary',
@@ -45,7 +47,9 @@ export const createFakeFoods = (initial: Food[] = [koshary, chicken]) => {
         return foods
           .filter((f) => !category || f.category === category)
           .filter((f) => tab !== 'favorites' || f.isFavorite)
-          .filter((f) => tab !== 'mine' || (MY_FOOD_SOURCES as readonly string[]).includes(f.source))
+          .filter(
+            (f) => tab !== 'mine' || (MY_FOOD_SOURCES as readonly string[]).includes(f.source),
+          )
           .filter((f) => {
             const haystack = buildSearchText([f.nameAr, f.nameEn]);
             return tokens.every((token) => haystack.includes(token));
@@ -67,6 +71,13 @@ export const createFakeFoods = (initial: Food[] = [koshary, chicken]) => {
     }),
     createCustom: jest.fn(async () => 'custom:new'),
     updateCustom: jest.fn(async () => {}),
+    upsertOnline: jest.fn(async (online: OnlineFood) => {
+      const saved = foods.find((f) => f.id === online.id);
+      foods = [
+        ...foods.filter((f) => f.id !== online.id),
+        { ...onlineToFood(online), isFavorite: saved?.isFavorite ?? false },
+      ];
+    }),
     deleteCustom: jest.fn(async (id: string) => {
       foods = foods.filter((f) => f.id !== id || f.source !== 'custom');
     }),

@@ -1,11 +1,16 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { fireEvent, render, screen, waitFor } from '@testing-library/react-native';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 import type { ReactElement } from 'react';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { LogsRepositoryProvider, type LogsRepository } from '@/features/food-log';
+import {
+  FoodSearchServiceProvider,
+  type FoodSearchService,
+  type OnlineFood,
+} from '@/features/food-search';
 import { useSettings } from '@/features/settings';
 import { initI18n } from '@/shared/i18n';
 import { initStorage } from '@/shared/storage';
@@ -36,14 +41,50 @@ const fakeLogs = () =>
     loggedDates: jest.fn(async () => []),
   }) satisfies LogsRepository;
 
-const renderWith = (ui: ReactElement, foods: FoodsRepository, logs = fakeLogs()) => {
-  const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+const usdaFood: OnlineFood = {
+  id: 'usda:170379',
+  source: 'usda',
+  sourceRef: '170379',
+  nameAr: null,
+  nameEn: 'Quinoa, cooked',
+  brand: null,
+  per100g: { kcal: 120, protein: 4.4, carbs: 21.3, fat: 1.9 },
+  servingG: 100,
+};
+
+const createFakeSearchService = () =>
+  ({
+    search: jest.fn(async () => ({
+      foods: [usdaFood],
+      failures: [],
+      unsupported: [],
+      retryAt: null,
+    })),
+    getById: jest.fn<ReturnType<FoodSearchService['getById']>, [string, AbortSignal]>(
+      async (id) => ({
+        ok: true as const,
+        data: id === usdaFood.id ? usdaFood : null,
+      }),
+    ),
+  }) satisfies FoodSearchService;
+
+const renderWith = (
+  ui: ReactElement,
+  foods: FoodsRepository,
+  logs = fakeLogs(),
+  search: FoodSearchService = createFakeSearchService(),
+) => {
+  const client = new QueryClient({
+    defaultOptions: { queries: { retry: false, gcTime: Infinity } },
+  });
   return render(
     <GestureHandlerRootView>
       <SafeAreaProvider initialMetrics={metrics}>
         <QueryClientProvider client={client}>
           <FoodsRepositoryProvider value={foods}>
-            <LogsRepositoryProvider value={logs}>{ui}</LogsRepositoryProvider>
+            <LogsRepositoryProvider value={logs}>
+              <FoodSearchServiceProvider value={search}>{ui}</FoodSearchServiceProvider>
+            </LogsRepositoryProvider>
           </FoodsRepositoryProvider>
         </QueryClientProvider>
       </SafeAreaProvider>
@@ -77,9 +118,7 @@ describe('T2 Foods', () => {
     await waitFor(() => expect(screen.getByText('Koshary')).toBeOnTheScreen());
 
     await fireEvent.changeText(screen.getByTestId('foods-search'), 'كشرى');
-    await waitFor(() =>
-      expect(screen.queryByText('Grilled chicken breast')).not.toBeOnTheScreen(),
-    );
+    await waitFor(() => expect(screen.queryByText('Grilled chicken breast')).not.toBeOnTheScreen());
     expect(screen.getByText('Koshary')).toBeOnTheScreen();
   });
 
@@ -94,6 +133,41 @@ describe('T2 Foods', () => {
       pathname: '/food/online-search',
       params: { q: 'quinoa' },
     });
+  });
+
+  it('falls back to online results inline when nothing local matches (§13.1)', async () => {
+    jest.mocked(useLocalSearchParams).mockReturnValue({ mealTime: 'dinner' });
+    const search = createFakeSearchService();
+    await renderWith(<FoodsScreen />, createFakeFoods(), fakeLogs(), search);
+    await waitFor(() => expect(screen.getByText('Koshary')).toBeOnTheScreen());
+
+    await fireEvent.changeText(screen.getByTestId('foods-search'), 'quinoa');
+    await waitFor(() => expect(screen.getByTestId('foods-online')).toBeOnTheScreen(), {
+      timeout: 3000,
+    });
+    expect(search.search).toHaveBeenCalledTimes(1);
+    await waitFor(() => expect(screen.getByText('Quinoa, cooked')).toBeOnTheScreen());
+
+    await fireEvent.press(screen.getByTestId('online-usda:170379'));
+    expect(router.push).toHaveBeenCalledWith({
+      pathname: '/food/[id]',
+      params: { id: 'usda:170379', mealTime: 'dinner' },
+    });
+    await fireEvent.press(screen.getByTestId('foods-online-see-all'));
+    expect(router.push).toHaveBeenCalledWith({
+      pathname: '/food/online-search',
+      params: { q: 'quinoa', mealTime: 'dinner' },
+    });
+  });
+
+  it('does not search online for short queries or other tabs', async () => {
+    const search = createFakeSearchService();
+    await renderWith(<FoodsScreen />, createFakeFoods(), fakeLogs(), search);
+    await waitFor(() => expect(screen.getByText('Koshary')).toBeOnTheScreen());
+    await fireEvent.press(screen.getByTestId('foods-tab-favorites'));
+    await fireEvent.changeText(screen.getByTestId('foods-search'), 'quinoa');
+    await act(() => new Promise((resolve) => setTimeout(resolve, 1000)));
+    expect(search.search).not.toHaveBeenCalled();
   });
 
   it('shows the empty favorites state, then the food after hearting it', async () => {
@@ -180,6 +254,51 @@ describe('S1 Food details', () => {
       }),
     );
     await waitFor(() => expect(router.dismissTo).toHaveBeenCalledWith('/'));
+  });
+
+  it('shows an unsaved online food per 100 g with «Save to my foods»', async () => {
+    jest.mocked(useLocalSearchParams).mockReturnValue({ id: 'usda:170379' });
+    const foods = createFakeFoods();
+    const search = createFakeSearchService();
+    await renderWith(<FoodDetailsScreen />, foods, fakeLogs(), search);
+
+    await waitFor(() => expect(screen.getByTestId('food-online-note')).toBeOnTheScreen());
+    expect(search.getById).toHaveBeenCalledWith('usda:170379', expect.anything());
+    expect(screen.getByText('Quinoa, cooked')).toBeOnTheScreen();
+    expect(screen.getByText('Per 100 g: 120 kcal · 4.4 g protein')).toBeOnTheScreen();
+    expect(screen.queryByTestId('food-favorite')).not.toBeOnTheScreen();
+
+    await fireEvent.press(screen.getByTestId('food-save-online'));
+    await waitFor(() => expect(foods.upsertOnline).toHaveBeenCalledWith(usdaFood));
+    // Saved: now a normal food from `foods`, with its heart.
+    await waitFor(() => expect(screen.getByTestId('food-favorite')).toBeOnTheScreen());
+    expect(screen.queryByTestId('food-save-online')).not.toBeOnTheScreen();
+  });
+
+  it('saves an online food before logging it', async () => {
+    jest.mocked(useLocalSearchParams).mockReturnValue({ id: 'usda:170379', mealTime: 'lunch' });
+    const foods = createFakeFoods();
+    const logs = fakeLogs();
+    await renderWith(<FoodDetailsScreen />, foods, logs);
+    await waitFor(() => expect(screen.getByTestId('food-add')).toBeOnTheScreen());
+
+    await fireEvent.press(screen.getByTestId('food-add'));
+    await waitFor(() =>
+      expect(logs.add).toHaveBeenCalledWith(
+        expect.objectContaining({ foodId: 'usda:170379', mealTime: 'lunch', grams: 100 }),
+      ),
+    );
+    expect(foods.upsertOnline.mock.invocationCallOrder[0]).toBeLessThan(
+      logs.add.mock.invocationCallOrder[0] ?? 0,
+    );
+  });
+
+  it('shows an online error with retry when the food cannot be fetched', async () => {
+    jest.mocked(useLocalSearchParams).mockReturnValue({ id: 'off:123' });
+    const search = createFakeSearchService();
+    search.getById.mockResolvedValueOnce({ ok: false, error: 'offline' });
+    await renderWith(<FoodDetailsScreen />, createFakeFoods(), fakeLogs(), search);
+    await waitFor(() => expect(screen.getByTestId('food-online-error')).toBeOnTheScreen());
   });
 
   it('shows not-found for an invalid id without querying', async () => {

@@ -353,7 +353,13 @@
       "deleteTitle": "تمسح الأكلة؟",
       "deleteMessage": "هتتشال من أكلاتي، واللي سجلته منها قبل كده هيفضل في السجل.",
       "deleteConfirm": "امسح",
-      "deleted": "اتمسحت الأكلة"
+      "deleted": "اتمسحت الأكلة",
+      "saveToMine": "احفظ في أكلاتي",
+      "savedToMine": "اتحفظت في أكلاتي",
+      "saveError": "مقدرناش نحفظ الأكلة. جرب تاني.",
+      "onlineNote": "بيانات من النت، راجع القيم",
+      "onlinePer100g": "لكل 100 جم: {{kcal}} سعر · {{protein}} جم بروتين",
+      "onlineLoadError": "مقدرناش نجيب الأكلة من النت. اتأكد من النت وجرب تاني."
     },
     "form": {
       "createTitle": "أضف أكلة جديدة",
@@ -386,7 +392,45 @@
     }
   },
   "search": {
-    "title": "بحث أونلاين"
+    "title": "بحث أونلاين",
+    "heading": "دوّر في المصادر العالمية",
+    "subtitle": "لو الأكلة مش موجودة في قائمة التطبيق، هندورلك عليها في USDA وOpen Food Facts.",
+    "searchLabel": "دوّر على أكلة أونلاين",
+    "searchPlaceholder": "اكتب اسم الأكلة… (مثلًا: halloumi)",
+    "sourcesLabel": "المصادر",
+    "sources": {
+      "usda": "أكلات عامة (USDA)",
+      "off": "منتجات معلبة (Open Food Facts)"
+    },
+    "badge": {
+      "usda": "USDA",
+      "off": "Open Food Facts"
+    },
+    "tipTitle": "نصيحة",
+    "tip": "جرب تكتب اسم الأكلة بالإنجليزي عشان تلاقي نتايج أكتر",
+    "resultsTitle": "النتايج ({{count}})",
+    "per100g": "القيم لكل 100 جم",
+    "row": {
+      "kcal": "{{value}} سعر",
+      "protein": "{{value}} جم بروتين",
+      "carbsFat": "كارب: {{carbs}} جم · دهون: {{fat}} جم",
+      "add": "أضف للوجبة",
+      "a11y": "{{name}}، لكل 100 جم: {{kcal}} سعر، {{protein}} جم بروتين. افتح التفاصيل"
+    },
+    "idleTitle": "دوّر على أي أكلة",
+    "idleMessage": "اكتب حرفين على الأقل وهندوّر لك.",
+    "emptyTitle": "ملقيناش حاجة",
+    "emptyMessage": "ملقيناش حاجة، جرب اسم تاني أو ضيفها بنفسك",
+    "emptyAction": "أضف أكلة بنفسك",
+    "rateLimitedTitle": "استنى دقيقة وجرب تاني",
+    "rateLimitedMessage": "عملت بحث كتير في وقت قصير، وهنكمّل لوحدنا لما الوقت يخلص.",
+    "countdown": "{{count}} ث",
+    "countdownLabel": "فاضل {{count}} ثانية",
+    "sourceDown": "مصدر واحد مش متاح دلوقتي، واللي ظاهر من المصدر التاني.",
+    "errorMessage": "مقدرناش نبحث دلوقتي.",
+    "inlineTitle": "نتايج من النت",
+    "per100gShort": "لكل 100 جم",
+    "seeAll": "شوف كل النتايج"
   },
   "progress": {
     "tabsLabel": "أقسام التقدم",

@@ -53,10 +53,9 @@ export const createSqliteFoodsRepository = (db: SQLiteDatabase): FoodsRepository
   },
 
   getById: async (id) => {
-    const row = await db.getFirstAsync<FoodRow>(
-      `SELECT ${FOOD_COLUMNS} FROM foods WHERE id = ?`,
-      [id],
-    );
+    const row = await db.getFirstAsync<FoodRow>(`SELECT ${FOOD_COLUMNS} FROM foods WHERE id = ?`, [
+      id,
+    ]);
     return row ? toFood(row) : null;
   },
 
@@ -88,6 +87,38 @@ export const createSqliteFoodsRepository = (db: SQLiteDatabase): FoodsRepository
               serving_label_en = ?, search_text = ?, updated_at = ?
         WHERE id = ? AND source = 'custom'`,
       [...customValues(input, Date.now()), id],
+    );
+  },
+
+  upsertOnline: async (food) => {
+    const now = Date.now();
+    await db.runAsync(
+      `INSERT INTO foods (id, source, source_ref, name_ar, name_en, category, kcal_100g,
+                          protein_100g, carbs_100g, fat_100g, serving_g, keywords, search_text,
+                          created_at, updated_at)
+       VALUES (?, ?, ?, ?, ?, 'online', ?, ?, ?, ?, ?, ?, ?, ?, ?)
+       ON CONFLICT(id) DO UPDATE SET
+         name_ar = excluded.name_ar, name_en = excluded.name_en,
+         kcal_100g = excluded.kcal_100g, protein_100g = excluded.protein_100g,
+         carbs_100g = excluded.carbs_100g, fat_100g = excluded.fat_100g,
+         serving_g = excluded.serving_g, keywords = excluded.keywords,
+         search_text = excluded.search_text, updated_at = excluded.updated_at`,
+      [
+        food.id,
+        food.source,
+        food.sourceRef,
+        food.nameAr,
+        food.nameEn,
+        food.per100g.kcal,
+        food.per100g.protein,
+        food.per100g.carbs,
+        food.per100g.fat,
+        food.servingG,
+        food.brand,
+        buildSearchText([food.nameAr, food.nameEn, food.brand]),
+        now,
+        now,
+      ],
     );
   },
 

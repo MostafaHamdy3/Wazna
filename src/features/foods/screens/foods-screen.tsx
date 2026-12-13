@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { InlineOnlineResults } from '@/features/food-search';
 import { Fab, SearchField, Text } from '@/shared/ui';
 
 import { FoodListItem } from '../components/list/food-list-item';
@@ -61,18 +62,24 @@ export const FoodsScreen = () => {
           />
         }
         ListEmptyComponent={
-          <FoodsStatus
-            status={screen.status}
-            empty={screen.emptyKind}
-            onRetry={screen.retry}
-            onSearchOnline={screen.openOnlineSearch}
-            onAddFood={screen.openCreate}
-          />
+          screen.inlineOnlineText ? (
+            <InlineOnlineResults
+              text={screen.inlineOnlineText}
+              onOpenFood={screen.openOnlineFood}
+              onSeeAll={screen.openOnlineSearch}
+            />
+          ) : (
+            <FoodsStatus
+              status={screen.status}
+              empty={screen.emptyKind}
+              onRetry={screen.retry}
+              onSearchOnline={screen.openOnlineSearch}
+              onAddFood={screen.openCreate}
+            />
+          )
         }
         ListFooterComponent={
-          screen.showOnlinePrompt ? (
-            <SearchOnlinePrompt onPress={screen.openOnlineSearch} />
-          ) : null
+          screen.showOnlinePrompt ? <SearchOnlinePrompt onPress={screen.openOnlineSearch} /> : null
         }
         keyboardShouldPersistTaps="handled"
         keyboardDismissMode="on-drag"
