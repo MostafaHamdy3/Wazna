@@ -1,6 +1,7 @@
 import { useSQLiteContext } from 'expo-sqlite';
 import { useState, type ReactNode } from 'react';
 
+import { BackupRepositoryProvider, createSqliteBackupRepository } from '@/features/data-export';
 import { createSqliteLogsRepository, LogsRepositoryProvider } from '@/features/food-log';
 import { createAppFoodSearchService, FoodSearchServiceProvider } from '@/features/food-search';
 import { createSqliteFoodsRepository, FoodsRepositoryProvider } from '@/features/foods';
@@ -19,6 +20,7 @@ export const RepositoriesProvider = ({ children }: { children: ReactNode }) => {
     weight: createSqliteWeightRepository(db),
     reports: createSqliteReportsRepository(db),
     foodSearch: createAppFoodSearchService(db),
+    backup: createSqliteBackupRepository(db),
   }));
 
   return (
@@ -28,7 +30,9 @@ export const RepositoriesProvider = ({ children }: { children: ReactNode }) => {
           <WeightRepositoryProvider value={repositories.weight}>
             <ReportsRepositoryProvider value={repositories.reports}>
               <FoodSearchServiceProvider value={repositories.foodSearch}>
-                {children}
+                <BackupRepositoryProvider value={repositories.backup}>
+                  {children}
+                </BackupRepositoryProvider>
               </FoodSearchServiceProvider>
             </ReportsRepositoryProvider>
           </WeightRepositoryProvider>

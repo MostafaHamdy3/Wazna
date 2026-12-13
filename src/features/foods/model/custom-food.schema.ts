@@ -2,6 +2,7 @@ import { z } from 'zod';
 
 import { FOOD_CATEGORIES } from '@/domain/nutrition';
 import { parseNumberInput } from '@/shared/lib/numeric-input';
+import { cleanText } from '@/shared/lib/text';
 
 /** S3 input ranges. Values are entered per serving. */
 export const CUSTOM_FOOD_LIMITS = {
@@ -11,10 +12,6 @@ export const CUSTOM_FOOD_LIMITS = {
   kcal: { min: 0, max: 5000 },
   macroG: { min: 0, max: 1000 },
 } as const;
-
-// Strip control characters before storing user text (§9.2).
-const CONTROL_CHARS = /[\u0000-\u001f\u007f]/g;
-const cleanText = (s: string) => s.replace(CONTROL_CHARS, '').trim();
 
 /** Error messages are i18n keys under `food.form.errors`. */
 const requiredText = (max: number) =>

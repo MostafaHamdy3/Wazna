@@ -19,12 +19,14 @@ import ChevronRight from 'lucide-react-native/icons/chevron-right';
 import CircleCheck from 'lucide-react-native/icons/circle-check';
 import Clock from 'lucide-react-native/icons/clock';
 import Cloud from 'lucide-react-native/icons/cloud';
+import Code from 'lucide-react-native/icons/code';
 import Coffee from 'lucide-react-native/icons/coffee';
 import Cookie from 'lucide-react-native/icons/cookie';
 import CupSoda from 'lucide-react-native/icons/cup-soda';
 import Download from 'lucide-react-native/icons/download';
 import Droplet from 'lucide-react-native/icons/droplet';
 import Egg from 'lucide-react-native/icons/egg';
+import FileText from 'lucide-react-native/icons/file-text';
 import Funnel from 'lucide-react-native/icons/funnel';
 import Flame from 'lucide-react-native/icons/flame';
 import GlassWater from 'lucide-react-native/icons/glass-water';
@@ -57,6 +59,7 @@ import Trash from 'lucide-react-native/icons/trash';
 import TrendingDown from 'lucide-react-native/icons/trending-down';
 import TrendingUp from 'lucide-react-native/icons/trending-up';
 import TriangleAlert from 'lucide-react-native/icons/triangle-alert';
+import Upload from 'lucide-react-native/icons/upload';
 import User from 'lucide-react-native/icons/user';
 import Utensils from 'lucide-react-native/icons/utensils';
 import Venus from 'lucide-react-native/icons/venus';
@@ -83,12 +86,14 @@ export const icons = {
   'circle-check': CircleCheck,
   clock: Clock,
   cloud: Cloud,
+  code: Code,
   coffee: Coffee,
   cookie: Cookie,
   'cup-soda': CupSoda,
   download: Download,
   droplet: Droplet,
   egg: Egg,
+  'file-text': FileText,
   filter: Funnel,
   flame: Flame,
   'glass-water': GlassWater,
@@ -122,6 +127,7 @@ export const icons = {
   'trending-down': TrendingDown,
   'trending-up': TrendingUp,
   'triangle-alert': TriangleAlert,
+  upload: Upload,
   user: User,
   utensils: Utensils,
   venus: Venus,

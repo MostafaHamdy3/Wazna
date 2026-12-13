@@ -65,10 +65,17 @@ describe('T4 My account', () => {
     expect(router.push).toHaveBeenCalledWith('/profile/edit');
   });
 
-  it('keeps export and the missing privacy link disabled', async () => {
+  it('keeps the missing privacy link disabled', async () => {
     await renderAccount();
-    expect(screen.getByTestId('settings-export')).toBeDisabled();
     expect(screen.getByTestId('settings-privacy')).toBeDisabled();
+  });
+
+  it('opens the export (S9) and restore sheets', async () => {
+    await renderAccount();
+    await fireEvent.press(screen.getByTestId('settings-export'));
+    expect(router.push).toHaveBeenCalledWith('/export');
+    await fireEvent.press(screen.getByTestId('settings-restore'));
+    expect(router.push).toHaveBeenCalledWith('/restore');
   });
 
   it('opens the glass-size sheet', async () => {
