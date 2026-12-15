@@ -73,8 +73,7 @@
     "test": "jest",
     "test:watch": "jest --watch",
     "format": "prettier --write .",
-    "format:check": "prettier --check .",
-    "reset-project": "node ./scripts/reset-project.js"
+    "format:check": "prettier --check ."
   },
   "private": true,
   "jest": {

@@ -108,7 +108,7 @@ module.exports = defineConfig([
 
   // Node config files
   {
-    files: ['*.config.js', 'scripts/**'],
+    files: ['*.config.js'],
     rules: { 'no-console': 'off' },
   },
 ]);
