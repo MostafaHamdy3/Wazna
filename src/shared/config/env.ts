@@ -7,17 +7,12 @@ import { logger } from '@/shared/lib/logger';
  * Expo only inlines `process.env.EXPO_PUBLIC_*` when accessed statically, so each one is
  * read explicitly below (no dynamic access, no spreading process.env).
  */
-const httpsUrl = z
-  .url()
-  .refine((value) => value.startsWith('https://'), { message: 'must be an https:// URL' });
-
 const envSchema = z.object({
   usdaApiKey: z.string().trim().min(1),
   offUserAgent: z
     .string()
     .trim()
     .regex(/^[\w.-]+\/[\w.-]+ \(.+\)$/, { message: 'expected "AppName/1.0 (contact)"' }),
-  privacyPolicyUrl: httpsUrl,
 });
 
 export type Env = z.infer<typeof envSchema>;
@@ -28,7 +23,6 @@ export type RuntimeEnv = { [K in keyof Env]: Env[K] | null };
 const readRaw = () => ({
   usdaApiKey: process.env.EXPO_PUBLIC_USDA_API_KEY,
   offUserAgent: process.env.EXPO_PUBLIC_OFF_USER_AGENT,
-  privacyPolicyUrl: process.env.EXPO_PUBLIC_PRIVACY_POLICY_URL,
 });
 
 export const parseEnv = (
@@ -52,7 +46,6 @@ export const parseEnv = (
   return {
     usdaApiKey: fieldOk('usdaApiKey'),
     offUserAgent: fieldOk('offUserAgent'),
-    privacyPolicyUrl: fieldOk('privacyPolicyUrl'),
   };
 };
 

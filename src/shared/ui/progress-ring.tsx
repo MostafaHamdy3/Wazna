@@ -1,10 +1,14 @@
 import type { ReactNode } from 'react';
 import { View } from 'react-native';
+import Animated, { useAnimatedProps } from 'react-native-reanimated';
 import Svg, { Circle } from 'react-native-svg';
 
 import { useThemeColor } from '@/shared/hooks/use-theme-color';
-import { clamp } from '@/shared/lib/math';
 import type { ColorToken } from '@/shared/types/color-token';
+
+import { useAnimatedProgress } from './use-animated-progress';
+
+const AnimatedCircle = Animated.createAnimatedComponent(Circle);
 
 export interface ProgressRingProps {
   /** 0..1 (clamped). */
@@ -17,7 +21,7 @@ export interface ProgressRingProps {
   children?: ReactNode;
 }
 
-/** Static circular progress, starting at 12 o'clock. Receives primitives only (§7.2). */
+/** Circular progress that animates to its value (§8.1), starting at 12 o'clock. Receives primitives only (§7.2). */
 export const ProgressRing = ({
   progress,
   size = 96,
@@ -30,7 +34,10 @@ export const ProgressRing = ({
   const track = useThemeColor(trackColor);
   const r = (size - strokeWidth) / 2;
   const circumference = 2 * Math.PI * r;
-  const p = clamp(progress, 0, 1);
+  const value = useAnimatedProgress(progress);
+  const arcProps = useAnimatedProps(() => ({
+    strokeDashoffset: circumference * (1 - value.get()),
+  }));
 
   return (
     <View style={{ width: size, height: size }} className="items-center justify-center">
@@ -46,7 +53,7 @@ export const ProgressRing = ({
           strokeWidth={strokeWidth}
           fill="none"
         />
-        <Circle
+        <AnimatedCircle
           cx={size / 2}
           cy={size / 2}
           r={r}
@@ -55,7 +62,7 @@ export const ProgressRing = ({
           fill="none"
           strokeLinecap="round"
           strokeDasharray={`${circumference} ${circumference}`}
-          strokeDashoffset={circumference * (1 - p)}
+          animatedProps={arcProps}
         />
       </Svg>
       {children}

@@ -1,0 +1,51 @@
+# Onboarding → drink water → delete all (two confirms) → back to onboarding, with nothing left.
+appId: com.mostafa7amdy.wazna
+---
+- runFlow: onboarding.yaml
+- scrollUntilVisible:
+    element:
+      id: water-glass-0
+    centerElement: true
+- tapOn:
+    id: water-glass-0
+- assertVisible:
+    id: water-glass-0
+    checked: true
+- tapOn:
+    id: tab-profile
+- scrollUntilVisible:
+    element:
+      id: settings-delete-all
+    centerElement: true
+# Cancelling the first confirm keeps everything.
+- tapOn:
+    id: settings-delete-all
+- tapOn:
+    id: delete-all-warning-cancel
+- assertVisible:
+    id: settings-delete-all
+# Two confirms wipe the data and restart the app.
+- tapOn:
+    id: settings-delete-all
+- tapOn:
+    id: delete-all-warning-confirm
+- tapOn:
+    id: delete-all-final-confirm
+- extendedWaitUntil:
+    visible:
+      id: onboarding-next
+    timeout: 20000
+# Still onboarding after a cold start: the old profile is really gone.
+- stopApp
+- launchApp
+- assertVisible:
+    id: onboarding-next
+# A new profile starts with empty glasses.
+- runFlow: shared/complete-onboarding.yaml
+- scrollUntilVisible:
+    element:
+      id: water-glass-0
+    centerElement: true
+- assertVisible:
+    id: water-glass-0
+    checked: false

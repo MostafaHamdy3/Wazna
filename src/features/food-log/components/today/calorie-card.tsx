@@ -3,7 +3,7 @@ import { View } from 'react-native';
 
 import type { DateKey } from '@/shared/lib/date';
 import { formatInt, formatOneDecimal } from '@/shared/lib/format';
-import { Card, ProgressRing, Text } from '@/shared/ui';
+import { AnimatedNumber, Card, ProgressRing, Text } from '@/shared/ui';
 
 import { useDayProgress } from '../../hooks/use-day-progress';
 import { CalorieStatRow } from './calorie-stat-row';
@@ -41,12 +41,12 @@ export const CalorieCard = ({ date, isToday }: CalorieCardProps) => {
           size={RING_SIZE}
           strokeWidth={14}
           color={isOver ? 'danger' : 'primary'}>
-          <Text
+          <AnimatedNumber
+            value={Math.abs(remainingKcal)}
             variant="h1"
             className={`text-center ${isOver ? 'text-danger' : ''}`}
-            testID="kcal-remaining">
-            {shown}
-          </Text>
+            testID="kcal-remaining"
+          />
           <Text
             variant="body-sm"
             weight="medium"

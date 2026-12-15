@@ -1,8 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
-import { formatInt } from '@/shared/lib/format';
-import { Card, IconBadge, Text } from '@/shared/ui';
+import { AnimatedNumber, Card, IconBadge, Text } from '@/shared/ui';
 
 /** Daily water target tile. */
 export const WaterTile = ({ waterMl }: { waterMl: number }) => {
@@ -15,7 +14,7 @@ export const WaterTile = ({ waterMl }: { waterMl: number }) => {
           {t('onboarding.results.water')}
         </Text>
         <View className="flex-row items-baseline gap-1">
-          <Text variant="h3">{formatInt(waterMl)}</Text>
+          <AnimatedNumber value={waterMl} variant="h3" countUpOnMount />
           <Text variant="caption" className="text-water">
             {t('units.ml')}
           </Text>

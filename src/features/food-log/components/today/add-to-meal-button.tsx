@@ -1,9 +1,8 @@
 import { useTranslation } from 'react-i18next';
-import { Pressable } from 'react-native';
 
 import type { MealTime } from '@/domain/nutrition';
 import { Icon } from '@/shared/icons';
-import { Text } from '@/shared/ui';
+import { PressableScale, Text } from '@/shared/ui';
 
 interface AddToMealButtonProps {
   mealTime: MealTime;
@@ -16,7 +15,7 @@ export const AddToMealButton = ({ mealTime, onPress }: AddToMealButtonProps) => 
   const label = t(`today.meals.add.${mealTime}`);
 
   return (
-    <Pressable
+    <PressableScale
       accessibilityRole="button"
       accessibilityLabel={label}
       onPress={onPress}
@@ -33,6 +32,6 @@ export const AddToMealButton = ({ mealTime, onPress }: AddToMealButtonProps) => 
         className="shrink-0 text-primary">
         {label}
       </Text>
-    </Pressable>
+    </PressableScale>
   );
 };

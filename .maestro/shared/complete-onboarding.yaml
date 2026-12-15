@@ -1,0 +1,32 @@
+# The onboarding steps, from the first screen to Today. Reused by other flows, not run on its own.
+appId: com.mostafa7amdy.wazna
+---
+# O3
+- tapOn:
+    id: onboarding-sex-male
+- tapOn:
+    id: onboarding-age-inc
+- tapOn:
+    id: onboarding-next
+# O4
+- tapOn:
+    id: onboarding-weight-inc
+- assertVisible:
+    id: onboarding-bmi
+- tapOn:
+    id: onboarding-next
+# O5
+- tapOn:
+    id: onboarding-activity-moderate
+- tapOn:
+    id: onboarding-next
+# O6
+- tapOn:
+    id: onboarding-goal-maintain
+- tapOn:
+    id: onboarding-next
+# O7
+- assertVisible:
+    id: results-calories
+- tapOn:
+    id: results-start

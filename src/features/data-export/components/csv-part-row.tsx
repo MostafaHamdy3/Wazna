@@ -1,7 +1,7 @@
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
 
 import { Icon } from '@/shared/icons';
-import { Text } from '@/shared/ui';
+import { PressableScale, Text } from '@/shared/ui';
 
 interface CsvPartRowProps {
   title: string;
@@ -23,7 +23,7 @@ export const CsvPartRow = ({
   testID,
 }: CsvPartRowProps) => {
   return (
-    <Pressable
+    <PressableScale
       accessibilityRole="checkbox"
       accessibilityLabel={count ? `${title}, ${count}` : title}
       accessibilityState={{ checked, disabled }}
@@ -46,6 +46,6 @@ export const CsvPartRow = ({
           {count}
         </Text>
       ) : null}
-    </Pressable>
+    </PressableScale>
   );
 };

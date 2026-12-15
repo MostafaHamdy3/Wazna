@@ -1,9 +1,10 @@
-import { ActivityIndicator, Pressable, View } from 'react-native';
+import { ActivityIndicator, View } from 'react-native';
 
 import type { ColorToken } from '@/shared/types/color-token';
 import { useThemeColor } from '@/shared/hooks/use-theme-color';
 import { Icon, type IconName } from '@/shared/icons';
 
+import { PressableScale } from './pressable-scale';
 import { Text } from './text';
 
 export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'destructive';
@@ -72,7 +73,7 @@ export const Button = ({
   const spinnerColor = useThemeColor(color);
 
   return (
-    <Pressable
+    <PressableScale
       accessibilityRole="button"
       accessibilityLabel={label}
       accessibilityHint={accessibilityHint}
@@ -97,6 +98,6 @@ export const Button = ({
           {forwardArrow ? <Icon name="arrow-left" size={20} color={color} flipped /> : null}
         </View>
       )}
-    </Pressable>
+    </PressableScale>
   );
 };

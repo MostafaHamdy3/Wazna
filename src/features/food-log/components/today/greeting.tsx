@@ -1,8 +1,8 @@
 import { useTranslation } from 'react-i18next';
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
 
 import { formatLongDate, type DateKey } from '@/shared/lib/date';
-import { Text } from '@/shared/ui';
+import { PressableScale, Text } from '@/shared/ui';
 
 import { useGreeting } from '../../hooks/use-greeting';
 
@@ -11,7 +11,7 @@ interface GreetingProps {
   onOpenProfile: () => void;
 }
 
-/** Avatar (→ T4) beside «مرحبا يا أحمد» + the selected day's date. */
+/** Avatar (→ T4, only when there is a name) beside «مرحبا يا أحمد» + the selected day's date. */
 export const Greeting = ({ date, onOpenProfile }: GreetingProps) => {
   const { t, i18n } = useTranslation();
   const greeting = useGreeting();
@@ -19,18 +19,19 @@ export const Greeting = ({ date, onOpenProfile }: GreetingProps) => {
 
   return (
     <View className="flex-row items-center gap-3">
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel={t('today.profileLabel')}
-        onPress={onOpenProfile}
-        hitSlop={4}
-        className="size-11 items-center justify-center rounded-chip bg-primary active:opacity-80">
-        {initial ? (
+      {initial ? (
+        <PressableScale
+          accessibilityRole="button"
+          accessibilityLabel={t('today.profileLabel')}
+          onPress={onOpenProfile}
+          hitSlop={4}
+          testID="today-avatar"
+          className="size-11 items-center justify-center rounded-chip bg-primary active:opacity-80">
           <Text variant="h3" className="text-primary-foreground">
             {initial}
           </Text>
-        ) : null}
-      </Pressable>
+        </PressableScale>
+      ) : null}
       <View className="flex-1 gap-0.5">
         <Text variant="h2" accessibilityRole="header">
           {greeting.text}

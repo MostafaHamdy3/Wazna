@@ -1,9 +1,9 @@
 import { useTranslation } from 'react-i18next';
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
 
 import { MEAL_TIMES, type MealTime } from '@/domain/nutrition';
 import { Icon } from '@/shared/icons';
-import { Text } from '@/shared/ui';
+import { PressableScale, Text } from '@/shared/ui';
 
 import { mealVisuals } from '../../model/meal-visuals';
 
@@ -24,7 +24,7 @@ export const MealPicker = ({ title, value, onChange }: MealPickerProps) => {
         {MEAL_TIMES.map((meal) => {
           const selected = meal === value;
           return (
-            <Pressable
+            <PressableScale
               key={meal}
               accessibilityRole="radio"
               accessibilityState={{ checked: selected, selected }}
@@ -45,7 +45,7 @@ export const MealPicker = ({ title, value, onChange }: MealPickerProps) => {
                 className={selected ? 'text-primary' : 'text-foreground'}>
                 {t(`mealTimes.${meal}`)}
               </Text>
-            </Pressable>
+            </PressableScale>
           );
         })}
       </View>

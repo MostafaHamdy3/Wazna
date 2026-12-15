@@ -19,6 +19,7 @@ appId: com.mostafa7amdy.wazna
 - tapOn:
     id: weight-save
 - waitForAnimationToEnd
+# The toast sits above the log button, so it can be tapped right away.
 # The chart needs two days, so log yesterday too (older than today: targets stay).
 - tapOn:
     id: weight-log-button

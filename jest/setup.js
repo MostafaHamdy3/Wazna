@@ -52,7 +52,12 @@ jest.mock('react-native-reanimated', () => {
   const passthrough = (target) => target;
   // Layout animations (FadeInDown.duration(…).reduceMotion(…)) chain and do nothing here.
   const layoutAnimation = () => {
-    const builder = { duration: () => builder, reduceMotion: () => builder, delay: () => builder };
+    const builder = {
+      duration: () => builder,
+      easing: () => builder,
+      reduceMotion: () => builder,
+      delay: () => builder,
+    };
     return builder;
   };
   return {
@@ -62,12 +67,18 @@ jest.mock('react-native-reanimated', () => {
     isSharedValue: (v) => typeof v?.get === 'function' && typeof v?.set === 'function',
     useAnimatedStyle: (fn) => fn(),
     useAnimatedReaction: () => {},
-    withTiming: passthrough,
+    useAnimatedProps: (fn) => fn(),
+    withTiming: (target, _config, callback) => {
+      callback?.(true);
+      return target;
+    },
     withSpring: passthrough,
     withSequence: (...steps) => steps[steps.length - 1],
     withRepeat: passthrough,
     FadeInDown: layoutAnimation(),
+    FadeOut: layoutAnimation(),
     FadeOutDown: layoutAnimation(),
+    LinearTransition: layoutAnimation(),
     withDecay: passthrough,
     cancelAnimation: () => {},
     // Motion tokens (src/shared/ui/motion.ts) are built from these at import time.

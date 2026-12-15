@@ -13,8 +13,6 @@ jest.mock('expo-router', () => ({
   router: { push: jest.fn(), back: jest.fn() },
   Link: () => null,
 }));
-jest.mock('expo-web-browser', () => ({ openBrowserAsync: jest.fn() }));
-jest.mock('@/shared/config/env', () => ({ getEnv: () => ({ privacyPolicyUrl: null }) }));
 jest.mock('../model/reset', () => ({ resetAllData: jest.fn(async () => {}) }));
 
 const metrics = {
@@ -63,11 +61,6 @@ describe('T4 My account', () => {
     await renderAccount();
     await fireEvent.press(screen.getByTestId('profile-edit'));
     expect(router.push).toHaveBeenCalledWith('/profile/edit');
-  });
-
-  it('keeps the missing privacy link disabled', async () => {
-    await renderAccount();
-    expect(screen.getByTestId('settings-privacy')).toBeDisabled();
   });
 
   it('opens the export (S9) and restore sheets', async () => {

@@ -1,8 +1,8 @@
 import { useTranslation } from 'react-i18next';
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
 
 import { Icon } from '@/shared/icons';
-import { Text } from '@/shared/ui';
+import { PressableScale, Text } from '@/shared/ui';
 
 import { useOnlineResultRow } from '../hooks/use-online-result-row';
 import type { OnlineFood } from '../model/online-food';
@@ -24,7 +24,7 @@ export const OnlineResultCard = ({ food, onPress, compact = false }: OnlineResul
   const row = useOnlineResultRow(food);
 
   return (
-    <Pressable
+    <PressableScale
       accessibilityRole="button"
       accessibilityLabel={row.a11y}
       onPress={() => onPress(food)}
@@ -64,6 +64,6 @@ export const OnlineResultCard = ({ food, onPress, compact = false }: OnlineResul
           </View>
         </View>
       )}
-    </Pressable>
+    </PressableScale>
   );
 };

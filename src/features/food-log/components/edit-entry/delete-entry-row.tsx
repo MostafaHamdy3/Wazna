@@ -1,8 +1,8 @@
 import { useTranslation } from 'react-i18next';
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
 
 import { Icon } from '@/shared/icons';
-import { Text } from '@/shared/ui';
+import { PressableScale, Text } from '@/shared/ui';
 
 interface DeleteEntryRowProps {
   onPress: () => void;
@@ -17,7 +17,7 @@ export const DeleteEntryRow = ({ onPress }: DeleteEntryRowProps) => {
       <Text variant="body-sm" className="flex-1 text-danger">
         {t('today.entry.deletePrompt')}
       </Text>
-      <Pressable
+      <PressableScale
         accessibilityRole="button"
         onPress={onPress}
         testID="entry-delete"
@@ -25,7 +25,7 @@ export const DeleteEntryRow = ({ onPress }: DeleteEntryRowProps) => {
         <Text variant="body-sm" weight="semibold" className="text-danger">
           {t('today.entry.delete')}
         </Text>
-      </Pressable>
+      </PressableScale>
     </View>
   );
 };

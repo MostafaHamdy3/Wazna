@@ -4,7 +4,7 @@ import { View } from 'react-native';
 
 import { WaterCard } from '@/features/water';
 import type { DateKey } from '@/shared/lib/date';
-import { Text } from '@/shared/ui';
+import { FadeIn, Text } from '@/shared/ui';
 
 import { CalorieCard } from './calorie-card';
 import { MacrosCard } from './macros-card';
@@ -39,9 +39,15 @@ export const TodayOverview = ({
         onSelectDate={onSelectDate}
         onOpenProfile={onOpenProfile}
       />
-      <CalorieCard date={date} isToday={date === today} />
-      <MacrosCard date={date} />
-      <WaterCard date={date} />
+      <FadeIn index={0}>
+        <CalorieCard date={date} isToday={date === today} />
+      </FadeIn>
+      <FadeIn index={1}>
+        <MacrosCard date={date} />
+      </FadeIn>
+      <FadeIn index={2}>
+        <WaterCard date={date} />
+      </FadeIn>
       {date === today ? suggestions : null}
       <Text variant="h3" accessibilityRole="header" className="pt-2">
         {t('today.meals.title')}

@@ -11,6 +11,7 @@ import { StartupErrorScreen } from '../screens/startup-error-screen';
 import { HideSplash } from './hide-splash';
 import { RepositoriesProvider } from './repositories-provider';
 import { StartupFallback } from './startup-fallback';
+import { ThemedStatusBar } from './themed-status-bar';
 
 interface AppShellProps {
   /** SQLCipher key, or null when startup failed. */
@@ -25,6 +26,7 @@ interface AppShellProps {
 export const AppShell = ({ keyHex, children }: AppShellProps) => {
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
+      <ThemedStatusBar />
       {keyHex === null ? (
         <StartupErrorScreen />
       ) : (

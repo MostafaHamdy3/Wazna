@@ -13,11 +13,15 @@ export const useToastHost = () => {
     return () => clearTimeout(timer);
   }, [toast, hide]);
 
+  const dismiss = () => {
+    if (toast) hide(toast.id);
+  };
+
   const runAction = () => {
     if (!toast?.action) return;
     toast.action.onPress();
     hide(toast.id);
   };
 
-  return { toast, runAction };
+  return { toast, dismiss, runAction };
 };

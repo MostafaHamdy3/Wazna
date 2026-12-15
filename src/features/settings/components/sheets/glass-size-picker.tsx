@@ -1,8 +1,8 @@
 import { useTranslation } from 'react-i18next';
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
 
 import { formatInt } from '@/shared/lib/format';
-import { Text } from '@/shared/ui';
+import { PressableScale, Text } from '@/shared/ui';
 
 import { glassSizeTag, type GlassSize } from '../../model/glass-size';
 import { glassSizes } from '../../model/settings.schema';
@@ -24,7 +24,7 @@ export const GlassSizePicker = ({ value, onChange }: GlassSizePickerProps) => {
           ? `${t('units.ml')} (${t(`settings.glass.tag.${tag}`)})`
           : t('units.ml');
         return (
-          <Pressable
+          <PressableScale
             key={size}
             accessibilityRole="radio"
             accessibilityState={{ checked: selected, selected }}
@@ -43,7 +43,7 @@ export const GlassSizePicker = ({ value, onChange }: GlassSizePickerProps) => {
               className={`text-center ${selected ? 'text-water' : 'text-muted'}`}>
               {caption}
             </Text>
-          </Pressable>
+          </PressableScale>
         );
       })}
     </View>

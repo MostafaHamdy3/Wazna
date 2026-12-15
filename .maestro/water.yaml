@@ -1,0 +1,38 @@
+# Onboarding → fill 3 glasses → empty one → the level survives a restart.
+appId: com.mostafa7amdy.wazna
+---
+- runFlow: onboarding.yaml
+- scrollUntilVisible:
+    element:
+      id: water-glass-2
+    centerElement: true
+- assertVisible:
+    id: water-glass-0
+    checked: false
+# Tapping the third glass fills up to it.
+- tapOn:
+    id: water-glass-2
+- assertVisible:
+    id: water-glass-0
+    checked: true
+- assertVisible:
+    id: water-glass-2
+    checked: true
+# Tapping the last filled glass empties it.
+- tapOn:
+    id: water-glass-2
+- assertVisible:
+    id: water-glass-2
+    checked: false
+- stopApp
+- launchApp
+- scrollUntilVisible:
+    element:
+      id: water-glass-2
+    centerElement: true
+- assertVisible:
+    id: water-glass-1
+    checked: true
+- assertVisible:
+    id: water-glass-2
+    checked: false

@@ -3,8 +3,7 @@ import { View } from 'react-native';
 
 import type { Goal } from '@/domain/nutrition';
 import { Icon } from '@/shared/icons';
-import { formatInt } from '@/shared/lib/format';
-import { Card, Chip, ProgressRing, Text } from '@/shared/ui';
+import { AnimatedNumber, Card, Chip, ProgressRing, Text } from '@/shared/ui';
 
 interface CalorieHeroProps {
   calories: number;
@@ -19,7 +18,7 @@ export const CalorieHero = ({ calories, goal }: CalorieHeroProps) => {
       <View className="flex-1 gap-2">
         <Chip label={t('onboarding.results.heroChip')} tone="kcal" />
         <View className="flex-row flex-wrap items-baseline gap-x-2">
-          <Text variant="display">{formatInt(calories)}</Text>
+          <AnimatedNumber value={calories} variant="display" countUpOnMount />
           <Text variant="h3" className="text-kcal">
             {t('onboarding.results.perDay')}
           </Text>

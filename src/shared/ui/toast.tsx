@@ -41,6 +41,7 @@ export const Toast = ({ message, tone = 'success', actionLabel, onAction, testID
           accessibilityLabel={actionLabel}
           onPress={onAction}
           hitSlop={8}
+          testID={testID ? `${testID}-action` : undefined}
           className="min-h-11 flex-row items-center gap-1.5 px-1 active:opacity-70">
           <Icon name="rotate-ccw" size={18} color={danger ? 'danger' : 'primary'} />
           <Text

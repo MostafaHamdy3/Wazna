@@ -1,6 +1,6 @@
-import { Pressable } from 'react-native';
-
 import { Icon, type IconName } from '@/shared/icons';
+
+import { PressableScale } from './pressable-scale';
 
 export interface FabProps {
   accessibilityLabel: string;
@@ -17,7 +17,7 @@ const EDGE_OFFSET = 20;
 /** Floating action button at the reading-end bottom corner. */
 export const Fab = ({ accessibilityLabel, onPress, icon = 'plus', bottom, testID }: FabProps) => {
   return (
-    <Pressable
+    <PressableScale
       accessibilityRole="button"
       accessibilityLabel={accessibilityLabel}
       onPress={onPress}
@@ -26,6 +26,6 @@ export const Fab = ({ accessibilityLabel, onPress, icon = 'plus', bottom, testID
       style={{ bottom, end: EDGE_OFFSET }}
       className="absolute size-14 items-center justify-center rounded-chip bg-primary active:opacity-80">
       <Icon name={icon} size={28} color="primary-foreground" />
-    </Pressable>
+    </PressableScale>
   );
 };

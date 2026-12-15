@@ -37,3 +37,15 @@ export const spring = { damping: 18, stiffness: 320, reduceMotion } as const;
 
 /** Favorite heart pop: 1 → 1.2 → 1 when it turns on (§8.1). */
 export const heartPop = { peakScale: 1.2 } as const;
+
+/** Buttons, cards and rows shrink slightly while pressed (§8.1). */
+export const pressScale = { pressed: 0.97 } as const;
+
+/** Small bounce of the tapped water glass (§8.1). */
+export const glassPop = { peakScale: 1.2 } as const;
+
+/**
+ * Toast swipe-down (§8.1), in points and points/second: where the drag starts, the sideways
+ * move that cancels it, and the distance or speed that dismisses on release.
+ */
+export const swipeDismiss = { activateAt: 8, failAtX: 24, distance: 32, velocity: 500 } as const;

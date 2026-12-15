@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
 
-import { Chip, IconBadge, Text } from '@/shared/ui';
+import { Chip, IconBadge, PressableScale, Text } from '@/shared/ui';
 
 import { useFoodRow } from '../../hooks/use-food-row';
 import type { Food } from '../../model/food';
@@ -20,7 +20,7 @@ export const FoodListItem = ({ food, onPress, onToggleFavorite }: FoodListItemPr
 
   return (
     <View className="flex-row items-center gap-3 rounded-card border border-border bg-surface p-4">
-      <Pressable
+      <PressableScale
         accessibilityRole="button"
         accessibilityLabel={`${row.name}, ${row.serving}, ${row.kcal}, ${row.protein}`}
         onPress={() => onPress(food)}
@@ -46,7 +46,7 @@ export const FoodListItem = ({ food, onPress, onToggleFavorite }: FoodListItemPr
             {row.protein}
           </Text>
         </View>
-      </Pressable>
+      </PressableScale>
       <FavoriteButton
         isFavorite={food.isFavorite}
         onToggle={(favorite) => onToggleFavorite(food, favorite)}

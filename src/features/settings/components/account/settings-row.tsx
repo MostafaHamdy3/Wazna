@@ -1,7 +1,7 @@
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
 
 import { Icon, type IconName } from '@/shared/icons';
-import { IconBadge, Text, type Tone } from '@/shared/ui';
+import { IconBadge, PressableScale, Text, type Tone } from '@/shared/ui';
 
 interface SettingsRowProps {
   icon: IconName;
@@ -30,7 +30,7 @@ export const SettingsRow = ({
   testID,
 }: SettingsRowProps) => {
   return (
-    <Pressable
+    <PressableScale
       accessibilityRole="button"
       accessibilityLabel={value ? `${title}, ${value}` : title}
       accessibilityHint={accessibilityHint}
@@ -58,6 +58,6 @@ export const SettingsRow = ({
           <Icon name="chevron-right" size={18} color="muted" />
         </View>
       )}
-    </Pressable>
+    </PressableScale>
   );
 };

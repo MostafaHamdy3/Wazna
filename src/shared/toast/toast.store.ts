@@ -8,6 +8,8 @@ export interface ToastMessage {
   tone?: 'success' | 'danger';
   /** e.g. «تراجع» + its handler. */
   action?: { label: string; onPress: () => void };
+  /** Extra space below the toast, so it clears a sticky button above the tab bar. */
+  bottomOffset?: number;
 }
 
 interface ToastState {

@@ -49,7 +49,6 @@ import Ruler from 'lucide-react-native/icons/ruler';
 import Sandwich from 'lucide-react-native/icons/sandwich';
 import Scale from 'lucide-react-native/icons/scale';
 import Search from 'lucide-react-native/icons/search';
-import ShieldCheck from 'lucide-react-native/icons/shield-check';
 import Settings from 'lucide-react-native/icons/settings';
 import Soup from 'lucide-react-native/icons/soup';
 import Sparkles from 'lucide-react-native/icons/sparkles';
@@ -118,7 +117,6 @@ export const icons = {
   scale: Scale,
   search: Search,
   settings: Settings,
-  'shield-check': ShieldCheck,
   soup: Soup,
   sparkles: Sparkles,
   sun: Sun,

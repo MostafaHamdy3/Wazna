@@ -1,7 +1,7 @@
-import { Pressable } from 'react-native';
-
 import type { ColorToken } from '@/shared/types/color-token';
 import { Icon, type IconName } from '@/shared/icons';
+
+import { PressableScale } from './pressable-scale';
 
 export interface IconButtonProps {
   icon: IconName;
@@ -39,7 +39,7 @@ export const IconButton = ({
   testID,
 }: IconButtonProps) => {
   return (
-    <Pressable
+    <PressableScale
       accessibilityRole="button"
       accessibilityLabel={accessibilityLabel}
       accessibilityState={{ disabled }}
@@ -54,6 +54,6 @@ export const IconButton = ({
         variantClass[variant]
       } ${disabled ? 'opacity-40' : ''}`}>
       <Icon name={icon} size={22} color={color} />
-    </Pressable>
+    </PressableScale>
   );
 };

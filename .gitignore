@@ -40,7 +40,6 @@ yarn-error.*
 credentials.json
 google-services.json
 GoogleService-Info.plist
-.sentryclirc
 
 # tests
 coverage/

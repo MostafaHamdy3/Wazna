@@ -1,8 +1,7 @@
 import { useTranslation } from 'react-i18next';
-import { Pressable } from 'react-native';
 
 import { Icon } from '@/shared/icons';
-import { Text } from '@/shared/ui';
+import { PressableScale, Text } from '@/shared/ui';
 
 interface SearchOnlinePromptProps {
   onPress: () => void;
@@ -12,7 +11,7 @@ interface SearchOnlinePromptProps {
 export const SearchOnlinePrompt = ({ onPress }: SearchOnlinePromptProps) => {
   const { t } = useTranslation();
   return (
-    <Pressable
+    <PressableScale
       accessibilityRole="button"
       onPress={onPress}
       testID="foods-search-online"
@@ -21,6 +20,6 @@ export const SearchOnlinePrompt = ({ onPress }: SearchOnlinePromptProps) => {
       <Text variant="body-sm" weight="semibold">
         {t('foods.searchOnline')}
       </Text>
-    </Pressable>
+    </PressableScale>
   );
 };

@@ -1,9 +1,9 @@
 import { View } from 'react-native';
-
-import { clamp } from '@/shared/lib/math';
+import Animated, { useAnimatedStyle } from 'react-native-reanimated';
 
 import { Text } from './text';
 import { solidBg, toneText, type Tone } from './tones';
+import { useAnimatedProgress } from './use-animated-progress';
 
 export interface MacroBarProps {
   label: string;
@@ -18,7 +18,8 @@ export interface MacroBarProps {
 /** Labelled horizontal progress bar for one nutrient (T1, S1, S8). */
 export const MacroBar = ({ label, value, progress, tone, testID }: MacroBarProps) => {
   const percent = Math.round(Math.max(progress, 0) * 100);
-  const fill = clamp(progress, 0, 1);
+  const fill = useAnimatedProgress(progress);
+  const fillStyle = useAnimatedStyle(() => ({ width: `${fill.get() * 100}%` }));
 
   return (
     <View
@@ -42,10 +43,7 @@ export const MacroBar = ({ label, value, progress, tone, testID }: MacroBarProps
       </View>
       <View className="h-2.5 overflow-hidden rounded-chip bg-surface-2">
         {/* Dynamic width: the one value Uniwind classes can't express. */}
-        <View
-          className={`h-full rounded-chip ${solidBg[tone]}`}
-          style={{ width: `${fill * 100}%` }}
-        />
+        <Animated.View className={`h-full rounded-chip ${solidBg[tone]}`} style={fillStyle} />
       </View>
     </View>
   );

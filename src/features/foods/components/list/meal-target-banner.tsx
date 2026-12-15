@@ -1,10 +1,10 @@
 import { useTranslation } from 'react-i18next';
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
 
 import { MEAL_TIMES, type MealTime } from '@/domain/nutrition';
 import { mealVisuals } from '@/features/food-log';
 import { useToggle } from '@/shared/hooks/use-toggle';
-import { Card, FilterChip, IconBadge, Text } from '@/shared/ui';
+import { Card, FilterChip, IconBadge, PressableScale, Text } from '@/shared/ui';
 
 interface MealTargetBannerProps {
   mealTime: MealTime;
@@ -31,7 +31,7 @@ export const MealTargetBanner = ({ mealTime, dayLabel, onChangeMeal }: MealTarge
             {t('foods.addingToMeal', { meal: t(`mealTimes.${mealTime}`), day: dayLabel })}
           </Text>
         </View>
-        <Pressable
+        <PressableScale
           accessibilityRole="button"
           accessibilityState={{ expanded: picker.on }}
           onPress={picker.toggle}
@@ -40,12 +40,10 @@ export const MealTargetBanner = ({ mealTime, dayLabel, onChangeMeal }: MealTarge
           <Text variant="body-sm" weight="semibold" className="text-primary">
             {t('foods.changeMeal')}
           </Text>
-        </Pressable>
+        </PressableScale>
       </View>
       {picker.on ? (
-        <View
-          accessibilityLabel={t('foods.mealPickerLabel')}
-          className="flex-row flex-wrap gap-2">
+        <View accessibilityLabel={t('foods.mealPickerLabel')} className="flex-row flex-wrap gap-2">
           {MEAL_TIMES.map((meal) => (
             <FilterChip
               key={meal}

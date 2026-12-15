@@ -2,7 +2,6 @@ import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
 import type { Targets } from '@/domain/nutrition';
-import { formatInt } from '@/shared/lib/format';
 import { Text } from '@/shared/ui';
 
 import { macroTiles } from '../../model/macro-tile-config';
@@ -21,7 +20,7 @@ export const MacroTiles = ({ targets }: { targets: Targets }) => {
             tone={tile.tone}
             icon={tile.icon}
             label={t(`onboarding.results.${tile.key}`)}
-            value={formatInt(tile.grams(targets))}
+            value={tile.grams(targets)}
             unit={t('units.g')}
             testID={`results-${tile.key}`}
           />

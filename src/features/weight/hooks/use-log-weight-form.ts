@@ -16,6 +16,9 @@ import { useWeightSummary } from './use-weight-queries';
 
 const { min, max } = WEIGHT_LIMITS;
 
+/** Lifts the toast above T3-A's sticky «سجّل وزنك» button (52 high, plus room for large fonts). */
+const LOG_BUTTON_CLEARANCE = 60;
+
 /**
  * S6 form: weight (starts at the current profile weight), the day (today or earlier, never
  * later) and «احفظ». Only a weigh-in that is the latest updates the targets.
@@ -49,6 +52,7 @@ export const useLogWeightForm = () => {
             message: t(
               isLatest ? 'progress.weight.log.targetsUpdated' : 'progress.weight.log.saved',
             ),
+            bottomOffset: LOG_BUTTON_CLEARANCE,
           });
         },
         onError: () => showToast({ message: t('progress.weight.log.saveError'), tone: 'danger' }),

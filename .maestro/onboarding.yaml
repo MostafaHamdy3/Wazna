@@ -6,34 +6,7 @@ appId: com.mostafa7amdy.wazna
 - assertVisible:
     id: onboarding-next
     enabled: false
-- tapOn:
-    id: onboarding-sex-male
-- tapOn:
-    id: onboarding-age-inc
-- tapOn:
-    id: onboarding-next
-# O4
-- tapOn:
-    id: onboarding-weight-inc
-- assertVisible:
-    id: onboarding-bmi
-- tapOn:
-    id: onboarding-next
-# O5
-- tapOn:
-    id: onboarding-activity-moderate
-- tapOn:
-    id: onboarding-next
-# O6
-- tapOn:
-    id: onboarding-goal-maintain
-- tapOn:
-    id: onboarding-next
-# O7
-- assertVisible:
-    id: results-calories
-- tapOn:
-    id: results-start
+- runFlow: shared/complete-onboarding.yaml
 # Persists across restarts: relaunch lands on Today, not onboarding.
 - stopApp
 - launchApp

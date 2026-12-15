@@ -1,8 +1,8 @@
 import { useTranslation } from 'react-i18next';
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
 
 import { Icon } from '@/shared/icons';
-import { Chip, Text } from '@/shared/ui';
+import { Chip, PressableScale, Text } from '@/shared/ui';
 
 import type { SuggestionView } from '../hooks/use-suggestions';
 
@@ -15,7 +15,7 @@ interface SuggestionRowProps {
 export const SuggestionRow = ({ item, onPress }: SuggestionRowProps) => {
   const { t } = useTranslation();
   return (
-    <Pressable
+    <PressableScale
       accessibilityRole="button"
       accessibilityLabel={`${item.name}, ${item.details}, ${item.reasonLabel}`}
       accessibilityHint={t('today.suggestions.addHint')}
@@ -42,6 +42,6 @@ export const SuggestionRow = ({ item, onPress }: SuggestionRowProps) => {
       <View className="size-9 items-center justify-center rounded-chip border border-border">
         <Icon name="plus" size={18} color="foreground" />
       </View>
-    </Pressable>
+    </PressableScale>
   );
 };

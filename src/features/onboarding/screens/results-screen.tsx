@@ -1,8 +1,7 @@
 import { Redirect } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { View } from 'react-native';
 
-import { Button } from '@/shared/ui';
+import { Button, FadeIn } from '@/shared/ui';
 
 import { DisclaimerNote } from '../components/disclaimer-note';
 import { HowWeCalculated } from '../components/how-we-calculated/how-we-calculated';
@@ -42,15 +41,23 @@ export const ResultsScreen = () => {
         </>
       }>
       <MinorAgeNote age={profile.age} />
-      <CalorieHero calories={targets.calories} goal={profile.goal} />
+      <FadeIn index={0}>
+        <CalorieHero calories={targets.calories} goal={profile.goal} />
+      </FadeIn>
       <CalorieFloorNote applied={targets.calorieFloorApplied} sex={profile.sex} />
-      <MacroTiles targets={targets} />
-      <View className="flex-row gap-3">
+      <FadeIn index={1}>
+        <MacroTiles targets={targets} />
+      </FadeIn>
+      <FadeIn index={2} className="flex-row gap-3">
         <WaterTile waterMl={targets.waterMl} />
         <BmiTile bmi={targets.bmi} category={targets.bmiCategory} />
-      </View>
-      <BmiScaleCard bmi={targets.bmi} category={targets.bmiCategory} />
-      <HowWeCalculated profile={profile} breakdown={breakdown} />
+      </FadeIn>
+      <FadeIn index={3}>
+        <BmiScaleCard bmi={targets.bmi} category={targets.bmiCategory} />
+      </FadeIn>
+      <FadeIn index={4}>
+        <HowWeCalculated profile={profile} breakdown={breakdown} />
+      </FadeIn>
     </OnboardingScaffold>
   );
 };

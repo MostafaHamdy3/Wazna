@@ -1,9 +1,9 @@
 import { useTranslation } from 'react-i18next';
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
 
 import type { DateKey } from '@/shared/lib/date';
 import { Icon } from '@/shared/icons';
-import { IconButton, Text } from '@/shared/ui';
+import { IconButton, PressableScale, Text } from '@/shared/ui';
 
 import { useWeekStrip } from '../../hooks/use-week-strip';
 import { DayPill } from './day-pill';
@@ -30,7 +30,7 @@ export const WeekStrip = ({ date, today, onSelect }: WeekStripProps) => {
             {week.todayLabel}
           </Text>
         ) : (
-          <Pressable
+          <PressableScale
             accessibilityRole="button"
             onPress={week.backToToday}
             hitSlop={8}
@@ -40,7 +40,7 @@ export const WeekStrip = ({ date, today, onSelect }: WeekStripProps) => {
             <Text variant="caption" className="text-primary">
               {t('today.week.backToToday')}
             </Text>
-          </Pressable>
+          </PressableScale>
         )}
         <IconButton
           icon="chevron-left"

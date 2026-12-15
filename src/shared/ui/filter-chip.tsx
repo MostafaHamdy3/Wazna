@@ -1,7 +1,6 @@
-import { Pressable } from 'react-native';
-
 import { Icon, type IconName } from '@/shared/icons';
 
+import { PressableScale } from './pressable-scale';
 import { Text } from './text';
 
 export interface FilterChipProps {
@@ -15,7 +14,7 @@ export interface FilterChipProps {
 /** Selectable pill (category filters, meal picker, S2 sources). Use `Chip` for static badges. */
 export const FilterChip = ({ label, selected, onPress, icon, testID }: FilterChipProps) => {
   return (
-    <Pressable
+    <PressableScale
       accessibilityRole="button"
       accessibilityState={{ selected }}
       accessibilityLabel={label}
@@ -33,6 +32,6 @@ export const FilterChip = ({ label, selected, onPress, icon, testID }: FilterChi
         className={selected ? 'text-primary-foreground' : 'text-foreground'}>
         {label}
       </Text>
-    </Pressable>
+    </PressableScale>
   );
 };

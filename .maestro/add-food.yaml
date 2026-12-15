@@ -1,0 +1,55 @@
+# Onboarding → search a food → details → add to lunch → it appears in Today → delete it.
+# Then add again and undo from the toast. testIDs only (text changes between languages).
+appId: com.mostafa7amdy.wazna
+---
+- runFlow: onboarding.yaml
+- scrollUntilVisible:
+    element:
+      id: meal-add-lunch
+    centerElement: true
+- tapOn:
+    id: meal-add-lunch
+- tapOn:
+    id: foods-search
+# English on purpose: Maestro can't type Arabic on Android. Both names find «كشري».
+- inputText: koshary
+- hideKeyboard
+- tapOn:
+    id: food-seed:koshary
+- assertVisible:
+    id: food-details
+- tapOn:
+    id: food-add
+- waitForAnimationToEnd
+# Entry ids are random, so match any entry row.
+- scrollUntilVisible:
+    element:
+      id: entry-[0-9a-f]{8}-.*
+    centerElement: true
+# Delete it from the edit sheet.
+- tapOn:
+    id: entry-[0-9a-f]{8}-.*
+- waitForAnimationToEnd
+- tapOn:
+    id: entry-delete
+- tapOn:
+    id: delete-entry-dialog-confirm
+- waitForAnimationToEnd
+- assertNotVisible:
+    id: entry-[0-9a-f]{8}-.*
+# Add again (the search text is still there), then undo.
+- tapOn:
+    id: tab-foods
+- tapOn:
+    id: food-seed:koshary
+# The undo toast lasts 4 seconds, so don't wait long for the screen to settle.
+- tapOn:
+    id: food-add
+    waitToSettleTimeoutMs: 200
+- assertVisible:
+    id: entry-[0-9a-f]{8}-.*
+- tapOn:
+    id: toast-action
+- waitForAnimationToEnd
+- assertNotVisible:
+    id: entry-[0-9a-f]{8}-.*

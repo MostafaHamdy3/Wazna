@@ -657,7 +657,6 @@
       "failed": "We couldn't delete the data. Try again."
     },
     "about": {
-      "privacy": "Privacy policy",
       "version": "Version"
     }
   },

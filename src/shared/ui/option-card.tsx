@@ -1,7 +1,8 @@
 import type { ReactNode } from 'react';
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
 
 import { SelectionMark } from './selection-mark';
+import { PressableScale } from './pressable-scale';
 import { Text } from './text';
 
 export interface OptionCardProps {
@@ -29,7 +30,7 @@ export const OptionCard = ({
   const frame = selected ? 'border-primary bg-primary-soft' : 'border-border bg-surface';
 
   return (
-    <Pressable
+    <PressableScale
       accessibilityRole="radio"
       accessibilityState={{ checked: selected, selected }}
       accessibilityLabel={subtitle ? `${title}, ${subtitle}` : title}
@@ -69,6 +70,6 @@ export const OptionCard = ({
           ) : null}
         </>
       )}
-    </Pressable>
+    </PressableScale>
   );
 };
