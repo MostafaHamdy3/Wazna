@@ -2,7 +2,7 @@
   "expo": {
     "name": "Wazna",
     "slug": "wazna",
-    "version": "1.0.1",
+    "version": "1.0.2",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "wazna",
@@ -33,7 +33,7 @@
         "android.permission.SYSTEM_ALERT_WINDOW"
       ],
       "package": "com.mostafa7amdy.wazna",
-      "versionCode": 2
+      "versionCode": 3
     },
     "locales": {
       "ar": "./languages/ar.json",
