@@ -14,7 +14,7 @@ Enter your body data and Wazna works out your daily calories, protein, carbs, fa
 
 ## Download
 
-**[Download Wazna 1.0.0 for Android (APK, 72 MB)](https://github.com/MostafaHamdy3/Wazna/releases/download/v1.0.0/Wazna-1.0.0.apk)**
+**[Download Wazna 1.0.1 for Android (APK, 72 MB)](https://github.com/MostafaHamdy3/Wazna/releases/download/v1.0.1/Wazna-1.0.1.apk)**
 
 Needs Android 7.0 or later. Open the file on your phone and, if Android asks, allow installs from your browser or file manager. There is no iOS download.
 
