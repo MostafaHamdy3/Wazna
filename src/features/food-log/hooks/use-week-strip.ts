@@ -1,4 +1,3 @@
-import * as Haptics from 'expo-haptics';
 import { useTranslation } from 'react-i18next';
 
 import { dayOfMonth, shiftWeek, weekdayIndex, weekOf, type DateKey } from '@/shared/lib/date';
@@ -40,7 +39,6 @@ export const useWeekStrip = (
 
   const select = (date: DateKey) => {
     if (date > today || date === selected) return;
-    void Haptics.selectionAsync();
     onSelect(date);
   };
 

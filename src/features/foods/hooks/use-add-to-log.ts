@@ -1,4 +1,3 @@
-import * as Haptics from 'expo-haptics';
 import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 
@@ -29,7 +28,6 @@ export const useAddToLog = () => {
           showToast({ message: t('food.details.addError'), tone: 'danger' });
           return;
         }
-        void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
         router.dismissTo('/');
         showToast({
           message: t(`food.details.added.${entry.mealTime}`),

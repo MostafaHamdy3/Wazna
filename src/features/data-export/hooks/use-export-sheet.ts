@@ -1,4 +1,3 @@
-import * as Haptics from 'expo-haptics';
 import { router } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -41,7 +40,6 @@ export const useExportSheet = () => {
             showToast({ message: t('settings.export.shareUnavailable'), tone: 'danger' });
             return;
           }
-          void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
           router.back();
         },
         onError: () => showToast({ message: t('settings.export.failed'), tone: 'danger' }),

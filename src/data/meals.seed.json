@@ -1,5 +1,5 @@
 {
-  "seedVersion": 2,
+  "seedVersion": 3,
   "unit": "Nutrition values are per 100 g. Serving values = per100g * serving.grams / 100.",
   "categories": [
     "proteins",
@@ -751,6 +751,64 @@
       "keywords": [
         "باميه",
         "okra"
+      ],
+      "isEstimate": true,
+      "source": "estimate:egyptian-recipe"
+    },
+    {
+      "id": "green-beans-meat",
+      "nameAr": "فاصوليا خضرا باللحمة",
+      "nameEn": "Green bean stew with meat",
+      "category": "egyptian_dishes",
+      "mealTimes": [
+        "lunch",
+        "dinner"
+      ],
+      "per100g": {
+        "kcal": 95,
+        "protein": 6,
+        "carbs": 6,
+        "fat": 5.5
+      },
+      "serving": {
+        "grams": 250,
+        "labelAr": "طبق",
+        "labelEn": "1 plate"
+      },
+      "keywords": [
+        "فاصوليا",
+        "فاصوليه",
+        "فاصولياء",
+        "green beans"
+      ],
+      "isEstimate": true,
+      "source": "estimate:egyptian-recipe"
+    },
+    {
+      "id": "white-beans-tomato",
+      "nameAr": "فاصوليا بيضا بالصلصة",
+      "nameEn": "White bean stew in tomato sauce",
+      "category": "egyptian_dishes",
+      "mealTimes": [
+        "lunch",
+        "dinner"
+      ],
+      "per100g": {
+        "kcal": 110,
+        "protein": 6,
+        "carbs": 15,
+        "fat": 3
+      },
+      "serving": {
+        "grams": 250,
+        "labelAr": "طبق",
+        "labelEn": "1 plate"
+      },
+      "keywords": [
+        "فاصوليا",
+        "فاصوليه",
+        "فاصولياء",
+        "white beans"
       ],
       "isEstimate": true,
       "source": "estimate:egyptian-recipe"
@@ -1924,8 +1982,8 @@
     },
     {
       "id": "salad-green",
-      "nameAr": "سلطة خضرا (من غير زيت)",
-      "nameEn": "Green salad (no dressing)",
+      "nameAr": "سلطة خضرا بلدي (من غير زيت)",
+      "nameEn": "Egyptian green salad (no dressing)",
       "category": "vegetables",
       "mealTimes": [
         "lunch",
@@ -1944,7 +2002,13 @@
       },
       "keywords": [
         "سلطه",
-        "salad"
+        "سلطه بلدي",
+        "طماطم وخيار",
+        "خس",
+        "جرجير",
+        "جزر",
+        "salad",
+        "egyptian salad"
       ],
       "isEstimate": true,
       "source": "estimate:egyptian-recipe"

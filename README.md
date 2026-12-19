@@ -141,3 +141,9 @@ The numbers in Wazna are estimates for general awareness. They don't replace adv
 ## Credits
 
 Online food data comes from [USDA FoodData Central](https://fdc.nal.usda.gov/) and [Open Food Facts](https://world.openfoodfacts.org/).
+
+## License
+
+Copyright (c) 2026 Mostafa Hamdy. All rights reserved.
+
+This code is shared for viewing only. You may not copy, modify, distribute or use it, in whole or in part, without written permission from the author.
