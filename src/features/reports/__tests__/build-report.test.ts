@@ -1,4 +1,4 @@
-import { barChartMax, showsBarLabel } from '../model/bar-chart-layout';
+import { barChartMax, barSlotWidth, MIN_BAR_SLOT } from '../model/bar-chart-layout';
 import { buildReport } from '../model/build-report';
 import { periodRange } from '../model/report-period';
 
@@ -15,10 +15,21 @@ describe('periodRange', () => {
     });
   });
 
-  it('uses 30 days for a month', () => {
-    const month = periodRange('month', 0, '2026-11-30');
-    expect(month).toMatchObject({ from: '2026-11-01', to: '2026-11-30' });
-    expect(month.days).toHaveLength(30);
+  it('runs the current month from the 1st to today', () => {
+    const month = periodRange('month', 0, '2026-12-19');
+    expect(month).toMatchObject({ from: '2026-12-01', to: '2026-12-19' });
+    expect(month.days).toHaveLength(19);
+  });
+
+  it('pages back by whole calendar months', () => {
+    expect(periodRange('month', 1, '2026-12-19')).toMatchObject({
+      from: '2026-11-01',
+      to: '2026-11-30',
+    });
+    const february = periodRange('month', 10, '2026-12-19');
+    expect(february).toMatchObject({ from: '2026-02-01', to: '2026-02-28' });
+    expect(february.days).toHaveLength(28);
+    expect(periodRange('month', 12, '2026-12-19').days).toHaveLength(31); // Dec 2025
   });
 });
 
@@ -94,9 +105,9 @@ describe('bar chart layout', () => {
     expect(barChartMax([], 0)).toBe(2);
   });
 
-  it('labels every bar of a week and every 5th of a month', () => {
-    expect(Array.from({ length: 7 }, (_, i) => showsBarLabel(i, 7)).every(Boolean)).toBe(true);
-    const month = Array.from({ length: 30 }, (_, i) => showsBarLabel(i, 30));
-    expect(month.filter(Boolean)).toHaveLength(7); // 0, 5, 10, 15, 20, 25 + the last day
+  it('fits a week in the plot and widens a month past it (scroll)', () => {
+    expect(barSlotWidth(280, 7)).toBe(40);
+    expect(barSlotWidth(280, 30)).toBe(MIN_BAR_SLOT);
+    expect(barSlotWidth(280, 0)).toBe(280);
   });
 });

@@ -1,4 +1,15 @@
-import { addDays, addWeeks, format, isValid, parse, startOfWeek } from 'date-fns';
+import {
+  addDays,
+  addMonths,
+  addWeeks,
+  differenceInCalendarDays,
+  endOfMonth,
+  format,
+  isValid,
+  parse,
+  startOfMonth,
+  startOfWeek,
+} from 'date-fns';
 import { ar } from 'date-fns/locale/ar';
 import { enUS } from 'date-fns/locale/en-US';
 
@@ -35,6 +46,19 @@ export const shiftDays = (key: DateKey, delta: number): DateKey =>
 export const shiftWeek = (key: DateKey, delta: number): DateKey =>
   toDateKey(addWeeks(fromDateKey(key), delta));
 
+/** First day of the month `delta` months away from `key`'s month (negative = earlier). */
+export const monthStart = (key: DateKey, delta = 0): DateKey =>
+  toDateKey(startOfMonth(addMonths(fromDateKey(key), delta)));
+
+/** Last day of `key`'s month. */
+export const monthEnd = (key: DateKey): DateKey => toDateKey(endOfMonth(fromDateKey(key)));
+
+/** Every day from `from` to `to` (both included), oldest first. */
+export const daysBetween = (from: DateKey, to: DateKey): DateKey[] => {
+  const count = differenceInCalendarDays(fromDateKey(to), fromDateKey(from)) + 1;
+  return Array.from({ length: Math.max(count, 0) }, (_, i) => shiftDays(from, i));
+};
+
 /** Day of the month, e.g. 27. */
 export const dayOfMonth = (key: DateKey): number => fromDateKey(key).getDate();
 
@@ -58,3 +82,13 @@ export const formatMediumDate = (key: DateKey, language: string): string =>
   language === 'ar'
     ? format(fromDateKey(key), 'd MMMM yyyy', { locale: ar })
     : format(fromDateKey(key), 'MMM d, yyyy', { locale: enUS });
+
+/** «ديسمبر» / "Dec": the month alone, for compact date tiles. */
+export const formatMonthShort = (key: DateKey, language: string): string =>
+  language === 'ar'
+    ? format(fromDateKey(key), 'MMMM', { locale: ar })
+    : format(fromDateKey(key), 'MMM', { locale: enUS });
+
+/** «السبت» / "Saturday". */
+export const formatWeekday = (key: DateKey, language: string): string =>
+  format(fromDateKey(key), 'EEEE', { locale: language === 'ar' ? ar : enUS });

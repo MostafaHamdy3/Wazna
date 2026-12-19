@@ -26,6 +26,17 @@ export const useWeightSummary = () => {
   });
 };
 
+/** One day's weigh-in for S6 edit mode. Off while `date` is null (an invalid route param). */
+export const useWeightEntry = (date: DateKey | null) => {
+  const repository = useWeightRepository();
+  return useQuery({
+    queryKey: weightKeys.entry(date ?? ''),
+    queryFn: () => (date === null ? null : repository.byDate(date)),
+    enabled: date !== null,
+    staleTime: Infinity,
+  });
+};
+
 /** Chart points for a range, oldest first, at most WEIGHT_CHART_MAX_POINTS (§7.5). */
 export const useWeightChart = (range: WeightRange) => {
   const repository = useWeightRepository();

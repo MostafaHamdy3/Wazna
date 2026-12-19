@@ -450,6 +450,8 @@
       },
       "chartNeedsMore": "سجّل وزنك أكتر من مرة في المدة دي عشان يظهر المنحنى",
       "chartLabel": "منحنى الوزن من {{from}} لـ {{to}}: من {{start}} لـ {{end}} كجم",
+      "tapHint": "دوس على أي نقطة أو يوم عشان تشوف وزنه",
+      "pointValue": "{{date}}: {{value}} كجم",
       "historyTitle": "السجل",
       "firstEntry": "أول قياس",
       "rowLabel": "{{date}}، {{weight}}، {{diff}}",
@@ -473,6 +475,18 @@
         "saved": "اتسجل الوزن",
         "targetsUpdated": "تم تحديث أهدافك",
         "saveError": "مقدرناش نحفظ الوزن، جرب تاني."
+      },
+      "edit": {
+        "title": "عدّل وزن اليوم ده",
+        "rowHint": "دوس عشان تعدّل الوزن أو تمسحه",
+        "delete": "امسح الوزن",
+        "onlyEntry": "ده وزنك الوحيد المتسجل، تقدر تعدّله بس مش تمسحه.",
+        "deleteTitle": "تمسح الوزن ده؟",
+        "deleteMessage": "هيتمسح وزن {{date}} من السجل.",
+        "deleteConfirm": "امسح",
+        "deleted": "اتمسح الوزن",
+        "notFoundTitle": "الوزن ده مش موجود",
+        "notFoundMessage": "يمكن يكون اتمسح. ارجع للسجل واختار يوم تاني."
       }
     }
   },
@@ -498,6 +512,8 @@
     "proteinChart": "البروتين كل يوم",
     "target": "الهدف {{value}}",
     "chartLabel": "{{title}}: المتوسط {{avg}} والهدف {{target}}",
+    "tapHint": "دوس على أي يوم عشان تشوف قيمته",
+    "dayValue": "{{date}}: {{value}}",
     "macroSplit": "توزيع الماكروز",
     "macroSplitLabel": "بروتين {{protein}}% · كارب {{carbs}}% · دهون {{fat}}%",
     "targetNote": "التقارير بتقارن بأهدافك الحالية.",

@@ -1,10 +1,13 @@
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 import { router } from 'expo-router';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { useProfileStore } from '@/features/profile';
+import { WeightRepositoryProvider, type WeightRepository } from '@/features/weight';
 import { initI18n } from '@/shared/i18n';
+import { todayKey } from '@/shared/lib/date';
 import { initStorage } from '@/shared/storage';
 
 import { EditProfileScreen } from '../screens/edit-profile-screen';
@@ -28,13 +31,32 @@ const profile = {
   goal: 'maintain',
 } as const;
 
+/** Only what the save path needs; today is always the latest weigh-in. */
+const weights = {
+  upsert: jest.fn(async () => {}),
+  addFirstIfEmpty: jest.fn(async () => false),
+  byDate: jest.fn(async () => null),
+  remove: jest.fn(async () => false),
+  latest: jest.fn(async () => ({ date: todayKey(), weightKg: 80.1 })),
+  first: jest.fn(async () => null),
+  list: jest.fn(async () => []),
+  since: jest.fn(async () => []),
+} satisfies WeightRepository;
+
 const renderScreen = () =>
   render(
-    <GestureHandlerRootView>
-      <SafeAreaProvider initialMetrics={metrics}>
-        <EditProfileScreen />
-      </SafeAreaProvider>
-    </GestureHandlerRootView>,
+    <QueryClientProvider
+      client={
+        new QueryClient({ defaultOptions: { mutations: { retry: false, gcTime: Infinity } } })
+      }>
+      <WeightRepositoryProvider value={weights}>
+        <GestureHandlerRootView>
+          <SafeAreaProvider initialMetrics={metrics}>
+            <EditProfileScreen />
+          </SafeAreaProvider>
+        </GestureHandlerRootView>
+      </WeightRepositoryProvider>
+    </QueryClientProvider>,
   );
 
 beforeAll(async () => {
@@ -67,6 +89,15 @@ describe('S8 Edit profile', () => {
     await waitFor(() => expect(useProfileStore.getState().profile?.goal).toBe('lose'));
     expect(useProfileStore.getState().profile?.name).toBe('Ahmed');
     expect(router.back).toHaveBeenCalled();
+    expect(weights.upsert).not.toHaveBeenCalled();
+  });
+
+  it("logs a changed weight as today's weigh-in", async () => {
+    await renderScreen();
+    await fireEvent.press(screen.getByTestId('onboarding-weight-inc'));
+    await fireEvent.press(screen.getByTestId('profile-edit-save'));
+    await waitFor(() => expect(weights.upsert).toHaveBeenCalledWith(todayKey(), 80.1));
+    expect(useProfileStore.getState().profile?.weightKg).toBe(80.1);
   });
 
   it('drops an emptied name', async () => {

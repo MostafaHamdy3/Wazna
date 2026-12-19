@@ -1,4 +1,10 @@
-import { weightChartScale } from '../model/chart-scale';
+import { WEIGHT_CHART_SECTIONS, weightChartScale } from '../model/chart-scale';
+import {
+  isLabeledPoint,
+  lineDataIndex,
+  lineValueOrder,
+  weightLineLayout,
+} from '../model/line-layout';
 import { downsample } from '../model/downsample';
 import { roundKg } from '../model/weight-entry';
 import { weightRangeStart } from '../model/weight-range';
@@ -69,11 +75,102 @@ describe('weightRangeStart', () => {
 });
 
 describe('weightChartScale', () => {
-  it('pads the axis by 1 kg around whole kilograms', () => {
-    expect(weightChartScale([79.5, 82.2])).toEqual({ yAxisOffset: 78, maxValue: 6 });
+  it('fits the weights tightly in whole-kg sections', () => {
+    // The bug report: 70.3–72.6 kg drew 68–76, so the line looked flat.
+    expect(weightChartScale([72.6, 72.1, 71.6, 71, 70.3])).toEqual({
+      yAxisOffset: 69,
+      maxValue: 4,
+    });
+    expect(weightChartScale([79.5, 82.2])).toEqual({ yAxisOffset: 79, maxValue: 4 });
+  });
+
+  it('keeps a margin so no point sits on the axis or the top rule', () => {
+    // 70 exactly would touch the bottom with a 1 kg step, so it widens.
+    const { yAxisOffset, maxValue } = weightChartScale([70, 73]);
+    expect(yAxisOffset).toBeLessThan(70);
+    expect(yAxisOffset + maxValue).toBeGreaterThan(73);
+  });
+
+  it('uses bigger whole-kg sections for a wide spread', () => {
+    // 15 kg needs 5 kg sections: 58, 63, 68, 73, 78.
+    expect(weightChartScale([60, 75])).toEqual({ yAxisOffset: 58, maxValue: 20 });
+  });
+
+  it('always splits into whole-kg sections', () => {
+    const { maxValue } = weightChartScale([70.5, 71, 71.5, 72, 72.5]);
+    expect(maxValue % WEIGHT_CHART_SECTIONS).toBe(0);
   });
 
   it('never goes below zero', () => {
     expect(weightChartScale([0.5]).yAxisOffset).toBe(0);
+  });
+});
+
+describe('isLabeledPoint', () => {
+  const labeled = (count: number, spacing: number) =>
+    Array.from({ length: count }, (_, i) => i).filter((i) => isLabeledPoint(i, count, spacing, 60));
+
+  it('labels every point when the labels fit', () => {
+    expect(labeled(5, 70)).toEqual([0, 1, 2, 3, 4]);
+  });
+
+  it('thins the labels from the latest point back when they would overlap', () => {
+    expect(labeled(10, 25)).toEqual([0, 3, 6, 9]);
+    expect(labeled(9, 25)).toEqual([2, 5, 8]);
+  });
+
+  it('labels a single point', () => {
+    expect(labeled(1, 0)).toEqual([0]);
+  });
+});
+
+describe('weightLineLayout', () => {
+  // The library mirrors the SVG around initialSpacing + n × spacing + endSpacing.
+  const mirror = (x: number, n: number, l: ReturnType<typeof weightLineLayout>) =>
+    l.initialSpacing + n * l.spacing + l.endSpacing - x;
+  const slot = (i: number, l: ReturnType<typeof weightLineLayout>) =>
+    l.initialSpacing + i * l.spacing;
+
+  it('spreads the points edge to edge', () => {
+    const layout = weightLineLayout(300, 5, 12, false);
+    expect(layout).toEqual({ spacing: 69, initialSpacing: 12, endSpacing: 12, axisLength: 312 });
+    expect(slot(4, layout)).toBe(288);
+  });
+
+  it('in RTL, puts drawn point i back on slot n-1-i after the mirror', () => {
+    const n = 5;
+    const layout = weightLineLayout(300, n, 12, true);
+    for (let i = 0; i < n; i++) {
+      expect(mirror(slot(i, layout), n, layout)).toBeCloseTo(slot(n - 1 - i, layout));
+    }
+    // The axis and rules keep their LTR length.
+    expect(layout.axisLength).toBe(weightLineLayout(300, n, 12, false).axisLength);
+  });
+
+  it('keeps a single point at the start edge', () => {
+    const layout = weightLineLayout(300, 1, 12, true);
+    expect(mirror(slot(0, layout), 1, layout)).toBe(12);
+  });
+});
+
+describe('lineValueOrder', () => {
+  it('reverses only when mirrored, without touching the input', () => {
+    const input = [1, 2, 3];
+    expect(lineValueOrder(input, true)).toEqual([3, 2, 1]);
+    expect(lineValueOrder(input, false)).toEqual([1, 2, 3]);
+    expect(input).toEqual([1, 2, 3]);
+  });
+});
+
+describe('lineDataIndex', () => {
+  it('keeps the index when the chart is not mirrored', () => {
+    expect(lineDataIndex(1, 5, false)).toBe(1);
+  });
+
+  it('maps a tapped slot to its point when the library mirrors the line (RTL)', () => {
+    // The bug report: tapping day 10 (slot 1 of 5) selected day 16 (slot 3).
+    expect(lineDataIndex(3, 5, true)).toBe(1);
+    expect(lineDataIndex(1, 5, true)).toBe(3);
+    expect(lineDataIndex(2, 5, true)).toBe(2);
   });
 });

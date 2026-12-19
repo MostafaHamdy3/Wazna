@@ -26,7 +26,13 @@ export const WeightPanel = () => {
       <FlashList
         data={panel.rows}
         keyExtractor={(row) => row.date}
-        renderItem={({ item }) => <WeightHistoryRow row={item} />}
+        renderItem={({ item }) => (
+          <WeightHistoryRow
+            row={item}
+            goal={panel.goal}
+            onPress={() => panel.openEntry(item.date)}
+          />
+        )}
         ItemSeparatorComponent={RowSeparator}
         ListHeaderComponent={
           <WeightOverview
