@@ -15,6 +15,13 @@ export interface WeightRepository {
   upsert: (date: DateKey, weightKg: number) => Promise<void>;
   /** Logs the weight only when the log is empty (the start weight). Resolves to whether it did. */
   addFirstIfEmpty: (date: DateKey, weightKg: number) => Promise<boolean>;
+  /** The day's weigh-in, or null when that day has none. */
+  byDate: (date: DateKey) => Promise<WeightEntry | null>;
+  /**
+   * Deletes the day's weigh-in, never the only one left (the log keeps its baseline).
+   * Resolves to whether it deleted.
+   */
+  remove: (date: DateKey) => Promise<boolean>;
   latest: () => Promise<WeightEntry | null>;
   /** The first weigh-in: the «من البداية» baseline. */
   first: () => Promise<WeightEntry | null>;

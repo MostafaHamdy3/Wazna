@@ -2,8 +2,10 @@ import { router } from 'expo-router';
 import { useState } from 'react';
 
 import { useProfile } from '@/features/profile';
+import type { DateKey } from '@/shared/lib/date';
 import { useTabBarInset } from '@/shared/ui';
 
+import { editWeightHref } from '../model/route-params';
 import type { WeightRange } from '../model/weight-limits';
 import { useWeightChart, useWeightHistory, useWeightSummary } from './use-weight-queries';
 
@@ -44,6 +46,7 @@ export const useWeightPanel = () => {
       void history.refetch();
     },
     openLog: () => router.push('/weight/log'),
+    openEntry: (date: DateKey) => router.push(editWeightHref(date)),
     bottomInset,
   };
 };

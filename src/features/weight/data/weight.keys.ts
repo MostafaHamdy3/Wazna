@@ -8,4 +8,5 @@ export const weightKeys = {
   summary: ['weight', 'summary'] as const,
   chart: (range: WeightRange, from: DateKey | null) => ['weight', 'chart', range, from] as const,
   history: ['weight', 'history'] as const,
+  entry: (date: DateKey) => ['weight', 'entry', date] as const,
 };

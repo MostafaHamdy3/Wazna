@@ -2,6 +2,8 @@ import {
   dayOfMonth,
   formatLongDate,
   formatMediumDate,
+  formatMonthShort,
+  formatWeekday,
   fromDateKey,
   isDateKey,
   shiftDays,
@@ -64,5 +66,14 @@ describe('formatMediumDate', () => {
   it('shows day, month and year with Western digits', () => {
     expect(formatMediumDate('2026-11-27', 'ar')).toBe('27 نوفمبر 2026');
     expect(formatMediumDate('2026-11-27', 'en')).toBe('Nov 27, 2026');
+  });
+});
+
+describe('formatMonthShort / formatWeekday', () => {
+  it('names the month and weekday in each language', () => {
+    expect(formatMonthShort('2026-11-27', 'ar')).toBe('نوفمبر');
+    expect(formatMonthShort('2026-11-27', 'en')).toBe('Nov');
+    expect(formatWeekday('2026-11-27', 'ar')).toBe('الجمعة');
+    expect(formatWeekday('2026-11-27', 'en')).toBe('Friday');
   });
 });

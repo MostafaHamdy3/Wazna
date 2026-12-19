@@ -450,6 +450,8 @@
       },
       "chartNeedsMore": "Log your weight more than once in this range to see the trend",
       "chartLabel": "Weight from {{from}} to {{to}}: {{start}} to {{end}} kg",
+      "tapHint": "Tap a point or day to see its weight",
+      "pointValue": "{{date}}: {{value}} kg",
       "historyTitle": "History",
       "firstEntry": "First entry",
       "rowLabel": "{{date}}, {{weight}}, {{diff}}",
@@ -473,6 +475,18 @@
         "saved": "Weight saved",
         "targetsUpdated": "Your targets were updated",
         "saveError": "We couldn't save your weight. Try again."
+      },
+      "edit": {
+        "title": "Edit this weight",
+        "rowHint": "Tap to edit or delete this weight",
+        "delete": "Delete weight",
+        "onlyEntry": "This is your only logged weight. You can edit it, but not delete it.",
+        "deleteTitle": "Delete this weight?",
+        "deleteMessage": "The weight for {{date}} will be removed from your log.",
+        "deleteConfirm": "Delete",
+        "deleted": "Weight deleted",
+        "notFoundTitle": "Weight not found",
+        "notFoundMessage": "It may have been deleted. Go back to your log and pick another day."
       }
     }
   },
@@ -498,6 +512,8 @@
     "proteinChart": "Daily protein",
     "target": "Target {{value}}",
     "chartLabel": "{{title}}: average {{avg}}, target {{target}}",
+    "tapHint": "Tap a day to see its value",
+    "dayValue": "{{date}}: {{value}}",
     "macroSplit": "Macro split",
     "macroSplitLabel": "Protein {{protein}}% · Carbs {{carbs}}% · Fat {{fat}}%",
     "targetNote": "Reports compare with your current targets.",

@@ -35,6 +35,30 @@ describe('SQLite weight repository', () => {
     await expect(repo.addFirstIfEmpty('2026-11-27', 82)).resolves.toBe(false);
   });
 
+  it('reads one day by its bound date', async () => {
+    const db = fakeDb({ first: { date: '2026-11-27', weight_kg: 80 } });
+    await expect(createSqliteWeightRepository(db).byDate('2026-11-27')).resolves.toEqual({
+      date: '2026-11-27',
+      weightKg: 80,
+    });
+    expect(call(db.getFirstAsync)).toEqual([
+      expect.stringContaining('WHERE date = ?'),
+      ['2026-11-27'],
+    ]);
+  });
+
+  it('deletes a day only while another entry exists', async () => {
+    const db = fakeDb();
+    const repo = createSqliteWeightRepository(db);
+    await expect(repo.remove('2026-11-27')).resolves.toBe(true);
+    const [sql, params] = call(db.runAsync);
+    expect(sql).toContain('DELETE FROM weight_logs');
+    expect(sql).toContain('EXISTS (SELECT 1 FROM weight_logs WHERE date <> ?)');
+    expect(params).toEqual(['2026-11-27', '2026-11-27']);
+
+    db.runAsync.mockResolvedValueOnce({ changes: 0, lastInsertRowId: 0 });
+    await expect(repo.remove('2026-11-27')).resolves.toBe(false);
+  });
   it('maps the latest and first entries', async () => {
     const row = { date: '2026-11-27', weight_kg: 80 };
     const repo = createSqliteWeightRepository(fakeDb({ first: row }));

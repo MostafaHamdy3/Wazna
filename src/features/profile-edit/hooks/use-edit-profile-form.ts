@@ -5,6 +5,8 @@ import { useTranslation } from 'react-i18next';
 
 import type { Profile } from '@/domain/nutrition';
 import { useProfileStore } from '@/features/profile';
+import { useSaveWeight } from '@/features/weight';
+import { todayKey } from '@/shared/lib/date';
 import { showToast } from '@/shared/toast';
 
 import {
@@ -19,6 +21,7 @@ import {
 export const useEditProfileForm = (profile: Profile) => {
   const { t } = useTranslation();
   const setProfile = useProfileStore((s) => s.setProfile);
+  const saveWeight = useSaveWeight();
   const form = useForm<ProfileFormInput, unknown, ProfileFormOutput>({
     resolver: zodResolver(profileFormSchema),
     mode: 'onChange',
@@ -28,7 +31,12 @@ export const useEditProfileForm = (profile: Profile) => {
   const { isValid, isDirty } = useFormState({ control: form.control });
 
   const submit = form.handleSubmit((values) => {
-    setProfile(formToProfile(values));
+    const next = formToProfile(values);
+    setProfile(next);
+    // A new weight here is today's weigh-in too, so T3-A Weight shows it.
+    if (next.weightKg !== profile.weightKg) {
+      saveWeight.mutate({ date: todayKey(), weightKg: next.weightKg });
+    }
     showToast({ message: t('profile.edit.saved') });
     router.back();
   });

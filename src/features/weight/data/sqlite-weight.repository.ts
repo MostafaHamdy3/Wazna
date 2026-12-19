@@ -34,6 +34,24 @@ export const createSqliteWeightRepository = (db: SQLiteDatabase): WeightReposito
     return result.changes > 0;
   },
 
+  byDate: async (date) => {
+    const row = await db.getFirstAsync<WeightRow>(
+      'SELECT date, weight_kg FROM weight_logs WHERE date = ?',
+      [date],
+    );
+    return row ? toEntry(row) : null;
+  },
+
+  remove: async (date) => {
+    // One statement, so "another weigh-in exists" can't change between the check and the delete.
+    const result = await db.runAsync(
+      `DELETE FROM weight_logs
+       WHERE date = ? AND EXISTS (SELECT 1 FROM weight_logs WHERE date <> ?)`,
+      [date, date],
+    );
+    return result.changes > 0;
+  },
+
   latest: async () => {
     const row = await db.getFirstAsync<WeightRow>(
       'SELECT date, weight_kg FROM weight_logs ORDER BY date DESC LIMIT 1',

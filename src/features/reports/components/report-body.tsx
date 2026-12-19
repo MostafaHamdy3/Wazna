@@ -32,6 +32,7 @@ export const ReportBody = ({ report, days, targets }: ReportBodyProps) => {
           target={targets.kcal}
           tone="kcal"
           highlightOver
+          unit={t('units.kcal')}
           accessibilityLabel={charts.kcal.label}
           testID="reports-kcal-chart"
         />
@@ -42,6 +43,7 @@ export const ReportBody = ({ report, days, targets }: ReportBodyProps) => {
           days={days}
           target={targets.protein}
           tone="protein"
+          unit={t('units.g')}
           accessibilityLabel={charts.protein.label}
           testID="reports-protein-chart"
         />
