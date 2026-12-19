@@ -1,5 +1,4 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import * as Haptics from 'expo-haptics';
 
 import { logger } from '@/shared/lib/logger';
 
@@ -27,7 +26,6 @@ export const useSetFavorite = () => {
   return useMutation({
     mutationFn: ({ id, favorite }: SetFavorite) => repository.setFavorite(id, favorite),
     onMutate: async (change) => {
-      if (change.favorite) void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
       await queryClient.cancelQueries({ queryKey: foodKeys.all });
       queryClient.setQueriesData<Food[]>({ queryKey: foodKeys.lists }, (foods) =>
         foods?.map((food) => withFavorite(food, change)),

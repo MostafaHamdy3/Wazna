@@ -1,4 +1,3 @@
-import * as Haptics from 'expo-haptics';
 import { router } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -41,7 +40,6 @@ export const useRestoreSheet = () => {
     if (state.status !== 'ready') return;
     restore.mutate(state.backup, {
       onSuccess: () => {
-        void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
         setConfirming(false);
         router.back();
         showToast({ message: t('settings.restore.done') });

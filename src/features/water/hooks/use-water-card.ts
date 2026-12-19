@@ -1,5 +1,3 @@
-import * as Haptics from 'expo-haptics';
-
 import { waterGlasses } from '@/domain/nutrition';
 import { useTargets } from '@/features/profile';
 import { useSettings } from '@/features/settings';
@@ -24,7 +22,6 @@ export const useWaterCard = (date: DateKey) => {
     const delta = next - glasses.filled;
     if (delta === 0) return;
     changeGlasses.mutate({ date, delta, glassMl });
-    void Haptics.selectionAsync();
   };
 
   return { consumedMl, targetMl, glassMl, glasses, toggleGlass };

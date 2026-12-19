@@ -1,5 +1,4 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import * as Haptics from 'expo-haptics';
 import { router } from 'expo-router';
 import { useForm, useFormState } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
@@ -30,7 +29,6 @@ export const useEditProfileForm = (profile: Profile) => {
 
   const submit = form.handleSubmit((values) => {
     setProfile(formToProfile(values));
-    void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
     showToast({ message: t('profile.edit.saved') });
     router.back();
   });

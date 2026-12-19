@@ -1,4 +1,3 @@
-import * as Haptics from 'expo-haptics';
 import { router } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -38,7 +37,6 @@ export const useEditEntryForm = (entry: LogEntry) => {
       {
         onSuccess: (found) => {
           if (!found) return fail();
-          void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
           router.back();
           showToast({ message: t('today.entry.saved') });
         },

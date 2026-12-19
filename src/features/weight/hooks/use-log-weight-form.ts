@@ -1,4 +1,3 @@
-import * as Haptics from 'expo-haptics';
 import { router } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -46,7 +45,6 @@ export const useLogWeightForm = () => {
       { date, weightKg },
       {
         onSuccess: (isLatest) => {
-          void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
           router.back();
           showToast({
             message: t(

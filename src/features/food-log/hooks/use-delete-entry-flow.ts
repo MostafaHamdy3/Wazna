@@ -1,4 +1,3 @@
-import * as Haptics from 'expo-haptics';
 import { router } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -17,7 +16,6 @@ export const useDeleteEntryFlow = (id: string) => {
     remove.mutate(id, {
       onSuccess: () => {
         setConfirming(false);
-        void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Warning);
         router.back();
         showToast({ message: t('today.entry.deleted'), tone: 'danger' });
       },
