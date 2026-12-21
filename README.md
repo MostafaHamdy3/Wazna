@@ -18,6 +18,10 @@ Enter your body data and Wazna works out your daily calories, protein, carbs, fa
 
 Needs Android 7.0 or later. Open the file on your phone and, if Android asks, allow installs from your browser or file manager. There is no iOS download.
 
+## Demo video
+
+https://github.com/user-attachments/assets/ff6ba447-db54-4525-9896-3fa6fba08344
+
 ## Screenshots
 
 ### Onboarding
